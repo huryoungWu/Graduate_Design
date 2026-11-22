@@ -1,0 +1,66 @@
+Best by validation F1:
+            model    q  threshold  val_F1  val_PA_F1  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector 99.2      0.167   0.484      0.594   0.873   0.750    0.807       0.894     0.018
+      MICN-whiten 97.5      3.101   0.295      0.466   0.692   0.738    0.714       0.799     0.053
+OLD-DFA-TCNwhiten 96.0      2.276   0.332      0.484   0.442   0.776    0.564       0.633     0.157
+    SE-TCN-whiten 97.6      3.200   0.310      0.486   0.714   0.737    0.725       0.811     0.047
+
+Best by validation PA-F1:
+            model    q  threshold  val_F1  val_PA_F1  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector 99.3      0.169   0.481      0.602   0.877   0.749    0.808       0.896     0.017
+      MICN-whiten 99.9      6.599   0.008      0.576   0.000   0.000    0.000       0.000     0.000
+OLD-DFA-TCNwhiten 99.0      4.301   0.248      0.600   0.954   0.689    0.800       0.887     0.005
+    SE-TCN-whiten 99.4      4.681   0.160      0.568   0.977   0.174    0.295       0.881     0.001
+
+Best by test F1 (diagnostic):
+            model    q  threshold  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector 99.6      0.174   0.888   0.746    0.811       0.901     0.015
+      MICN-whiten 99.1      4.227   0.980   0.672    0.797       0.891     0.002
+OLD-DFA-TCNwhiten 99.3      4.824   0.988   0.673    0.801       0.869     0.001
+    SE-TCN-whiten 99.1      4.294   0.975   0.670    0.794       0.886     0.003
+
+Fixed quantile comparison (test):
+
+q=95.0
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.665   0.771    0.714       0.813     0.062
+      MICN-whiten   0.498   0.762    0.602       0.699     0.123
+    SE-TCN-whiten   0.490   0.770    0.599       0.697     0.129
+OLD-DFA-TCNwhiten   0.386   0.791    0.519       0.578     0.201
+
+q=97.0
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.731   0.766    0.748       0.852     0.045
+      MICN-whiten   0.628   0.742    0.681       0.760     0.070
+    SE-TCN-whiten   0.626   0.743    0.679       0.777     0.071
+OLD-DFA-TCNwhiten   0.513   0.734    0.604       0.701     0.112
+
+q=98.0
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.805   0.759    0.782       0.891     0.029
+      MICN-whiten   0.761   0.728    0.744       0.836     0.037
+    SE-TCN-whiten   0.771   0.727    0.748       0.842     0.035
+OLD-DFA-TCNwhiten   0.688   0.707    0.697       0.784     0.051
+
+q=99.0
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.867   0.752    0.805       0.895     0.018
+      MICN-whiten   0.972   0.675    0.796       0.888     0.003
+    SE-TCN-whiten   0.966   0.673    0.793       0.883     0.004
+OLD-DFA-TCNwhiten   0.954   0.689    0.800       0.887     0.005
+
+q=99.5
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.887   0.747    0.811       0.900     0.015
+      MICN-whiten   0.069   0.000    0.000       0.039     0.000
+    SE-TCN-whiten   0.551   0.002    0.004       0.100     0.000
+OLD-DFA-TCNwhiten   0.992   0.424    0.594       0.863     0.001
+
+q=99.9
+            model  test_P  test_R  test_F1  test_PA_F1  test_FPR
+       DCdetector   0.746   0.035    0.066       0.870     0.002
+      MICN-whiten   0.000   0.000    0.000       0.000     0.000
+    SE-TCN-whiten   0.000   0.000    0.000       0.000     0.000
+OLD-DFA-TCNwhiten   0.964   0.004    0.009       0.016     0.000
+
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\swat_fusion\quantile_analysis.csv

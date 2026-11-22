@@ -1,0 +1,8 @@
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\swat_fusion\swat_fusion_results.csv, C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\swat_fusion\swat_fusion_results.md
+bestA {'model': 'wDC=1.00', 'val_F1': 0.48452768729641693, 'N99_F1': 0.8052225058979414, 'N99_PA_F1': 0.8953407302643374, 'N99_AUC': 0.8718757339218244}
+bestB {'model': 'both@99,or', 'val_F1': 0.4690978886756238, 'N99_F1': 0.8012217340049298, 'N99_PA_F1': 0.8911336690590428}
+        model  N99_P  N99_R  N99_F1  N99_PA_F1  N99_AUC
+   C-raw+micn  0.000  0.000   0.000      0.000    0.875
+C-raw+micn+dc  0.977  0.215   0.352      0.859    0.890
+    C-micn+dc  0.814  0.131   0.226      0.893    0.881
+     C-raw+dc  0.820  0.008   0.016      0.848    0.883

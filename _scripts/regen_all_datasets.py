@@ -2,11 +2,18 @@
 """Regenerate ALL_DATASETS_ALL_MODELS.md from the master CSV."""
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from detection_horizon_report import (  # noqa: E402
+    build_lines as build_detection_lines,
+)
+from model_size_report import build_lines  # noqa: E402
 RC = ROOT / "runs" / "recon_comparison"
 MASTER = RC / "ALL_DATASETS_ALL_MODELS.csv"
 BEST = RC / "ALL_DATASETS_BEST.csv"
@@ -82,6 +89,7 @@ def main():
             lines.append(f"| {mark} | {r.model} | {r.P:.3f} | {r.R:.3f} | "
                          f"{r.F1:.3f} | {r.PA_F1:.3f} | {r.AUC:.3f} | {r.source} |")
         lines.append("")
+    lines += ["", *build_lines(), "", *build_detection_lines()]
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print("wrote", OUT, "lines", len(lines))
 

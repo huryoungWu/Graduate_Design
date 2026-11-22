@@ -1,0 +1,18 @@
+[build] transformer_fc (forecast:Transformer:40)
+  Transformer H=40 192.8s
+  226.0s  N99 P/R/F1/PA/AUC = 0.8652/0.7243/0.7885/0.8748/0.8718  max|¦¤table|=0.0000
+[build] lstm_fc (forecast:LSTM:30)
+  LSTM H=30 67.4s
+  89.3s  N99 P/R/F1/PA/AUC = 0.8116/0.7248/0.7658/0.8801/0.8813  max|¦¤table|=0.0000
+[build] tcn_fc (forecast:TCN:60)
+  TCN H=60 43.9s
+  58.5s  N99 P/R/F1/PA/AUC = 0.8238/0.7019/0.7580/0.8769/0.8777  max|¦¤table|=0.0000
+[build] micn_fc (forecast:MICN:60)
+  MICN H=60 37.3s
+  50.8s  N99 P/R/F1/PA/AUC = 0.8148/0.6987/0.7523/0.8841/0.8820  max|¦¤table|=0.0000
+[build] moderntcn_fc (forecast:ModernTCN:20)
+  ModernTCN H=20 30.1s
+  41.1s  N99 P/R/F1/PA/AUC = 0.7770/0.7133/0.7438/0.8541/0.8790  max|¦¤table|=0.0000
+[build] itransformer_fc (forecast:iTransformer:20)
+  iTransformer H=20 158.5s
+  183.2s  N99 P/R/F1/PA/AUC = 0.3773/0.0454/0.0810/0.8813/0.8269  max|¦¤table|=0.0000
