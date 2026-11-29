@@ -1,0 +1,60 @@
+device=cuda | train=(495000, 45) test=(359936, 45) | n_eval=359,817 | horizons=[10, 20, 30, 40, 50, 60]
+[run ] TCN H=10
+       MAE=0.5521 RMSE=1.2049 R2=0.8089 step1=0.5542 last=0.5543 (38.5s, 82,114 params)
+[run ] TCN H=20
+       MAE=0.5538 RMSE=1.1984 R2=0.8110 step1=0.5565 last=0.5602 (40.0s, 111,364 params)
+[run ] TCN H=30
+       MAE=0.5586 RMSE=1.2536 R2=0.7932 step1=0.5503 last=0.5608 (40.7s, 140,614 params)
+[run ] TCN H=40
+       MAE=0.5934 RMSE=1.3273 R2=0.7681 step1=0.5863 last=0.5878 (41.5s, 169,864 params)
+[run ] TCN H=50
+       MAE=0.5556 RMSE=1.2119 R2=0.8067 step1=0.5484 last=0.5576 (43.5s, 199,114 params)
+[run ] TCN H=60
+       MAE=0.5833 RMSE=1.2418 R2=0.7971 step1=0.5736 last=0.5874 (43.6s, 228,364 params)
+[run ] ModernTCN H=10
+       MAE=0.3583 RMSE=0.9858 R2=0.8721 step1=0.3561 last=0.3683 (28.9s, 32,592 params)
+[run ] ModernTCN H=20
+       MAE=0.3724 RMSE=0.9919 R2=0.8705 step1=0.3757 last=0.3845 (30.4s, 61,842 params)
+[run ] ModernTCN H=30
+       MAE=0.3570 RMSE=1.0173 R2=0.8638 step1=0.3553 last=0.3678 (31.5s, 91,092 params)
+[run ] ModernTCN H=40
+       MAE=0.3741 RMSE=1.0207 R2=0.8629 step1=0.3639 last=0.3849 (33.2s, 120,342 params)
+[run ] ModernTCN H=50
+       MAE=0.3739 RMSE=1.0241 R2=0.8620 step1=0.3556 last=0.3838 (34.1s, 149,592 params)
+[run ] ModernTCN H=60
+       MAE=0.3780 RMSE=1.0338 R2=0.8593 step1=0.3660 last=0.3879 (35.8s, 178,842 params)
+[run ] MICN H=10
+       MAE=0.4080 RMSE=1.0148 R2=0.8645 step1=0.4033 last=0.4140 (30.4s, 66,434 params)
+[run ] MICN H=20
+       MAE=0.4414 RMSE=1.0414 R2=0.8573 step1=0.4299 last=0.4558 (31.4s, 95,684 params)
+[run ] MICN H=30
+       MAE=0.4602 RMSE=1.0788 R2=0.8468 step1=0.4379 last=0.4652 (33.2s, 124,934 params)
+[run ] MICN H=40
+       MAE=0.4345 RMSE=1.0766 R2=0.8475 step1=0.4165 last=0.4444 (33.8s, 154,184 params)
+[run ] MICN H=50
+       MAE=0.4509 RMSE=1.0803 R2=0.8464 step1=0.4363 last=0.4561 (35.4s, 183,434 params)
+[run ] MICN H=60
+       MAE=0.4549 RMSE=1.0728 R2=0.8485 step1=0.4386 last=0.4600 (34.6s, 212,684 params)
+[run ] LSTM H=10
+       MAE=0.4503 RMSE=1.4187 R2=0.7351 step1=0.4479 last=0.4590 (66.4s, 280,002 params)
+[run ] LSTM H=20
+       MAE=0.5442 RMSE=1.9143 R2=0.5177 step1=0.5415 last=0.5298 (67.5s, 338,052 params)
+[run ] LSTM H=30
+       MAE=0.4095 RMSE=1.1640 R2=0.8217 step1=0.4091 last=0.4210 (69.2s, 396,102 params)
+[run ] LSTM H=40
+       MAE=0.4563 RMSE=1.2734 R2=0.7866 step1=0.4384 last=0.4588 (69.0s, 454,152 params)
+[run ] LSTM H=50
+       MAE=0.4634 RMSE=1.2511 R2=0.7940 step1=0.4560 last=0.4849 (69.5s, 512,202 params)
+[run ] LSTM H=60
+       MAE=0.4173 RMSE=1.1503 R2=0.8258 step1=0.4072 last=0.4407 (70.1s, 570,252 params)
+[run ] Transformer H=10
+       MAE=0.2923 RMSE=0.9327 R2=0.8855 step1=0.2901 last=0.2960 (190.1s, 469,314 params)
+[run ] Transformer H=20
+       MAE=0.3065 RMSE=0.9493 R2=0.8814 step1=0.2994 last=0.3156 (191.2s, 527,364 params)
+[run ] Transformer H=30
+       MAE=0.3120 RMSE=0.9576 R2=0.8793 step1=0.2957 last=0.3220 (192.0s, 585,414 params)
+[run ] Transformer H=40
+       MAE=0.3224 RMSE=0.9700 R2=0.8762 step1=0.3069 last=0.3396 (192.9s, 643,464 params)
+[run ] Transformer H=50
+       MAE=0.3346 RMSE=0.9852 R2=0.8723 step1=0.3168 last=0.3653 (193.5s, 701,514 params)
+[run ] Transformer H=60

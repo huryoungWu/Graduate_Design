@@ -1,0 +1,213 @@
+[eval] batadal            dcdetector         static=0.1812 oracle=0.4186 val=0.3044
+[eval] batadal            copod_micn         static=0.6548 oracle=0.5708 val=0.5708
+[eval] batadal            copod_setcn        static=0.6587 oracle=0.5483 val=0.3113
+[eval] batadal            copod_moderntcn    static=0.6533 oracle=0.5644 val=0.2924
+[eval] batadal            copod_tcn          static=0.6525 oracle=0.5590 val=0.3247
+[eval] batadal            transformer_fc     static=0.5366 oracle=0.6396 val=0.3683
+[eval] batadal            lstm_fc            static=0.5326 oracle=0.6649 val=0.6649
+[eval] batadal            anomalytransformer static=0.4138 oracle=0.4451 val=0.1575
+[eval] batadal            tcn_fc             static=0.5326 oracle=0.5979 val=0.1994
+[eval] batadal            micn_fc            static=0.5366 oracle=0.6121 val=0.2145
+[eval] batadal            vae_recon          static=0.5351 oracle=0.6928 val=0.4262
+[eval] batadal            moderntcn_fc       static=0.5380 oracle=0.5953 val=0.3890
+[eval] batadal            ae_recon           static=0.5366 oracle=0.6776 val=0.4419
+[eval] batadal            usad_recon         static=0.5455 oracle=0.5502 val=0.3444
+[eval] batadal            itransformer_fc    static=0.5283 oracle=0.6340 val=0.6340
+[eval] batadal            sbt                static=0.0444 oracle=0.1247 val=0.0375
+[eval] leakdb_hanoi1000   dcdetector         static=0.1152 oracle=0.5909 val=0.5909
+[eval] leakdb_hanoi1000   copod_micn         static=0.1592 oracle=0.9395 val=0.6250
+[eval] leakdb_hanoi1000   copod_setcn        static=0.1249 oracle=0.7778 val=0.1229
+[eval] leakdb_hanoi1000   copod_moderntcn    static=0.1573 oracle=0.9051 val=0.1587
+[eval] leakdb_hanoi1000   copod_tcn          static=0.1008 oracle=0.6250 val=0.1024
+[eval] leakdb_hanoi1000   transformer_fc     static=0.7065 oracle=0.9123 val=0.9123
+[eval] leakdb_hanoi1000   lstm_fc            static=0.1594 oracle=0.8771 val=0.8771
+[eval] leakdb_hanoi1000   anomalytransformer static=0.0193 oracle=0.3442 val=0.1155
+[eval] leakdb_hanoi1000   tcn_fc             static=0.1641 oracle=0.8472 val=0.1837
+[eval] leakdb_hanoi1000   micn_fc            static=0.1409 oracle=0.8599 val=0.8599
+[eval] leakdb_hanoi1000   vae_recon          static=0.1350 oracle=0.8354 val=0.8354
+[eval] leakdb_hanoi1000   moderntcn_fc       static=0.1609 oracle=0.9296 val=0.8829
+[eval] leakdb_hanoi1000   ae_recon           static=0.1217 oracle=0.7293 val=0.7293
+[eval] leakdb_hanoi1000   usad_recon         static=0.7534 oracle=0.6160 val=0.5488
+[eval] leakdb_hanoi1000   itransformer_fc    static=0.1534 oracle=0.7521 val=0.7521
+[eval] leakdb_hanoi1000   sbt                static=0.0000 oracle=0.3621 val=0.1686
+[eval] leakdb_hanoi500    dcdetector         static=0.5976 oracle=0.8909 val=0.7059
+[eval] leakdb_hanoi500    copod_micn         static=0.5976 oracle=0.7595 val=0.5976
+[eval] leakdb_hanoi500    copod_setcn        static=0.6012 oracle=0.9800 val=0.5976
+[eval] leakdb_hanoi500    copod_moderntcn    static=0.5976 oracle=0.7595 val=0.5976
+[eval] leakdb_hanoi500    copod_tcn          static=0.7076 oracle=0.9949 val=0.9897
+[eval] leakdb_hanoi500    transformer_fc     static=0.9286 oracle=0.9479 val=0.9479
+[eval] leakdb_hanoi500    lstm_fc            static=0.9741 oracle=0.9691 val=0.9641
+[eval] leakdb_hanoi500    anomalytransformer static=0.0000 oracle=0.6302 val=0.0976
+[eval] leakdb_hanoi500    tcn_fc             static=0.2290 oracle=0.8739 val=0.8739
+[eval] leakdb_hanoi500    micn_fc            static=0.7823 oracle=0.9949 val=0.9462
+[eval] leakdb_hanoi500    vae_recon          static=0.6282 oracle=0.7809 val=0.7778
+[eval] leakdb_hanoi500    moderntcn_fc       static=0.9608 oracle=0.9655 val=0.9655
+[eval] leakdb_hanoi500    ae_recon           static=0.5994 oracle=0.7273 val=0.7273
+[eval] leakdb_hanoi500    usad_recon         static=0.5444 oracle=0.7595 val=0.7232
+[eval] leakdb_hanoi500    itransformer_fc    static=0.7050 oracle=0.8571 val=0.7368
+[eval] leakdb_hanoi500    sbt                static=0.3217 oracle=0.6117 val=0.5886
+[eval] leakdb_net1        dcdetector         static=0.0909 oracle=0.5531 val=0.5531
+[eval] leakdb_net1        copod_micn         static=0.7453 oracle=0.7387 val=0.7181
+[eval] leakdb_net1        copod_setcn        static=0.7324 oracle=0.6841 val=0.6841
+[eval] leakdb_net1        copod_moderntcn    static=0.7507 oracle=0.7719 val=0.7330
+[eval] leakdb_net1        copod_tcn          static=0.7434 oracle=0.7129 val=0.7129
+[eval] leakdb_net1        transformer_fc     static=0.7063 oracle=0.7719 val=0.7588
+[eval] leakdb_net1        lstm_fc            static=0.7511 oracle=0.7738 val=0.7303
+[eval] leakdb_net1        anomalytransformer static=0.7343 oracle=0.5899 val=0.5899
+[eval] leakdb_net1        tcn_fc             static=0.7656 oracle=0.7700 val=0.7365
+[eval] leakdb_net1        micn_fc            static=0.7608 oracle=0.7738 val=0.7453
+[eval] leakdb_net1        vae_recon          static=0.7610 oracle=0.7814 val=0.7200
+[eval] leakdb_net1        moderntcn_fc       static=0.7386 oracle=0.7629 val=0.6610
+[eval] leakdb_net1        ae_recon           static=0.7876 oracle=0.8000 val=0.7674
+[eval] leakdb_net1        usad_recon         static=0.6878 oracle=0.7256 val=0.7256
+[eval] leakdb_net1        itransformer_fc    static=0.8103 oracle=0.7813 val=0.7776
+[eval] leakdb_net1        sbt                static=0.0000 oracle=0.1499 val=0.0350
+[eval] psm                dcdetector         static=0.3083 oracle=0.4867 val=0.4277
+[eval] psm                copod_micn         static=0.0100 oracle=0.5008 val=0.5007
+[eval] psm                copod_setcn        static=0.0751 oracle=0.5004 val=0.4912
+[eval] psm                copod_moderntcn    static=0.0418 oracle=0.5082 val=0.5065
+[eval] psm                copod_tcn          static=0.0394 oracle=0.5154 val=0.4724
+[eval] psm                transformer_fc     static=0.1152 oracle=0.5474 val=0.5474
+[eval] psm                lstm_fc            static=0.1538 oracle=0.5994 val=0.5930
+[eval] psm                anomalytransformer static=0.0173 oracle=0.4772 val=0.0572
+[eval] psm                tcn_fc             static=0.6294 oracle=0.6456 val=0.6456
+[eval] psm                micn_fc            static=0.2703 oracle=0.6451 val=0.6053
+[eval] psm                vae_recon          static=0.1258 oracle=0.5681 val=0.5316
+[eval] psm                moderntcn_fc       static=0.5178 oracle=0.5390 val=0.4652
+[eval] psm                ae_recon           static=0.1045 oracle=0.5414 val=0.5312
+[eval] psm                usad_recon         static=0.3814 oracle=0.5642 val=0.5642
+[eval] psm                itransformer_fc    static=0.0251 oracle=0.4898 val=0.3550
+[eval] psm                sbt                static=0.0294 oracle=0.4116 val=0.1592
+[eval] sml_machine-1-1    dcdetector         static=0.6846 oracle=0.5299 val=0.4814
+[eval] sml_machine-1-1    copod_micn         static=0.5616 oracle=0.4685 val=0.4176
+[eval] sml_machine-1-1    copod_setcn        static=0.3028 oracle=0.4343 val=0.3815
+[eval] sml_machine-1-1    copod_moderntcn    static=0.6191 oracle=0.4600 val=0.4385
+[eval] sml_machine-1-1    copod_tcn          static=0.2996 oracle=0.5630 val=0.5556
+[eval] sml_machine-1-1    transformer_fc     static=0.6129 oracle=0.6817 val=0.6132
+[eval] sml_machine-1-1    lstm_fc            static=0.6147 oracle=0.6750 val=0.6117
+[eval] sml_machine-1-1    anomalytransformer static=0.4223 oracle=0.4391 val=0.4391
+[eval] sml_machine-1-1    tcn_fc             static=0.5776 oracle=0.6919 val=0.6919
+[eval] sml_machine-1-1    micn_fc            static=0.5636 oracle=0.6503 val=0.6503
+[eval] sml_machine-1-1    vae_recon          static=0.4428 oracle=0.5897 val=0.4736
+[eval] sml_machine-1-1    moderntcn_fc       static=0.4039 oracle=0.6232 val=0.4384
+[eval] sml_machine-1-1    ae_recon           static=0.3754 oracle=0.6016 val=0.4103
+[eval] sml_machine-1-1    usad_recon         static=0.3500 oracle=0.6462 val=0.3505
+[eval] sml_machine-1-1    itransformer_fc    static=0.7038 oracle=0.6958 val=0.6958
+[eval] sml_machine-1-1    sbt                static=0.0000 oracle=0.4397 val=0.4397
+[eval] sml_machine-1-2    dcdetector         static=0.3906 oracle=0.4136 val=0.3984
+[eval] sml_machine-1-2    copod_micn         static=0.3768 oracle=0.3982 val=0.2438
+[eval] sml_machine-1-2    copod_setcn        static=0.4590 oracle=0.4449 val=0.3565
+[eval] sml_machine-1-2    copod_moderntcn    static=0.4068 oracle=0.4233 val=0.4014
+[eval] sml_machine-1-2    copod_tcn          static=0.4525 oracle=0.4462 val=0.4462
+[eval] sml_machine-1-2    transformer_fc     static=0.4538 oracle=0.4307 val=0.4258
+[eval] sml_machine-1-2    lstm_fc            static=0.4594 oracle=0.4287 val=0.4287
+[eval] sml_machine-1-2    anomalytransformer static=0.2943 oracle=0.3505 val=0.2164
+[eval] sml_machine-1-2    tcn_fc             static=0.4004 oracle=0.4382 val=0.3866
+[eval] sml_machine-1-2    micn_fc            static=0.3892 oracle=0.4231 val=0.3467
+[eval] sml_machine-1-2    vae_recon          static=0.3121 oracle=0.3023 val=0.2658
+[eval] sml_machine-1-2    moderntcn_fc       static=0.3702 oracle=0.3713 val=0.3389
+[eval] sml_machine-1-2    ae_recon           static=0.3185 oracle=0.3030 val=0.2625
+[eval] sml_machine-1-2    usad_recon         static=0.5117 oracle=0.4592 val=0.3753
+[eval] sml_machine-1-2    itransformer_fc    static=0.4149 oracle=0.4315 val=0.3987
+[eval] sml_machine-1-2    sbt                static=0.0000 oracle=0.0391 val=0.0391
+[eval] sml_machine-2-1    dcdetector         static=0.2093 oracle=0.2498 val=0.2131
+[eval] sml_machine-2-1    copod_micn         static=0.3574 oracle=0.4134 val=0.2003
+[eval] sml_machine-2-1    copod_setcn        static=0.4366 oracle=0.4311 val=0.2652
+[eval] sml_machine-2-1    copod_moderntcn    static=0.4515 oracle=0.2981 val=0.2696
+[eval] sml_machine-2-1    copod_tcn          static=0.3446 oracle=0.3907 val=0.1733
+[eval] sml_machine-2-1    transformer_fc     static=0.3774 oracle=0.3494 val=0.2000
+[eval] sml_machine-2-1    lstm_fc            static=0.3956 oracle=0.3687 val=0.2018
+[eval] sml_machine-2-1    anomalytransformer static=0.0976 oracle=0.2528 val=0.2528
+[eval] sml_machine-2-1    tcn_fc             static=0.4139 oracle=0.3887 val=0.2009
+[eval] sml_machine-2-1    micn_fc            static=0.3664 oracle=0.3441 val=0.2022
+[eval] sml_machine-2-1    vae_recon          static=0.3109 oracle=0.2878 val=0.1961
+[eval] sml_machine-2-1    moderntcn_fc       static=0.3698 oracle=0.3484 val=0.2066
+[eval] sml_machine-2-1    ae_recon           static=0.3127 oracle=0.2843 val=0.1725
+[eval] sml_machine-2-1    usad_recon         static=0.5226 oracle=0.5336 val=0.2932
+[eval] sml_machine-2-1    itransformer_fc    static=0.2793 oracle=0.2868 val=0.2097
+[eval] sml_machine-2-1    sbt                static=0.0000 oracle=0.1521 val=0.0990
+[eval] swat               dcdetector         static=0.8052 oracle=0.8018 val=0.1532
+[eval] swat               copod_micn         static=0.7964 oracle=0.8054 val=0.7885
+[eval] swat               copod_setcn        static=0.7933 oracle=0.8065 val=0.7925
+[eval] swat               copod_moderntcn    static=0.7919 oracle=0.8082 val=0.7937
+[eval] swat               copod_tcn          static=0.7900 oracle=0.8046 val=0.7585
+[eval] swat               transformer_fc     static=0.7885 oracle=0.8104 val=0.7887
+[eval] swat               lstm_fc            static=0.7658 oracle=0.8101 val=0.7668
+[eval] swat               anomalytransformer static=0.7629 oracle=0.7896 val=0.7398
+[eval] swat               tcn_fc             static=0.7580 oracle=0.7994 val=0.7613
+[eval] swat               micn_fc            static=0.7523 oracle=0.7999 val=0.7999
+[eval] swat               vae_recon          static=0.7514 oracle=0.8189 val=0.8189
+[eval] swat               moderntcn_fc       static=0.7438 oracle=0.8012 val=0.8001
+[eval] swat               ae_recon           static=0.7388 oracle=0.8194 val=0.7511
+[eval] swat               usad_recon         static=0.6867 oracle=0.7756 val=0.7600
+[eval] swat               itransformer_fc    static=0.0810 oracle=0.5660 val=0.0811
+[eval] swat               sbt                static=0.0255 oracle=0.5266 val=0.0428
+[eval] wadi               dcdetector         static=0.1151 oracle=0.2733 val=0.1391
+[eval] wadi               copod_micn         static=0.0928 oracle=0.2414 val=0.1662
+[eval] wadi               copod_setcn        static=0.0855 oracle=0.2254 val=0.1648
+[eval] wadi               copod_moderntcn    static=0.0876 oracle=0.2386 val=0.1408
+[eval] wadi               copod_tcn          static=0.0824 oracle=0.2376 val=0.1642
+[eval] wadi               transformer_fc     static=0.0301 oracle=0.2429 val=0.1139
+[eval] wadi               lstm_fc            static=0.1150 oracle=0.3165 val=0.0464
+[eval] wadi               anomalytransformer static=0.0059 oracle=0.1068 val=0.1068
+[eval] wadi               tcn_fc             static=0.0127 oracle=0.3040 val=0.0345
+[eval] wadi               micn_fc            static=0.0093 oracle=0.1565 val=0.0784
+[eval] wadi               vae_recon          static=0.0197 oracle=0.2475 val=0.0918
+[eval] wadi               moderntcn_fc       static=0.0124 oracle=0.1804 val=0.0998
+[eval] wadi               ae_recon           static=0.0212 oracle=0.2334 val=0.0422
+[eval] wadi               usad_recon         static=0.1372 oracle=0.1633 val=0.0777
+[eval] wadi               itransformer_fc    static=0.0128 oracle=0.1424 val=0.0275
+[eval] wadi               sbt                static=0.0184 oracle=0.0987 val=0.0987
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\cross_dataset_dynamic\CROSS_DATASET_DYNAMIC.md
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\cross_dataset_dynamic\CROSS_DATASET_DYNAMIC.csv
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\cross_dataset_dynamic\CROSS_DATASET_SUMMARY.csv
+wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\cross_dataset_dynamic\CROSS_DATASET_STABILITY.csv
+protocol               slug                                          model  n  mean_F1  median_F1  std_F1  min_F1  max_F1  mean_rank  rank_std  worst_rank  top3  wins  mean_P  mean_R  mean_PA  mean_AUC  mean_FPR
+  oracle            lstm_fc                       LSTM forecast-error only 10    0.648      0.670   0.209   0.316   0.969        4.1     1.578         7.0     3     1   0.687   0.675    0.837     0.886     0.075
+  oracle     transformer_fc                Transformer forecast-error only 10    0.633      0.661   0.226   0.243   0.948        4.9     1.446         7.0     3     0   0.681   0.648    0.833     0.883     0.065
+  oracle             tcn_fc                        TCN forecast-error only 10    0.636      0.669   0.190   0.304   0.874        5.6     3.262        12.0     3     1   0.687   0.631    0.847     0.794     0.088
+  oracle            micn_fc                       MICN forecast-error only 10    0.626      0.648   0.242   0.157   0.995        6.6     3.666        13.0     2     1   0.704   0.629    0.835     0.862     0.069
+  oracle          vae_recon                           VAE recon-error only 10    0.590      0.641   0.221   0.247   0.835        6.6     4.432        15.0     3     1   0.595   0.673    0.764     0.869     0.140
+  oracle          copod_tcn       COPOD(raw)+COPOD(TCN-latentWhiten)[maxZ] 10    0.585      0.561   0.204   0.238   0.995        7.7     3.822        12.0     2     1   0.610   0.667    0.741     0.835     0.120
+  oracle           ae_recon                            AE recon-error only 10    0.572      0.640   0.211   0.233   0.819        8.0     4.919        14.0     3     2   0.578   0.661    0.743     0.869     0.118
+  oracle       moderntcn_fc                  ModernTCN forecast-error only 10    0.612      0.609   0.246   0.180   0.966        8.0     2.757        12.0     1     0   0.680   0.632    0.797     0.858     0.108
+  oracle         copod_micn      COPOD(raw)+COPOD(MICN-latentWhiten)[maxZ] 10    0.584      0.536   0.208   0.241   0.940        8.1     3.562        12.0     2     1   0.607   0.621    0.770     0.808     0.102
+  oracle    copod_moderntcn COPOD(raw)+COPOD(ModernTCN-latentWhiten)[maxZ] 10    0.574      0.536   0.216   0.239   0.905        8.4     2.728        13.0     0     0   0.639   0.640    0.755     0.837     0.129
+  oracle         usad_recon                          USAD recon-error only 10    0.579      0.590   0.170   0.163   0.776        8.6     4.673        14.0     2     2   0.688   0.565    0.775     0.842     0.080
+  oracle        copod_setcn    COPOD(raw)+COPOD(SE-TCN-latentWhiten)[maxZ] 10    0.583      0.524   0.213   0.225   0.980        8.7     4.691        16.0     3     0   0.623   0.616    0.757     0.778     0.112
+  oracle    itransformer_fc               iTransformer forecast-error only 10    0.564      0.600   0.216   0.142   0.857        8.7     4.670        15.0     2     1   0.524   0.729    0.699     0.833     0.188
+  oracle         dcdetector              DCdetector contrastive-score only 10    0.521      0.508   0.195   0.250   0.891       11.3     3.874        15.0     1     0   0.524   0.579    0.727     0.833     0.100
+  oracle anomalytransformer            AnomalyTransformer recon-error only 10    0.443      0.442   0.186   0.107   0.790       14.4     0.917        16.0     0     0   0.427   0.581    0.581     0.646     0.248
+  oracle                sbt                             SBT view-diff only 10    0.292      0.257   0.192   0.039   0.612       15.7     0.640        16.0     0     0   0.245   0.473    0.500     0.390     0.331
+  static            lstm_fc                       LSTM forecast-error only 10    0.492      0.496   0.277   0.115   0.974        5.0     2.683        11.0     3     1   0.628   0.553    0.746     0.886     0.099
+  static    copod_moderntcn COPOD(raw)+COPOD(ModernTCN-latentWhiten)[maxZ] 10    0.456      0.525   0.262   0.042   0.792        5.9     2.879        11.0     3     0   0.642   0.509    0.732     0.837     0.177
+  static     transformer_fc                Transformer forecast-error only 10    0.526      0.575   0.273   0.030   0.929        6.2     2.960        13.0     2     0   0.640   0.538    0.800     0.883     0.040
+  static         usad_recon                          USAD recon-error only 10    0.512      0.534   0.175   0.137   0.753        6.6     5.765        14.0     5     4   0.621   0.509    0.750     0.842     0.105
+  static        copod_setcn    COPOD(raw)+COPOD(SE-TCN-latentWhiten)[maxZ] 10    0.427      0.448   0.257   0.075   0.793        7.1     4.300        14.0     4     1   0.609   0.483    0.696     0.778     0.191
+  static             tcn_fc                        TCN forecast-error only 10    0.448      0.473   0.240   0.013   0.766        7.3     4.451        15.0     3     1   0.550   0.464    0.743     0.794     0.112
+  static         copod_micn      COPOD(raw)+COPOD(MICN-latentWhiten)[maxZ] 10    0.435      0.469   0.265   0.010   0.796        7.6     4.104        16.0     2     0   0.608   0.491    0.718     0.808     0.176
+  static            micn_fc                       MICN forecast-error only 10    0.457      0.463   0.255   0.009   0.782        8.0     3.066        15.0     0     0   0.562   0.510    0.725     0.862     0.174
+  static       moderntcn_fc                  ModernTCN forecast-error only 10    0.482      0.461   0.269   0.012   0.961        8.0     4.171        14.0     2     0   0.547   0.549    0.691     0.858     0.125
+  static         dcdetector              DCdetector contrastive-score only 10    0.350      0.259   0.247   0.091   0.805        8.5     5.464        15.0     3     1   0.403   0.636    0.538     0.833     0.424
+  static          copod_tcn       COPOD(raw)+COPOD(TCN-latentWhiten)[maxZ] 10    0.421      0.399   0.276   0.039   0.790        8.6     3.826        15.0     0     0   0.637   0.462    0.702     0.835     0.165
+  static    itransformer_fc               iTransformer forecast-error only 10    0.371      0.347   0.288   0.013   0.810        8.9     4.989        15.0     2     2   0.512   0.460    0.718     0.833     0.163
+  static          vae_recon                           VAE recon-error only 10    0.402      0.377   0.251   0.020   0.761        9.4     2.691        14.0     0     0   0.503   0.511    0.699     0.869     0.207
+  static           ae_recon                            AE recon-error only 10    0.392      0.347   0.254   0.021   0.788        9.7     3.195        13.0     1     0   0.493   0.520    0.685     0.869     0.242
+  static anomalytransformer            AnomalyTransformer recon-error only 10    0.277      0.196   0.283   0.000   0.763       13.5     2.655        16.0     0     0   0.393   0.250    0.566     0.646     0.070
+  static                sbt                             SBT view-diff only 10    0.044      0.009   0.094   0.000   0.322       15.0     1.673        16.0     0     0   0.114   0.045    0.199     0.390     0.153
+     val     transformer_fc                Transformer forecast-error only 10    0.568      0.580   0.274   0.114   0.948        5.1     2.844        12.0     3     1   0.639   0.553    0.857     0.883     0.052
+     val            lstm_fc                       LSTM forecast-error only 10    0.589      0.638   0.274   0.046   0.964        5.4     3.583        13.0     5     1   0.621   0.596    0.838     0.886     0.054
+     val            micn_fc                       MICN forecast-error only 10    0.545      0.628   0.294   0.078   0.946        6.3     3.689        13.0     3     0   0.620   0.526    0.856     0.862     0.057
+     val    itransformer_fc               iTransformer forecast-error only 10    0.467      0.516   0.275   0.027   0.778        7.4     5.444        16.0     3     2   0.550   0.486    0.818     0.833     0.101
+     val       moderntcn_fc                  ModernTCN forecast-error only 10    0.525      0.452   0.276   0.100   0.966        7.5     4.201        13.0     3     0   0.556   0.538    0.794     0.858     0.083
+     val    copod_moderntcn COPOD(raw)+COPOD(ModernTCN-latentWhiten)[maxZ] 10    0.433      0.420   0.215   0.141   0.794        7.6     3.904        13.0     1     0   0.425   0.673    0.587     0.837     0.338
+     val          vae_recon                           VAE recon-error only 10    0.514      0.503   0.257   0.092   0.835        7.6     3.412        13.0     1     1   0.537   0.552    0.788     0.869     0.106
+     val             tcn_fc                        TCN forecast-error only 10    0.471      0.516   0.287   0.034   0.874        8.0     4.450        15.0     2     1   0.520   0.483    0.774     0.794     0.107
+     val          copod_tcn       COPOD(raw)+COPOD(TCN-latentWhiten)[maxZ] 10    0.470      0.459   0.275   0.102   0.990        8.3     5.041        16.0     3     2   0.512   0.591    0.668     0.835     0.209
+     val         usad_recon                          USAD recon-error only 10    0.476      0.462   0.213   0.078   0.760        8.7     3.900        16.0     1     1   0.556   0.520    0.733     0.842     0.167
+     val         copod_micn      COPOD(raw)+COPOD(MICN-latentWhiten)[maxZ] 10    0.483      0.536   0.208   0.166   0.788        8.8     3.995        14.0     2     1   0.511   0.622    0.680     0.808     0.262
+     val        copod_setcn    COPOD(raw)+COPOD(SE-TCN-latentWhiten)[maxZ] 10    0.417      0.369   0.210   0.123   0.793        9.2     4.261        15.0     2     0   0.432   0.641    0.582     0.778     0.343
+     val         dcdetector              DCdetector contrastive-score only 10    0.397      0.413   0.183   0.139   0.706        9.6     3.555        15.0     0     0   0.450   0.456    0.715     0.833     0.119
+     val           ae_recon                            AE recon-error only 10    0.484      0.487   0.249   0.042   0.767        9.7     4.337        15.0     1     0   0.530   0.510    0.783     0.869     0.083
+     val anomalytransformer            AnomalyTransformer recon-error only 10    0.277      0.187   0.222   0.057   0.740       12.5     3.931        16.0     0     0   0.324   0.479    0.556     0.646     0.270
+     val                sbt                             SBT view-diff only 10    0.171      0.099   0.181   0.035   0.589       14.0     2.757        16.0     0     0   0.181   0.300    0.416     0.390     0.330

@@ -1,0 +1,13 @@
+
+[dataset] wadi
+  [build] lstm_fc (forecast:LSTM:30)
+  LSTM H=30 265.4s
+    336.3s  N99 F1=0.1150 PA=0.5463 AUC=0.8031
+  [build] anomalytransformer (at)
+  anomaly_transformer 30.7s
+    114.6s  N99 F1=0.0059 PA=0.4087 AUC=0.4721  table F1=0.0059 (d=+0.0000)
+  [build] itransformer_fc (forecast:iTransformer:20)
+  iTransformer H=20 657.0s
+    717.4s  N99 F1=0.0128 PA=0.4954 AUC=0.6419
+
+[done]

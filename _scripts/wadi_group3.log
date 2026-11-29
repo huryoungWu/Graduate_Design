@@ -1,0 +1,19 @@
+
+[dataset] wadi
+  [build] tcn_fc (forecast:TCN:60)
+  TCN H=60 148.9s
+    190.9s  N99 F1=0.0127 PA=0.4630 AUC=0.7186
+  [build] micn_fc (forecast:MICN:60)
+  MICN H=60 79.1s
+    107.6s  N99 F1=0.0093 PA=0.4765 AUC=0.6987
+  [build] vae_recon (vae)
+  VAE 110.4s
+    125.7s  N99 F1=0.0197 PA=0.5988 AUC=0.7256
+  [build] moderntcn_fc (forecast:ModernTCN:20)
+  ModernTCN H=20 49.1s
+    66.6s  N99 F1=0.0124 PA=0.3434 AUC=0.6995
+  [build] sbt (sbt)
+  sbt 48.4s
+    144.0s  N99 F1=0.0184 PA=0.1620 AUC=0.3658  table F1=0.0184 (d=+0.0000)
+
+[done]

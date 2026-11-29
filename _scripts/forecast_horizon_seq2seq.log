@@ -1,0 +1,16 @@
+device=cuda | train=(495000, 45) test=(359936, 45) | n_eval=359,817 | horizons=[10, 20, 30, 40, 50, 60]
+[run ] Seq2Seq-LSTM H=10
+       MAE=0.4475 RMSE=1.1190 R2=0.8352 step1=0.4241 last=0.5037 (195.2s, 449,197 params)
+[run ] Seq2Seq-LSTM H=20
+       MAE=0.4304 RMSE=1.1230 R2=0.8340 step1=0.4048 last=0.5230 (214.1s, 449,197 params)
+[run ] Seq2Seq-LSTM H=30
+       MAE=0.4971 RMSE=1.2395 R2=0.7978 step1=0.4056 last=0.6577 (235.9s, 449,197 params)
+[run ] Seq2Seq-LSTM H=40
+       MAE=0.4844 RMSE=1.1696 R2=0.8200 step1=0.4221 last=0.6466 (252.1s, 449,197 params)
+[run ] Seq2Seq-LSTM H=50
+       MAE=0.5549 RMSE=1.2795 R2=0.7845 step1=0.4433 last=0.7295 (272.4s, 449,197 params)
+[run ] Seq2Seq-LSTM H=60
+       MAE=0.7055 RMSE=1.9796 R2=0.4842 step1=0.5201 last=0.9098 (305.5s, 449,197 params)
+
+Done. Results: C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\forecast_horizon_sweep\results.csv
+Report: C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\forecast_horizon_sweep\FORECAST_HORIZON_SWEEP.md

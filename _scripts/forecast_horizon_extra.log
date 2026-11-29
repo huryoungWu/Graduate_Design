@@ -1,0 +1,28 @@
+device=cuda | train=(495000, 45) test=(359936, 45) | n_eval=359,817 | horizons=[10, 20, 30, 40, 50, 60]
+[run ] TimesNet H=10
+       MAE=0.4237 RMSE=1.0447 R2=0.8564 step1=0.4225 last=0.4320 (33.4s, 49,154 params)
+[run ] TimesNet H=20
+       MAE=0.4567 RMSE=1.0721 R2=0.8487 step1=0.4449 last=0.4671 (34.2s, 78,404 params)
+[run ] TimesNet H=30
+       MAE=0.4662 RMSE=1.0861 R2=0.8447 step1=0.4428 last=0.4688 (37.4s, 107,654 params)
+[run ] TimesNet H=40
+       MAE=0.4916 RMSE=1.1095 R2=0.8380 step1=0.4662 last=0.4875 (37.6s, 136,904 params)
+[run ] TimesNet H=50
+       MAE=0.4865 RMSE=1.1059 R2=0.8390 step1=0.4692 last=0.4895 (45.3s, 166,154 params)
+[run ] TimesNet H=60
+       MAE=0.4886 RMSE=1.1077 R2=0.8385 step1=0.4789 last=0.4776 (40.8s, 195,404 params)
+[run ] Seq2Seq-LSTM H=10
+       MAE=0.4273 RMSE=1.1455 R2=0.8273 step1=0.4241 last=0.4679 (425.6s, 449,197 params)
+[run ] Seq2Seq-LSTM H=20
+       MAE=0.5130 RMSE=1.3802 R2=0.7493 step1=0.4766 last=0.6477 (703.2s, 449,197 params)
+[run ] Seq2Seq-LSTM H=30
+       MAE=0.4924 RMSE=1.2525 R2=0.7935 step1=0.4629 last=0.6398 (1140.1s, 449,197 params)
+[run ] Seq2Seq-LSTM H=40
+       MAE=0.4536 RMSE=1.2330 R2=0.7999 step1=0.4556 last=0.5388 (602.9s, 449,197 params)
+[run ] Seq2Seq-LSTM H=50
+       MAE=0.5381 RMSE=1.4520 R2=0.7225 step1=0.4923 last=0.7185 (568.2s, 449,197 params)
+[run ] Seq2Seq-LSTM H=60
+       MAE=0.4671 RMSE=1.2379 R2=0.7983 step1=0.4577 last=0.5939 (686.3s, 449,197 params)
+
+Done. Results: C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\forecast_horizon_sweep\results.csv
+Report: C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\forecast_horizon_sweep\FORECAST_HORIZON_SWEEP.md

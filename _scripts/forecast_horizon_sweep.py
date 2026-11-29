@@ -26,6 +26,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -52,6 +53,12 @@ from models.forecasting.tcn import build_model as build_tcn  # noqa: E402
 from models.forecasting.transformer import (  # noqa: E402
     build_model as build_transformer,
 )
+from models.forecasting.timesnet import (  # noqa: E402
+    build_model as build_timesnet,
+)
+from models.forecasting.seq2seq_lstm import (  # noqa: E402
+    build_model as build_seq2seq,
+)
 from repro_anomaly_transformer.robust_dfa_fusion import (  # noqa: E402
     _clip_train,
 )
@@ -65,8 +72,35 @@ BUILDERS = {
     "LSTM": build_lstm,
     "Transformer": build_transformer,
     "iTransformer": build_itransformer,
+    "TimesNet": build_timesnet,
+    "Seq2Seq-LSTM": build_seq2seq,
 }
-ORDER = ["TCN", "ModernTCN", "MICN", "LSTM", "Transformer", "iTransformer"]
+ORDER = ["TCN", "ModernTCN", "MICN", "LSTM", "Transformer",
+         "iTransformer", "TimesNet", "Seq2Seq-LSTM"]
+
+
+def load_scaler():
+    """Scaler used by the standardized cache (all forecast runs share it)."""
+    meta = json.load(open(ROOT / "runs" / "itransformer_swat" / "meta.json",
+                          encoding="utf-8"))
+    return (np.asarray(meta["scaler"]["mean"], dtype=np.float64),
+            np.asarray(meta["scaler"]["scale"], dtype=np.float64))
+
+
+def channel_mape(true_phys, pred_phys, thr):
+    """Per-channel physical-space MAPE, averaged over valid channels.
+
+    A point is valid when |y| > thr[channel]; thr is 1% of the channel's
+    P99(|y|) on the test segment.
+    """
+    mask = np.abs(true_phys) > thr[None, None, :]
+    safe = np.where(np.abs(true_phys) > 0, true_phys, 1.0)
+    rel = np.where(mask, np.abs((true_phys - pred_phys) / safe), 0.0)
+    cnt = mask.sum(axis=0)                      # [H, C]
+    ch = rel.sum(axis=0) / np.maximum(cnt, 1) * 100.0
+    ch = np.where(cnt > 0, ch, np.nan)
+    n = np.isfinite(ch).sum(axis=1)
+    return np.where(n > 0, np.nansum(ch, axis=1) / np.maximum(n, 1), np.nan)
 
 
 class HorizonDS(Dataset):
@@ -108,20 +142,34 @@ def train_one(name, pred_len, Xtr, args, device):
             x = x.to(device, non_blocking=True)
             y = y.to(device, non_blocking=True)
             opt.zero_grad(set_to_none=True)
-            loss = loss_fn(model(x), y)
+            if name == "Seq2Seq-LSTM":
+                # Full teacher forcing: one LSTM pass over the target
+                # sequence instead of a Python loop per horizon step.
+                hidden, cell = model.encoder(x)
+                dec_in = torch.cat(
+                    [torch.zeros_like(y[:, :1]), y[:, :-1]], dim=1)
+                out, _ = model.decoder.lstm(dec_in, (hidden, cell))
+                loss = loss_fn(model.decoder.fc(out), y)
+            elif hasattr(model, "training_loss"):
+                loss = model.training_loss(x, y)
+            else:
+                loss = loss_fn(model(x), y)
             loss.backward()
             opt.step()
     return model.eval(), time.time() - t0, n_params
 
 
 @torch.inference_mode()
-def evaluate(model, Xte, pred_len, n_eval, args, device):
+def evaluate(model, Xte, pred_len, n_eval, args, device,
+             mean=None, scale=None, thr=None):
     ds = HorizonDS(Xte, args.seq_len, pred_len, args.horizon,
                    n_windows=n_eval)
     loader = DataLoader(ds, batch_size=args.eval_batch, shuffle=False,
                         num_workers=0)
     abs_sum = np.zeros(pred_len, dtype=np.float64)
     sq_sum = np.zeros(pred_len, dtype=np.float64)
+    rel_sum = np.zeros((pred_len, Xte.shape[1]), dtype=np.float64)
+    rel_cnt = np.zeros_like(rel_sum)
     sse = sy = sy2 = 0.0
     total = 0
     for x, y in loader:
@@ -135,12 +183,28 @@ def evaluate(model, Xte, pred_len, n_eval, args, device):
         sy += float(y.sum())
         sy2 += float((y * y).sum())
         total += y.numel()
+        if mean is not None and scale is not None and thr is not None:
+            y_phys = y.cpu().numpy() * scale + mean
+            p_phys = pred.cpu().numpy() * scale + mean
+            mask = np.abs(y_phys) > thr[None, None, :]
+            safe = np.where(np.abs(y_phys) > 0, y_phys, 1.0)
+            rel = np.where(mask, np.abs((y_phys - p_phys) / safe), 0.0)
+            rel_sum += rel.sum(axis=0)
+            rel_cnt += mask.sum(axis=0)
     per_step_count = (total // pred_len)
     mae_step = abs_sum / per_step_count
     mse_step = sq_sum / per_step_count
     rmse_step = np.sqrt(mse_step)
     sst = sy2 - sy * sy / max(total, 1)
     r2 = 1.0 - sse / sst if sst > 0 else float("nan")
+    if mean is not None and scale is not None and thr is not None:
+        ch = rel_sum / np.maximum(rel_cnt, 1) * 100.0
+        ch = np.where(rel_cnt > 0, ch, np.nan)
+        n = np.isfinite(ch).sum(axis=1)
+        mape_step = np.where(
+            n > 0, np.nansum(ch, axis=1) / np.maximum(n, 1), np.nan)
+    else:
+        mape_step = np.full(pred_len, np.nan)
     return {
         "MAE": float(mae_step.mean()),
         "RMSE": float(np.sqrt(mse_step.mean())),
@@ -149,14 +213,18 @@ def evaluate(model, Xte, pred_len, n_eval, args, device):
         "MAE_step_last": float(mae_step[-1]),
         "RMSE_step1": float(rmse_step[0]),
         "RMSE_step_last": float(rmse_step[-1]),
-    }, mae_step, rmse_step
+        "MAPE": float(np.nanmean(mape_step)),
+        "MAPE_step1": float(mape_step[0]),
+        "MAPE_step_last": float(mape_step[-1]),
+    }, mae_step, rmse_step, mape_step
 
 
-def persistence_steps(Xte, n_eval, seq_len, hmax):
-    """Per-step MAE/RMSE of repeating the last input value."""
+def persistence_steps(Xte, n_eval, seq_len, hmax,
+                      mean=None, scale=None, thr=None):
+    """Per-step MAE/RMSE/MAPE of repeating the last input value."""
     last = np.asarray(Xte[seq_len - 1:seq_len - 1 + n_eval],
                       dtype=np.float64)
-    mae, rmse, mse = [], [], []
+    mae, rmse, mse, mape = [], [], [], []
     for k in range(1, hmax + 1):
         target = np.asarray(
             Xte[seq_len + k - 1:seq_len + k - 1 + n_eval], dtype=np.float64)
@@ -164,7 +232,21 @@ def persistence_steps(Xte, n_eval, seq_len, hmax):
         mae.append(float(np.abs(err).mean()))
         mse.append(float((err * err).mean()))
         rmse.append(float(np.sqrt((err * err).mean())))
-    return np.asarray(mae), np.asarray(rmse), np.asarray(mse)
+        if mean is not None and scale is not None and thr is not None:
+            ly = last * scale + mean
+            ty = target * scale + mean
+            mask = np.abs(ty) > thr[None, :]
+            safe = np.where(np.abs(ty) > 0, ty, 1.0)
+            rel = np.where(mask, np.abs((ty - ly) / safe), 0.0)
+            cnt = mask.sum(axis=0)
+            ch = rel.sum(axis=0) / np.maximum(cnt, 1) * 100.0
+            ch = np.where(cnt > 0, ch, np.nan)
+            valid = np.isfinite(ch)
+            mape.append(float(ch[valid].mean()) if valid.any() else np.nan)
+        else:
+            mape.append(np.nan)
+    return (np.asarray(mae), np.asarray(rmse), np.asarray(mse),
+            np.asarray(mape))
 
 
 def write_markdown(results, per_step, args, path):
@@ -280,7 +362,11 @@ def make_plots(results, per_step, horizons, out_dir):
     plt.close(fig)
 
     # per-step MAE: one subplot per model
-    fig, axes = plt.subplots(2, 3, figsize=(15, 7.5), sharex=True)
+    ncols = 4
+    nrows = int(np.ceil(len(ORDER) / ncols))
+    fig, axes = plt.subplots(nrows, ncols,
+                              figsize=(4.6 * ncols, 3.6 * nrows),
+                              sharex=True)
     for ax, m in zip(axes.ravel(), ORDER):
         sub = per_step[(per_step.model == m) & (per_step.pred_len > 0)]
         for h in horizons:
@@ -305,6 +391,9 @@ def main():
                     default=[10, 20, 30, 40, 50, 60])
     ap.add_argument("--seq-len", type=int, default=60)
     ap.add_argument("--horizon", type=int, default=1)
+    ap.add_argument("--hmax", type=int, default=0,
+                    help="fixed max horizon for evaluation window; "
+                         "0 = max(--horizons)")
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--max-batches", type=int, default=400)
     ap.add_argument("--batch-size", type=int, default=512)
@@ -312,6 +401,8 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out-dir", default=str(OUT))
+    ap.add_argument("--no-report", action="store_true",
+                    help="skip markdown/plots (one-row runs)")
     ap.add_argument("--force", action="store_true",
                     help="rerun already completed model/H rows")
     args = ap.parse_args()
@@ -322,7 +413,12 @@ def main():
     Xtr = np.load(CACHE / "train_X.npy")
     Xte = np.load(CACHE / "test_X.npy")
     Xtr, Xte = _clip_train(Xtr, Xte)
-    hmax = max(args.horizons)
+    scaler_mean, scaler_scale = load_scaler()
+    Xte_phys = Xte * scaler_scale + scaler_mean
+    thr = 0.01 * np.percentile(np.abs(Xte_phys), 99, axis=0)
+    hmax = args.hmax if args.hmax > 0 else max(args.horizons)
+    if hmax < max(args.horizons):
+        raise SystemExit("--hmax must be >= max(--horizons)")
     n_eval = len(Xte) - args.seq_len - args.horizon - hmax + 2
     if n_eval <= 0:
         raise SystemExit("test set too short for requested horizons")
@@ -344,11 +440,13 @@ def main():
         ps_rows = pd.read_csv(ps_path).to_dict("records")
 
     # persistence baseline (per step, then aggregated per H)
-    p_mae, p_rmse, p_mse = persistence_steps(
-        Xte, n_eval, args.seq_len, hmax)
+    p_mae, p_rmse, p_mse, p_mape = persistence_steps(
+        Xte, n_eval, args.seq_len, hmax,
+        scaler_mean, scaler_scale, thr)
     p_curves = pd.DataFrame({
         "model": "persistence", "pred_len": 0,
-        "step": np.arange(1, hmax + 1), "MAE": p_mae, "RMSE": p_rmse})
+        "step": np.arange(1, hmax + 1), "MAE": p_mae,
+        "RMSE": p_rmse, "MAPE": p_mape})
     ps_rows = [r for r in ps_rows if r.get("model") != "persistence"]
     ps_rows += p_curves.to_dict("records")
     for h in args.horizons:
@@ -367,6 +465,9 @@ def main():
             "MAE_step_last": float(p_mae[h - 1]),
             "RMSE_step1": float(p_rmse[0]),
             "RMSE_step_last": float(p_rmse[h - 1]),
+            "MAPE": float(np.nanmean(p_mape[:h])),
+            "MAPE_step1": float(p_mape[0]),
+            "MAPE_step_last": float(p_mape[h - 1]),
         })
         done.add(("persistence", h))
 
@@ -377,8 +478,9 @@ def main():
                 continue
             print(f"[run ] {name} H={h}", flush=True)
             model, train_s, n_params = train_one(name, h, Xtr, args, device)
-            met, mae_step, rmse_step = evaluate(
-                model, Xte, h, n_eval, args, device)
+            met, mae_step, rmse_step, mape_step = evaluate(
+                model, Xte, h, n_eval, args, device,
+                scaler_mean, scaler_scale, thr)
             del model
             if device.type == "cuda":
                 torch.cuda.empty_cache()
@@ -394,7 +496,8 @@ def main():
             for k in range(h):
                 ps_rows.append({"model": name, "pred_len": h, "step": k + 1,
                                 "MAE": float(mae_step[k]),
-                                "RMSE": float(rmse_step[k])})
+                                "RMSE": float(rmse_step[k]),
+                                "MAPE": float(mape_step[k])})
             pd.DataFrame(res_rows).to_csv(res_path, index=False,
                                           encoding="utf-8-sig")
             pd.DataFrame(ps_rows).to_csv(ps_path, index=False,
@@ -408,12 +511,13 @@ def main():
     per_step = pd.DataFrame(ps_rows)
     results.to_csv(res_path, index=False, encoding="utf-8-sig")
     per_step.to_csv(ps_path, index=False, encoding="utf-8-sig")
-    write_markdown(results, per_step,
-                   argparse.Namespace(**vars(args)),
-                   out_dir / "FORECAST_HORIZON_SWEEP.md")
-    make_plots(results, per_step, args.horizons, out_dir)
+    if not args.no_report:
+        write_markdown(results, per_step,
+                       argparse.Namespace(**vars(args)),
+                       out_dir / "FORECAST_HORIZON_SWEEP.md")
+        make_plots(results, per_step, args.horizons, out_dir)
+        print(f"Report: {out_dir / 'FORECAST_HORIZON_SWEEP.md'}")
     print(f"\nDone. Results: {res_path}")
-    print(f"Report: {out_dir / 'FORECAST_HORIZON_SWEEP.md'}")
 
 
 if __name__ == "__main__":

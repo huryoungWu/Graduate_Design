@@ -1,0 +1,78 @@
+
+[plot] batadal
+  days=95 points/day=24
+    day 10/95
+    day 20/95
+    day 30/95
+    day 40/95
+    day 50/95
+    day 60/95
+    day 70/95
+    day 80/95
+    day 90/95
+    day 95/95
+
+[plot] leakdb_hanoi1000
+  days=44 points/day=48
+    day 10/44
+    day 20/44
+    day 30/44
+    day 40/44
+    day 44/44
+
+[plot] leakdb_hanoi500
+  days=4 points/day=48
+    day 4/4
+
+[plot] leakdb_net1
+  days=171 points/day=48
+    day 10/171
+    day 20/171
+    day 30/171
+    day 40/171
+    day 50/171
+    day 60/171
+    day 70/171
+    day 80/171
+    day 90/171
+    day 100/171
+    day 110/171
+    day 120/171
+    day 130/171
+    day 140/171
+    day 150/171
+    day 160/171
+    day 170/171
+    day 171/171
+
+[plot] psm
+  days=54 points/day=1440
+    day 10/54
+    day 20/54
+    day 30/54
+    day 40/54
+    day 50/54
+    day 54/54
+
+[plot] sml_machine-1-1
+  days=8 points/day=1440
+    day 8/8
+
+[plot] sml_machine-1-2
+  days=13 points/day=1440
+    day 10/13
+    day 13/13
+
+[plot] sml_machine-2-1
+  days=10 points/day=1440
+    day 10/10
+
+[plot] swat
+  days=5 points/day=86400
+    day 5/5
+
+[plot] wadi
+  days=2 points/day=86400
+    day 2/2
+
+[done] figures -> C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\cross_dataset_dynamic\daily_plots
