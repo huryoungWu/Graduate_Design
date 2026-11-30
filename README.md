@@ -1,66 +1,106 @@
-# TCN 优化变体在旧版 DFA-COPOD 融合下的对比
+# 工业时序预测 / 异常检测（重构版）
 
-- BASE-raw = raw COPOD + variant-raw COPOD, mean_z (配置 r+t mean)
-- BASE-whiten = raw COPOD + variant-whiten COPOD, max_z (配置 r+w max)
-- 变体：TCN（普通）、ModernTCN、MICN、SE-TCN；全部使用相同训练预算/截断/尾部归一化。
-- 表中每格为 P/R/F1（Normal99）。
+仓库现在分为两个互不依赖的包，各自只保留 3 个代码文件：
 
-## BASE-raw
+```text
+forecasting/
+  data.py        # 10 个 clean 数据集预处理 + 缓存 + 滑窗
+  models.py      # 10 个预测架构 + 训练/推理/规模/延迟
+  run.py         # CLI + 鲁棒性 + 指标 + SUMMARY
+  README.md
 
-| dataset | TCN | ModernTCN | MICN | SE-TCN | best |
-|---|---|---|---|---|---|
-| batadal | 0.709/0.529/0.606 | 0.701/0.529/0.603 | 0.734/0.511/0.603 | 0.677/0.511/0.582 | TCN |
-| leakdb_hanoi500 | 0.000/0.000/0.000 | 0.324/0.122/0.178 | 0.200/0.031/0.053 | 0.000/0.000/0.000 | ModernTCN |
-| leakdb_hanoi1000 | 0.000/0.000/0.000 | 0.298/0.106/0.156 | 0.000/0.000/0.000 | 0.000/0.000/0.000 | ModernTCN |
-| leakdb_net1 | 0.838/0.501/0.627 | 0.897/0.641/0.748 | 0.878/0.639/0.739 | 0.854/0.356/0.503 | ModernTCN |
-| psm | 1.000/0.001/0.002 | 1.000/0.001/0.003 | 1.000/0.003/0.006 | 1.000/0.001/0.002 | MICN |
-| sml_machine-1-1 | 0.858/0.193/0.316 | 0.823/0.188/0.306 | 0.798/0.195/0.313 | 0.759/0.201/0.317 | SE-TCN |
-| sml_machine-1-2 | 0.666/0.383/0.487 | 0.630/0.394/0.485 | 0.652/0.383/0.483 | 0.663/0.382/0.484 | TCN |
-| sml_machine-2-1 | 0.532/0.051/0.093 | 0.749/0.162/0.267 | 0.618/0.091/0.158 | 0.622/0.073/0.130 | ModernTCN |
-| swat | 0.927/0.673/0.780 | 0.909/0.675/0.775 | 0.877/0.459/0.602 | 0.908/0.619/0.736 | TCN |
-| wadi | 0.353/0.149/0.210 | 0.142/0.042/0.065 | 0.281/0.104/0.152 | 0.361/0.162/0.224 | SE-TCN |
+anomaly_detection/
+  data.py        # 独立预处理（不 import forecasting）
+  models.py      # 22 个检测器 + 训练/推理 + CLI + SUMMARY
+  thresholds.py  # mode 0 静态 + mode 1..6 动态阈值
+  README.md
+```
 
-## BASE-whiten
+两个包都不 import 旧 `models/`、`repro_anomaly_transformer/`、`_scripts/`，也互不 import。
+旧三个目录已在 SWaT 验收通过后删除；根目录的一次性脚本仍引用旧代码，已停用。
 
-| dataset | TCN | ModernTCN | MICN | SE-TCN | best |
-|---|---|---|---|---|---|
-| batadal | 0.683/0.624/0.652 | 0.739/0.588/0.655 | 0.746/0.584/0.655 | 0.706/0.620/0.660 | SE-TCN |
-| leakdb_hanoi500 | 0.547/1.000/0.708 | 0.428/1.000/0.599 | 0.428/1.000/0.599 | 0.432/1.000/0.603 | TCN |
-| leakdb_hanoi1000 | 0.054/0.826/0.101 | 0.085/1.000/0.157 | 0.087/1.000/0.159 | 0.067/0.924/0.125 | MICN |
-| leakdb_net1 | 0.884/0.641/0.743 | 0.859/0.667/0.751 | 0.871/0.651/0.745 | 0.868/0.634/0.732 | ModernTCN |
-| psm | 0.962/0.020/0.039 | 0.849/0.021/0.042 | 0.594/0.005/0.010 | 0.712/0.040/0.075 | SE-TCN |
-| sml_machine-1-1 | 0.906/0.180/0.300 | 0.948/0.460/0.619 | 0.841/0.413/0.554 | 0.901/0.182/0.303 | ModernTCN |
-| sml_machine-1-2 | 0.593/0.366/0.452 | 0.564/0.318/0.407 | 0.601/0.279/0.381 | 0.681/0.346/0.459 | SE-TCN |
-| sml_machine-2-1 | 0.600/0.242/0.345 | 0.795/0.315/0.451 | 0.747/0.235/0.357 | 0.575/0.352/0.437 | ModernTCN |
-| swat | 0.966/0.668/0.790 | 0.976/0.666/0.792 | 0.972/0.675/0.796 | 0.966/0.673/0.793 | MICN |
-| wadi | 0.178/0.054/0.082 | 0.182/0.058/0.088 | 0.198/0.061/0.093 | 0.192/0.055/0.086 | MICN |
+## 数据集（10 个 clean 多元数据集）
 
-## 最优变体 vs 普通 TCN vs 已跑完的预测/重构基线
+PSM、SML machine-1-1 / 1-2 / 2-1、BATADAL、LeakDB hanoi500 / hanoi1000 / net1、SWaT、WADI。
+预处理协议：训练段只含正常；验证集取测试段正例段的前 20%；StandardScaler 只在训练段拟合；
+SWaT/WADI 按 `period` 切分且保留全部列，其余数据集删除训练段恒定列。
 
-| dataset | best variant | best config | P | R | F1 | PA-F1 | AUC | plain TCN F1 | dF1 | best FC | FC F1 | best RC | RC F1 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| batadal | SE-TCN | BASE-whiten | 0.706 | 0.620 | 0.660 | 0.886 | 0.887 | 0.652 | +0.008 | FC-ModernTCN | 0.531 | RC-USAD | 0.544 |
-| leakdb_hanoi500 | TCN | BASE-whiten | 0.547 | 1.000 | 0.708 | 0.708 | 0.999 | 0.708 | +0.000 | FC-LSTM | 0.599 | RC-VAE | 0.628 |
-| leakdb_hanoi1000 | MICN | BASE-whiten | 0.087 | 1.000 | 0.159 | 0.159 | 0.891 | 0.101 | +0.059 | FC-ModernTCN | 0.116 | RC-USAD | 0.753 |
-| leakdb_net1 | ModernTCN | BASE-whiten | 0.859 | 0.667 | 0.751 | 0.948 | 0.954 | 0.743 | +0.007 | FC-ModernTCN | 0.672 | RC-AE | 0.788 |
-| psm | SE-TCN | BASE-whiten | 0.712 | 0.040 | 0.075 | 0.607 | 0.664 | 0.039 | +0.036 | FC-ModernTCN | 0.505 | RC-USAD | 0.381 |
-| sml_machine-1-1 | ModernTCN | BASE-whiten | 0.948 | 0.460 | 0.619 | 0.975 | 0.938 | 0.316 | +0.303 | FC-LSTM | 0.639 | RC-VAE | 0.443 |
-| sml_machine-1-2 | TCN | BASE-raw | 0.666 | 0.383 | 0.487 | 0.726 | 0.894 | 0.487 | +0.000 | FC-LSTM | 0.443 | RC-USAD | 0.512 |
-| sml_machine-2-1 | ModernTCN | BASE-whiten | 0.795 | 0.315 | 0.451 | 0.901 | 0.793 | 0.345 | +0.107 | FC-LSTM | 0.365 | RC-USAD | 0.523 |
-| swat | MICN | BASE-whiten | 0.972 | 0.675 | 0.796 | 0.888 | 0.884 | 0.790 | +0.006 | FC-Transformer | 0.784 | RC-VAE | 0.751 |
-| wadi | SE-TCN | BASE-raw | 0.361 | 0.162 | 0.224 | 0.555 | 0.770 | 0.210 | +0.014 | — | nan | — | nan |
+缓存由两份 `data.py` 从原始数据重建到各自 `cache/`，删除 `runs/` 不影响复现：
 
-## 均值（10 个数据集）
+```bash
+python -I forecasting/data.py --datasets all --force
+python -I anomaly_detection/data.py --datasets all --force
+```
 
-| baseline | variant | mean P | mean R | mean F1 | mean PA-F1 | mean AUC |
-|---|---|---|---|---|---|---|
-| BASE-raw | TCN | 0.5884 | 0.2481 | 0.3120 | 0.5472 | 0.7857 |
-| BASE-raw | ModernTCN | 0.6473 | 0.2862 | 0.3585 | 0.7808 | 0.8183 |
-| BASE-raw | MICN | 0.6036 | 0.2415 | 0.3109 | 0.7063 | 0.7925 |
-| BASE-raw | SE-TCN | 0.5842 | 0.2305 | 0.2979 | 0.5592 | 0.7744 |
-| BASE-whiten | TCN | 0.6373 | 0.4620 | 0.4213 | 0.7022 | 0.8348 |
-| BASE-whiten | ModernTCN | 0.6426 | 0.5093 | 0.4561 | 0.7326 | 0.8369 |
-| BASE-whiten | MICN | 0.6083 | 0.4903 | 0.4351 | 0.7180 | 0.8085 |
-| BASE-whiten | SE-TCN | 0.6100 | 0.4826 | 0.4273 | 0.6966 | 0.7786 |
+## 时序预测
 
-Note: WADI has no completed forecast/reconstruction baselines; SMAP/BattLeDIM are excluded (degenerate pointwise labels).
+10 个架构：TCN、ModernTCN、MICN、LSTM、Transformer、iTransformer、TimesNet、
+Seq2Seq-LSTM、RNN、GraphWaveNet（统一相关系数图）。
+
+指标：物理量纲 MAE / RMSE / MAPE / P95-APE / ER5%；训练输入按训练段 0.1%/99.9% 裁剪，
+评估目标保持原始尺度；参数量、模型大小、单次推理延迟；
+噪声/缺失鲁棒性；10 数据集稳定性。
+
+```bash
+python -I forecasting/run.py --datasets swat --models all
+python -I forecasting/run.py --datasets all --models all
+python -I forecasting/run.py --summary
+```
+
+结果：`forecasting/<model>/<dataset>/{metrics.json,predictions.npz}`；
+汇总：`forecasting/SUMMARY.csv`、`forecasting/SUMMARY.md`。
+
+## 异常检测
+
+| 大类 | 子类 | 模型 |
+|---|---|---|
+| statistical | pointwise_density | COPOD(raw)、ECOD、HBOS |
+| traditional_ml | pointwise_isolation | IsolationForest、LOF、OCSVM |
+| deep_learning | prediction_based | Transformer/LSTM/TCN/MICN/ModernTCN/iTransformer forecast-error |
+| deep_learning | reconstruction_based | AE、VAE、USAD |
+| deep_learning | association_based | AnomalyTransformer、DCdetector、SBT |
+| hybrid | multi_evidence | COPOD(raw)+COPOD(TCN/MICN/SE-TCN/ModernTCN-latentWhiten)[maxZ] |
+
+阈值：`mode=0` 静态 Normal99（默认）；`mode=1..6` 为 raw rolling / freeze / normal buffer /
+clip / hysteresis / fallback，窗口 1/6/24 h 由数据集采样率换算。所有动态方案只使用
+t-1 及之前分数，验证集选方案，测试集只做最终评估。
+
+指标：P / R / F1 / PA-F1 / AUC / FPR；静态、验证集选方案、oracle 三口径；18 个动态方案的
+鲁棒性；10 数据集稳定性；参数量、模型大小、单次推理延迟。
+
+```bash
+python -I anomaly_detection/models.py --datasets swat --models all
+python -I anomaly_detection/models.py --datasets all --models all
+python -I anomaly_detection/models.py --summary
+```
+
+结果：`anomaly_detection/<category>/<subcategory>/<model>/<dataset>/{metrics.json,scores.npz}`；
+汇总：`anomaly_detection/SUMMARY.csv`、`SUMMARY_DYNAMIC.csv`、`SUMMARY.md`。
+
+## 指标口径说明
+
+- 预测 MAPE / P95-APE / ER5% 的主口径只统计 `|y| > 1% * P99(|y|)` 的点（与旧报告一致），
+  并排除 P99(|y|)<=1e-8 或有效点 <max(30,20%) 的近常量/稀疏通道；
+  `metrics.json` 另存 `mape_floor`（分母 `max(|y|, 1% train_std)`）作为辅助。
+- MAE / RMSE / MAPE 先逐通道再宏平均；pooled 值见 `metrics.json`。
+- 延迟为 batch=1 的中位数，在训练设备上测量；模型大小为参数+buffer 字节数，
+  经典模型另计 `fitted_state_bytes`。
+- 预测残差分支默认沿用旧协议的 `alignment_lag=59`；`--alignment-lag 60` 可切换为修正对齐。
+
+## 生成物
+
+旧 `runs/`、`logs/`、图表、`__pycache__`、旧报告以及旧 `models/`、`repro_anomaly_transformer/`、`_scripts/`
+均已删除；新缓存和结果全部由上述命令重建。`test.py` 是独立单文件实现，可继续使用；
+根目录其余一次性脚本已停用。
+
+
+## 当前结果状态
+
+- 数据：10 个 clean 数据集缓存已重建（`forecasting/cache/` 与 `anomaly_detection/cache/`，逐字节一致）。
+- 时序预测：10 模型 × 10 数据集 = 100 个结果；汇总见 `forecasting/SUMMARY.csv/.md`。
+- 异常检测：22 模型 × 10 数据集 = 220 个结果；汇总见
+  `anomaly_detection/SUMMARY.csv/.md`、`SUMMARY_WIDE.csv`、`SUMMARY_DYNAMIC.csv`。
+- SWaT 论文表复现：17/17 模型命中，static F1 最大偏差 0.0005（`anomaly_detection/SUMMARY.md`
+  的“SWaT 复现核对”）。
+- 旧 `models/`、`repro_anomaly_transformer/`、`_scripts/` 已删除；新包从零可运行：
+  `python -I forecasting/run.py --summary` 与 `python -I anomaly_detection/models.py --summary`。

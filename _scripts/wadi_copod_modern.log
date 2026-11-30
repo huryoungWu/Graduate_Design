@@ -1,7 +1,0 @@
-
-[dataset] wadi
-  [build] copod_moderntcn (copod_moderntcn)
-  ModernTCN latent COPOD 66.5s
-    120.7s  N99 F1=0.0876 PA=0.5056 AUC=0.7493  table F1=0.0876 (d=+0.0000)
-
-[done]

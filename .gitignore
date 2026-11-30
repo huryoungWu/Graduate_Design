@@ -24,3 +24,16 @@ _repos/
 *.pkl
 __pycache__/
 *.py[cod]
+
+# 新包的缓存与结果（可重建）
+forecasting/cache/
+anomaly_detection/cache/
+forecasting/*/*/metrics.json
+forecasting/*/*/H*/metrics.json
+forecasting/SUMMARY.csv
+forecasting/SUMMARY.md
+anomaly_detection/*/*/*/*/metrics.json
+anomaly_detection/SUMMARY.csv
+anomaly_detection/SUMMARY_DYNAMIC.csv
+anomaly_detection/SUMMARY_WIDE.csv
+anomaly_detection/SUMMARY.md

@@ -1,7 +1,0 @@
-
-[dataset] wadi
-  [build] transformer_fc (forecast:Transformer:40)
-  Transformer H=40 668.6s
-    748.6s  N99 F1=0.0301 PA=0.6055 AUC=0.8180
-
-[done]

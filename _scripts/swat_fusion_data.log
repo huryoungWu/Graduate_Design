@@ -1,5 +1,0 @@
-saved C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\runs\swat_fusion\swat_fusion_data.npz
-raw P/R/F1/PA/AUC 0.843 0.694 0.761 0.869 0.879
-micn P/R/F1/PA/AUC 0.549 0.036 0.067 0.866 0.859
-micnw P/R/F1/PA/AUC 0.27 0.01 0.019 0.148 0.826
-dc P/R/F1/PA/AUC 0.867 0.752 0.805 0.895 0.872
