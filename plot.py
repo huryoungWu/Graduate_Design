@@ -1,61 +1,54 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib import font_manager
 
-fonts = [f.name for f in font_manager.fontManager.ttflist]
-candidates = ['Microsoft YaHei', 'SimHei', 'Noto Sans CJK SC', 'Arial Unicode MS']
-font = next((f for f in candidates if f in fonts), 'DejaVu Sans')
-plt.rcParams['font.family'] = font
+# 中文字体设置（按本机环境任选其一）
+plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei', 'Arial Unicode MS']
 plt.rcParams['axes.unicode_minus'] = False
 
-np.random.seed(42)
+# 构造模拟数据
+t = np.linspace(0, 10, 300)
+obs = np.sin(t) + 0.25 * np.sin(3 * t) + 0.1 * np.cos(7 * t)
 
-# ---------- 1. 构造带异常的信号 ----------
-n = 200
-t = np.arange(n)
-z = 1.0 + 0.3 * np.sin(t / 12) + 0.15 * np.random.randn(n)
-# 注入几个异常点
-anomaly_idx = [60, 95, 130, 165]
-z[anomaly_idx] += np.array([2.2, 1.8, 2.5, 1.6])
+fig, axes = plt.subplots(2, 1, figsize=(9, 7))
+fig.suptitle('工业时序数据驱动的预测与异常检测', fontsize=16, y=0.98)
 
-# ---------- 2. 因果滚动分位数阈值 ----------
-w = 30          # 窗口长度
-p = 0.95        # 分位数
-tau = np.full(n, np.nan)
-for i in range(w, n):
-    win = z[i - w:i]          # 只用过去，不含当前点
-    tau[i] = np.quantile(win, p)
+# ---------- 右上：时序预测 ----------
+ax1 = axes[0]
+pred = obs.copy()
+split_idx = int(len(t) * 0.72)
+pred[split_idx:] = obs[split_idx:] + 0.12 * np.sin(np.linspace(0, 4, len(t)-split_idx))
 
-alerts = z > tau
+ax1.plot(t, obs, color='#1f5f7a', lw=2.2, label='异常分数')
+ax1.plot(t[split_idx:], pred[split_idx:], color='#e39b6b', lw=2, ls='--', label='预测数据')
+ax1.axvline(t[split_idx], color='#d98f5c', ls=':', lw=1.5)
+ax1.text(t[split_idx]+0.15, max(obs)*0.95, '预测区间', color='#b9703f', fontsize=11)
 
-# ---------- 3. 绘图 ----------
-fig, ax = plt.subplots(figsize=(12, 5.5), dpi=180)
+ax1.set_title('时序预测', fontsize=13)
+ax1.set_xlabel('时间')
+ax1.set_ylabel('数值', rotation=90)
+ax1.set_xticks([]); ax1.set_yticks([])
+ax1.spines['top'].set_visible(False)
+ax1.spines['right'].set_visible(False)
+ax1.legend(loc='lower right', frameon=False)
 
-ax.plot(t, z, color='#2b6cb0', lw=1.4, label='观测值 $z_t$')
-ax.plot(t, tau, color='#c53030', lw=1.8, ls='--', label=r'因果滚动分位阈值 $\tau_t$')
+# ---------- 右下：异常检测 ----------
+ax2 = axes[1]
+anom_t = np.array([2.0, 4.8, 6.9, 8.7])
+anom_v = np.array([1.55, -0.75, 1.45, -0.95])
+threshold = 1.2
 
-# 高亮窗口区域（取一个时刻示意）
-i_demo = 100
-ax.axvspan(i_demo - w, i_demo, color='#f6ad55', alpha=0.18, label=f'滚动窗口 $w={w}$')
+ax2.plot(t, obs, color='#1f5f7a', lw=2.2, label='异常分数')
+ax2.axhline(threshold, color='#d9a441', ls='--', lw=1.5, label='检测阈值')
+ax2.axhline(-threshold, color='#d9a441', ls='--', lw=1.5)
+ax2.scatter(anom_t, anom_v, color='#c0392b', s=55, zorder=5, label='异常点')
 
-# 异常点
-ax.scatter(t[alerts & ~np.isnan(tau)], z[alerts & ~np.isnan(tau)],
-           color='#e53e3e', s=55, zorder=5, label=r'报警点 $z_t>\tau_t$')
+ax2.set_title('异常检测', fontsize=13)
+ax2.set_xlabel('时间')
+ax2.set_ylabel('数值', rotation=90)
+ax2.set_xticks([]); ax2.set_yticks([])
+ax2.spines['top'].set_visible(False)
+ax2.spines['right'].set_visible(False)
+ax2.legend(loc='lower right', frameon=False, ncol=3)
 
-# 标注公式
-ax.text(0.02, 0.96,
-        r'$\tau_t=\inf\{x:\ \frac{1}{w}\sum_{i=1}^{w}\mathbf{1}\{z_{t-i+1}\leq x\}\geq p\}$',
-        transform=ax.transAxes, fontsize=13, va='top',
-        bbox=dict(boxstyle='round,pad=0.4', fc='white', ec='gray', alpha=0.9))
-
-ax.set_xlabel('时间 $t$')
-ax.set_ylabel('数值')
-ax.set_title(f'因果滚动分位数阈值示意（$w={w}$, $p={p}$）')
-ax.legend(loc='lower right', fontsize=9)
-ax.grid(alpha=0.25)
-
-plt.tight_layout()
-path = 'causal_rolling_quantile_threshold.png'
-fig.savefig(path, bbox_inches='tight')
+plt.tight_layout(rect=[0, 0, 1, 0.95])
 plt.show()
-print(path)

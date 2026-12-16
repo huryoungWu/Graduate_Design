@@ -1,0 +1,20 @@
+{
+  "model": "itransformer_s_revin_res",
+  "params": 77756,
+  "size_bytes": 311024,
+  "latency_ms": 1.0569000151008368,
+  "latency_p95_ms": 1.3647999148815868,
+  "train_time_s": 92.38310956954956,
+  "pred_len": 60,
+  "protocol": "all 60 steps, streaming; physical",
+  "mae": 2.050614937270988,
+  "rmse": 3.5076404286061633,
+  "mape": 2.777090932481927,
+  "p95_ape": 5.295454545454546,
+  "er5_pct": 5.802241852024279,
+  "retained_ratio": 0.9670336840419133,
+  "valid_channels": 44,
+  "n_points": 21589020,
+  "n_channels": 45,
+  "mape_note": "histogram P95, 0.25% bins, cap 1000%"
+}

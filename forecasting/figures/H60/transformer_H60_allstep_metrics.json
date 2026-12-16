@@ -1,0 +1,20 @@
+{
+  "model": "transformer",
+  "params": 759564,
+  "size_bytes": 3038256,
+  "latency_ms": 1.525549974758178,
+  "latency_p95_ms": 2.8726249875035137,
+  "train_time_s": 224.45093870162964,
+  "pred_len": 60,
+  "protocol": "all 60 steps, streaming; physical",
+  "mae": 6.237922011437394,
+  "rmse": 12.341983863975344,
+  "mape": 10.659900912128903,
+  "p95_ape": 65.99431818181819,
+  "er5_pct": 27.09217773068522,
+  "retained_ratio": 0.9670336840419133,
+  "valid_channels": 44,
+  "n_points": 21589020,
+  "n_channels": 45,
+  "mape_note": "histogram P95, 0.25% bins, cap 1000%"
+}

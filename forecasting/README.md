@@ -1,12 +1,14 @@
 # forecasting —— 时序预测包
 
-独立的时序预测实现，不 import 仓库其它代码。3 个代码文件：
+独立的时序预测实现，不 import 仓库其它代码。4 个代码文件：
 
 | 文件 | 作用 |
 |---|---|
 | `data.py` | 10 个 clean 数据集预处理、缓存、滑窗、物理量纲反变换 |
-| `models.py` | 10 个预测架构 + 训练/推理/规模/延迟 |
+| `models.py` | 10 个预测架构 + iTransformer 变体 + 训练/推理/规模/延迟 |
 | `run.py` | CLI、鲁棒性扰动、指标、SUMMARY |
+| `seed_study.py` | 多种子复核（同协议重复训练，结果写入 `seed_study_swat.json`） |
+| `stability_analysis.py` | 跨 10 数据集的鲁棒性/泛化性/稳定性汇总 |
 
 ## 数据集（10 个 clean 多元数据集）
 
