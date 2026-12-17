@@ -1,0 +1,2524 @@
+[horizon] total=180 done=0 todo=180 datasets=5 models=6 horizons=[10, 20, 30, 40, 50, 60] eval_max_windows=5000
+
+[run] (1/180) itransformer_s_revin_res_msconv batadal H=10 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.840627
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.526179
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.294796
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.132182
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.013834
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.935377
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.896035
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.877280
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.868931
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.866270
+[ok] itransformer_s_revin_res_msconv batadal          H=10 MAE=4.5507 RMSE=5.7821 MAPE=19.43% P95=52.6% ER5=73.25% params=74,581 lat=0.92ms
+[done] itransformer_s_revin_res_msconv batadal H=10 用时 4.7s （累计 4.7s）
+
+[run] (2/180) itransformer_s_revin_res batadal H=10 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.830396
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.500856
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.258114
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.088196
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.970588
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.902390
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.869101
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.853082
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.845318
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.842581
+[ok] itransformer_s_revin_res batadal          H=10 MAE=4.5232 RMSE=5.7464 MAPE=18.96% P95=51.1% ER5=73.06% params=73,930 lat=0.81ms
+[done] itransformer_s_revin_res batadal H=10 用时 3.4s （累计 8.2s）
+
+[run] (3/180) itransformer batadal H=10 ...
+  [itransformer] epoch 1/10 MSE=0.947367
+  [itransformer] epoch 2/10 MSE=0.750793
+  [itransformer] epoch 3/10 MSE=0.707153
+  [itransformer] epoch 4/10 MSE=0.684179
+  [itransformer] epoch 5/10 MSE=0.667272
+  [itransformer] epoch 6/10 MSE=0.653263
+  [itransformer] epoch 7/10 MSE=0.643000
+  [itransformer] epoch 8/10 MSE=0.635968
+  [itransformer] epoch 9/10 MSE=0.632153
+  [itransformer] epoch 10/10 MSE=0.630697
+[ok] itransformer   batadal          H=10 MAE=3.8739 RMSE=5.2870 MAPE=15.66% P95=43.4% ER5=67.00% params=411,402 lat=0.76ms
+[done] itransformer batadal H=10 用时 7.0s （累计 15.2s）
+
+[run] (4/180) transformer batadal H=10 ...
+  [transformer] epoch 1/10 MSE=1.116940
+  [transformer] epoch 2/10 MSE=0.900363
+  [transformer] epoch 3/10 MSE=0.784368
+  [transformer] epoch 4/10 MSE=0.708648
+  [transformer] epoch 5/10 MSE=0.656808
+  [transformer] epoch 6/10 MSE=0.626614
+  [transformer] epoch 7/10 MSE=0.609671
+  [transformer] epoch 8/10 MSE=0.600461
+  [transformer] epoch 9/10 MSE=0.595682
+  [transformer] epoch 10/10 MSE=0.593933
+[ok] transformer    batadal          H=10 MAE=3.8639 RMSE=5.1940 MAPE=15.38% P95=40.5% ER5=67.91% params=456,552 lat=0.77ms
+[done] transformer batadal H=10 用时 9.2s （累计 24.4s）
+
+[run] (5/180) lstm batadal H=10 ...
+  [lstm] epoch 1/10 MSE=1.104626
+  [lstm] epoch 2/10 MSE=0.904327
+  [lstm] epoch 3/10 MSE=0.808147
+  [lstm] epoch 4/10 MSE=0.736592
+  [lstm] epoch 5/10 MSE=0.681948
+  [lstm] epoch 6/10 MSE=0.645681
+  [lstm] epoch 7/10 MSE=0.623935
+  [lstm] epoch 8/10 MSE=0.611524
+  [lstm] epoch 9/10 MSE=0.605411
+  [lstm] epoch 10/10 MSE=0.603108
+[ok] lstm           batadal          H=10 MAE=3.9151 RMSE=5.2063 MAPE=15.65% P95=40.0% ER5=68.85% params=263,784 lat=0.46ms
+[done] lstm batadal H=10 用时 3.8s （累计 28.2s）
+
+[run] (6/180) tcn batadal H=10 ...
+  [tcn] epoch 1/10 MSE=1.211502
+  [tcn] epoch 2/10 MSE=1.149041
+  [tcn] epoch 3/10 MSE=1.097081
+  [tcn] epoch 4/10 MSE=1.057625
+  [tcn] epoch 5/10 MSE=1.025252
+  [tcn] epoch 6/10 MSE=0.999982
+  [tcn] epoch 7/10 MSE=0.980988
+  [tcn] epoch 8/10 MSE=0.968785
+  [tcn] epoch 9/10 MSE=0.962455
+  [tcn] epoch 10/10 MSE=0.959516
+[ok] tcn            batadal          H=10 MAE=5.1722 RMSE=6.4863 MAPE=21.77% P95=52.0% ER5=78.03% params=75,688 lat=0.66ms
+[done] tcn batadal H=10 用时 2.6s （累计 30.9s）
+
+[run] (7/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=10 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.342073
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.254006
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.216968
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.209556
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.205667
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.202849
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.201157
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.200059
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.199389
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.199242
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=10 MAE=0.0137 RMSE=0.0317 MAPE=15.73% P95=47.2% ER5=61.61% params=74,089 lat=0.91ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=10 用时 9.8s （累计 40.7s）
+
+[run] (8/180) itransformer_s_revin_res sml_machine-1-1 H=10 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.343304
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.251499
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.213375
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.206800
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.203192
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.200883
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.199347
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.198397
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.197715
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.197705
+[ok] itransformer_s_revin_res sml_machine-1-1  H=10 MAE=0.0137 RMSE=0.0317 MAPE=15.75% P95=47.2% ER5=62.00% params=73,546 lat=0.67ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=10 用时 8.8s （累计 49.5s）
+
+[run] (9/180) itransformer sml_machine-1-1 H=10 ...
+  [itransformer] epoch 1/10 MSE=0.396508
+  [itransformer] epoch 2/10 MSE=0.248171
+  [itransformer] epoch 3/10 MSE=0.227424
+  [itransformer] epoch 4/10 MSE=0.218438
+  [itransformer] epoch 5/10 MSE=0.213110
+  [itransformer] epoch 6/10 MSE=0.209776
+  [itransformer] epoch 7/10 MSE=0.207777
+  [itransformer] epoch 8/10 MSE=0.206416
+  [itransformer] epoch 9/10 MSE=0.205734
+  [itransformer] epoch 10/10 MSE=0.205469
+[ok] itransformer   sml_machine-1-1  H=10 MAE=0.0171 RMSE=0.0384 MAPE=17.21% P95=52.8% ER5=65.48% params=410,634 lat=0.77ms
+[done] itransformer sml_machine-1-1 H=10 用时 18.8s （累计 68.3s）
+
+[run] (10/180) transformer sml_machine-1-1 H=10 ...
+  [transformer] epoch 1/10 MSE=0.673933
+  [transformer] epoch 2/10 MSE=0.388404
+  [transformer] epoch 3/10 MSE=0.316357
+  [transformer] epoch 4/10 MSE=0.282397
+  [transformer] epoch 5/10 MSE=0.263468
+  [transformer] epoch 6/10 MSE=0.251960
+  [transformer] epoch 7/10 MSE=0.244734
+  [transformer] epoch 8/10 MSE=0.240494
+  [transformer] epoch 9/10 MSE=0.238185
+  [transformer] epoch 10/10 MSE=0.237307
+[ok] transformer    sml_machine-1-1  H=10 MAE=0.0269 RMSE=0.0488 MAPE=31.54% P95=105.8% ER5=80.04% params=448,044 lat=0.78ms
+[done] transformer sml_machine-1-1 H=10 用时 29.5s （累计 97.8s）
+
+[run] (11/180) lstm sml_machine-1-1 H=10 ...
+  [lstm] epoch 1/10 MSE=0.684103
+  [lstm] epoch 2/10 MSE=0.376328
+  [lstm] epoch 3/10 MSE=0.302623
+  [lstm] epoch 4/10 MSE=0.269120
+  [lstm] epoch 5/10 MSE=0.250894
+  [lstm] epoch 6/10 MSE=0.239922
+  [lstm] epoch 7/10 MSE=0.233057
+  [lstm] epoch 8/10 MSE=0.228993
+  [lstm] epoch 9/10 MSE=0.226785
+  [lstm] epoch 10/10 MSE=0.225897
+[ok] lstm           sml_machine-1-1  H=10 MAE=0.0263 RMSE=0.0489 MAPE=28.34% P95=88.6% ER5=80.26% params=252,972 lat=0.45ms
+[done] lstm sml_machine-1-1 H=10 用时 11.5s （累计 109.3s）
+
+[run] (12/180) tcn sml_machine-1-1 H=10 ...
+  [tcn] epoch 1/10 MSE=1.011366
+  [tcn] epoch 2/10 MSE=0.633293
+  [tcn] epoch 3/10 MSE=0.470209
+  [tcn] epoch 4/10 MSE=0.412594
+  [tcn] epoch 5/10 MSE=0.388452
+  [tcn] epoch 6/10 MSE=0.374672
+  [tcn] epoch 7/10 MSE=0.365879
+  [tcn] epoch 8/10 MSE=0.359799
+  [tcn] epoch 9/10 MSE=0.358126
+  [tcn] epoch 10/10 MSE=0.357762
+[ok] tcn            sml_machine-1-1  H=10 MAE=0.0262 RMSE=0.0446 MAPE=30.00% P95=93.6% ER5=82.46% params=71,404 lat=0.62ms
+[done] tcn sml_machine-1-1 H=10 用时 6.8s （累计 116.2s）
+
+[run] (13/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=10 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.092987
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.892423
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.777902
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.723455
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.698161
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.682027
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.672711
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.666057
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.662897
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.661476
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=10 MAE=0.0187 RMSE=0.0416 MAPE=73.18% P95=245.9% ER5=80.32% params=74,335 lat=0.89ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=10 用时 8.9s （累计 125.1s）
+
+[run] (14/180) itransformer_s_revin_res sml_machine-1-2 H=10 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.092508
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.886942
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.769259
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.712911
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.687787
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.672901
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.663519
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.658074
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.654953
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.653991
+[ok] itransformer_s_revin_res sml_machine-1-2  H=10 MAE=0.0186 RMSE=0.0415 MAPE=71.75% P95=237.8% ER5=80.72% params=73,738 lat=0.69ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=10 用时 8.2s （累计 133.3s）
+
+[run] (15/180) itransformer sml_machine-1-2 H=10 ...
+  [itransformer] epoch 1/10 MSE=0.749526
+  [itransformer] epoch 2/10 MSE=0.629661
+  [itransformer] epoch 3/10 MSE=0.606897
+  [itransformer] epoch 4/10 MSE=0.595816
+  [itransformer] epoch 5/10 MSE=0.588025
+  [itransformer] epoch 6/10 MSE=0.581788
+  [itransformer] epoch 7/10 MSE=0.578033
+  [itransformer] epoch 8/10 MSE=0.575609
+  [itransformer] epoch 9/10 MSE=0.574286
+  [itransformer] epoch 10/10 MSE=0.573770
+[ok] itransformer   sml_machine-1-2  H=10 MAE=0.0189 RMSE=0.0413 MAPE=78.07% P95=263.5% ER5=84.44% params=411,018 lat=0.78ms
+[done] itransformer sml_machine-1-2 H=10 用时 18.0s （累计 151.2s）
+
+[run] (16/180) transformer sml_machine-1-2 H=10 ...
+  [transformer] epoch 1/10 MSE=0.841650
+  [transformer] epoch 2/10 MSE=0.684659
+  [transformer] epoch 3/10 MSE=0.640278
+  [transformer] epoch 4/10 MSE=0.620089
+  [transformer] epoch 5/10 MSE=0.609273
+  [transformer] epoch 6/10 MSE=0.602462
+  [transformer] epoch 7/10 MSE=0.598124
+  [transformer] epoch 8/10 MSE=0.595477
+  [transformer] epoch 9/10 MSE=0.593986
+  [transformer] epoch 10/10 MSE=0.593309
+[ok] transformer    sml_machine-1-2  H=10 MAE=0.0223 RMSE=0.0442 MAPE=102.92% P95=328.8% ER5=88.59% params=452,298 lat=0.78ms
+[done] transformer sml_machine-1-2 H=10 用时 24.7s （累计 175.9s）
+
+[run] (17/180) lstm sml_machine-1-2 H=10 ...
+  [lstm] epoch 1/10 MSE=0.863619
+  [lstm] epoch 2/10 MSE=0.693475
+  [lstm] epoch 3/10 MSE=0.649620
+  [lstm] epoch 4/10 MSE=0.624678
+  [lstm] epoch 5/10 MSE=0.610549
+  [lstm] epoch 6/10 MSE=0.602458
+  [lstm] epoch 7/10 MSE=0.597474
+  [lstm] epoch 8/10 MSE=0.594671
+  [lstm] epoch 9/10 MSE=0.593340
+  [lstm] epoch 10/10 MSE=0.592687
+[ok] lstm           sml_machine-1-2  H=10 MAE=0.0222 RMSE=0.0443 MAPE=101.66% P95=316.5% ER5=88.39% params=258,378 lat=0.44ms
+[done] lstm sml_machine-1-2 H=10 用时 9.7s （累计 185.6s）
+
+[run] (18/180) tcn sml_machine-1-2 H=10 ...
+  [tcn] epoch 1/10 MSE=1.059397
+  [tcn] epoch 2/10 MSE=0.945645
+  [tcn] epoch 3/10 MSE=0.868785
+  [tcn] epoch 4/10 MSE=0.816454
+  [tcn] epoch 5/10 MSE=0.787719
+  [tcn] epoch 6/10 MSE=0.767664
+  [tcn] epoch 7/10 MSE=0.756137
+  [tcn] epoch 8/10 MSE=0.749466
+  [tcn] epoch 9/10 MSE=0.744525
+  [tcn] epoch 10/10 MSE=0.742380
+[ok] tcn            sml_machine-1-2  H=10 MAE=0.0319 RMSE=0.0525 MAPE=125.76% P95=434.6% ER5=93.49% params=73,546 lat=0.63ms
+[done] tcn sml_machine-1-2 H=10 用时 6.0s （累计 191.6s）
+
+[run] (19/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=10 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.652639
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.180154
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.143870
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.130433
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.122212
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.116269
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.111923
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.109118
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.107561
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.106897
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=10 MAE=22.6750 RMSE=35.5793 MAPE=8.16% P95=21.8% ER5=37.11% params=79,583 lat=0.91ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=10 用时 17.9s （累计 209.5s）
+
+[run] (20/180) itransformer_s_revin_res leakdb_hanoi1000 H=10 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.642419
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.171634
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.138520
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.126197
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.117925
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.111560
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.106908
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.103917
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.102235
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.101599
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=10 MAE=21.9622 RMSE=34.7010 MAPE=8.05% P95=21.5% ER5=36.53% params=77,834 lat=0.65ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=10 用时 16.4s （累计 226.0s）
+
+[run] (21/180) itransformer leakdb_hanoi1000 H=10 ...
+  [itransformer] epoch 1/10 MSE=0.355726
+  [itransformer] epoch 2/10 MSE=0.112131
+  [itransformer] epoch 3/10 MSE=0.079732
+  [itransformer] epoch 4/10 MSE=0.067989
+  [itransformer] epoch 5/10 MSE=0.062217
+  [itransformer] epoch 6/10 MSE=0.058910
+  [itransformer] epoch 7/10 MSE=0.056804
+  [itransformer] epoch 8/10 MSE=0.055500
+  [itransformer] epoch 9/10 MSE=0.054847
+  [itransformer] epoch 10/10 MSE=0.054572
+[ok] itransformer   leakdb_hanoi1000 H=10 MAE=34.0307 RMSE=49.9532 MAPE=13.75% P95=32.7% ER5=51.89% params=419,210 lat=0.78ms
+[done] itransformer leakdb_hanoi1000 H=10 用时 40.2s （累计 266.1s）
+
+[run] (22/180) transformer leakdb_hanoi1000 H=10 ...
+  [transformer] epoch 1/10 MSE=0.944058
+  [transformer] epoch 2/10 MSE=0.550612
+  [transformer] epoch 3/10 MSE=0.324121
+  [transformer] epoch 4/10 MSE=0.242762
+  [transformer] epoch 5/10 MSE=0.201890
+  [transformer] epoch 6/10 MSE=0.171797
+  [transformer] epoch 7/10 MSE=0.155102
+  [transformer] epoch 8/10 MSE=0.145194
+  [transformer] epoch 9/10 MSE=0.139306
+  [transformer] epoch 10/10 MSE=0.137047
+[ok] transformer    leakdb_hanoi1000 H=10 MAE=156.3075 RMSE=190.1026 MAPE=30.51% P95=60.0% ER5=77.68% params=543,050 lat=0.77ms
+[done] transformer leakdb_hanoi1000 H=10 用时 19.8s （累计 285.9s）
+
+[run] (23/180) lstm leakdb_hanoi1000 H=10 ...
+  [lstm] epoch 1/10 MSE=0.991632
+  [lstm] epoch 2/10 MSE=0.517843
+  [lstm] epoch 3/10 MSE=0.275966
+  [lstm] epoch 4/10 MSE=0.186323
+  [lstm] epoch 5/10 MSE=0.146021
+  [lstm] epoch 6/10 MSE=0.123375
+  [lstm] epoch 7/10 MSE=0.111486
+  [lstm] epoch 8/10 MSE=0.104876
+  [lstm] epoch 9/10 MSE=0.101158
+  [lstm] epoch 10/10 MSE=0.099673
+[ok] lstm           leakdb_hanoi1000 H=10 MAE=95.5278 RMSE=125.2736 MAPE=26.88% P95=66.4% ER5=79.06% params=373,706 lat=0.46ms
+[done] lstm leakdb_hanoi1000 H=10 用时 8.9s （累计 294.8s）
+
+[run] (24/180) tcn leakdb_hanoi1000 H=10 ...
+  [tcn] epoch 1/10 MSE=1.119029
+  [tcn] epoch 2/10 MSE=0.876602
+  [tcn] epoch 3/10 MSE=0.674169
+  [tcn] epoch 4/10 MSE=0.523554
+  [tcn] epoch 5/10 MSE=0.424790
+  [tcn] epoch 6/10 MSE=0.363361
+  [tcn] epoch 7/10 MSE=0.325057
+  [tcn] epoch 8/10 MSE=0.304170
+  [tcn] epoch 9/10 MSE=0.293283
+  [tcn] epoch 10/10 MSE=0.289831
+[ok] tcn            leakdb_hanoi1000 H=10 MAE=244.9160 RMSE=281.8664 MAPE=72.39% P95=185.7% ER5=96.43% params=119,242 lat=0.64ms
+[done] tcn leakdb_hanoi1000 H=10 用时 6.0s （累计 300.7s）
+
+[run] (25/180) itransformer_s_revin_res_msconv leakdb_net1 H=10 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.593214
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.255719
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.215775
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.195304
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.182402
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.174273
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.168890
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.165623
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.163723
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.162932
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=10 MAE=3.8925 RMSE=9.2971 MAPE=8.87% P95=22.7% ER5=42.19% params=74,335 lat=0.88ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=10 用时 6.8s （累计 307.5s）
+
+[run] (26/180) itransformer_s_revin_res leakdb_net1 H=10 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.571237
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.245615
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.209656
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.191099
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.178899
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.170956
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.165780
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.162510
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.160657
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.159845
+[ok] itransformer_s_revin_res leakdb_net1      H=10 MAE=3.8708 RMSE=9.2770 MAPE=8.81% P95=22.6% ER5=41.94% params=73,738 lat=0.69ms
+[done] itransformer_s_revin_res leakdb_net1 H=10 用时 6.2s （累计 313.8s）
+
+[run] (27/180) itransformer leakdb_net1 H=10 ...
+  [itransformer] epoch 1/10 MSE=0.385136
+  [itransformer] epoch 2/10 MSE=0.153905
+  [itransformer] epoch 3/10 MSE=0.124783
+  [itransformer] epoch 4/10 MSE=0.109166
+  [itransformer] epoch 5/10 MSE=0.101540
+  [itransformer] epoch 6/10 MSE=0.097289
+  [itransformer] epoch 7/10 MSE=0.094367
+  [itransformer] epoch 8/10 MSE=0.092821
+  [itransformer] epoch 9/10 MSE=0.091883
+  [itransformer] epoch 10/10 MSE=0.091504
+[ok] itransformer   leakdb_net1      H=10 MAE=4.4180 RMSE=11.1523 MAPE=11.95% P95=23.5% ER5=44.31% params=411,018 lat=0.77ms
+[done] itransformer leakdb_net1 H=10 用时 13.6s （累计 327.3s）
+
+[run] (28/180) transformer leakdb_net1 H=10 ...
+  [transformer] epoch 1/10 MSE=0.879099
+  [transformer] epoch 2/10 MSE=0.520161
+  [transformer] epoch 3/10 MSE=0.321793
+  [transformer] epoch 4/10 MSE=0.258198
+  [transformer] epoch 5/10 MSE=0.220859
+  [transformer] epoch 6/10 MSE=0.196091
+  [transformer] epoch 7/10 MSE=0.181812
+  [transformer] epoch 8/10 MSE=0.174180
+  [transformer] epoch 9/10 MSE=0.170274
+  [transformer] epoch 10/10 MSE=0.168482
+[ok] transformer    leakdb_net1      H=10 MAE=8.1758 RMSE=13.9322 MAPE=18.30% P95=41.5% ER5=61.82% params=452,298 lat=0.78ms
+[done] transformer leakdb_net1 H=10 用时 18.3s （累计 345.6s）
+
+[run] (29/180) lstm leakdb_net1 H=10 ...
+  [lstm] epoch 1/10 MSE=0.923591
+  [lstm] epoch 2/10 MSE=0.520766
+  [lstm] epoch 3/10 MSE=0.311506
+  [lstm] epoch 4/10 MSE=0.210756
+  [lstm] epoch 5/10 MSE=0.175098
+  [lstm] epoch 6/10 MSE=0.155610
+  [lstm] epoch 7/10 MSE=0.144347
+  [lstm] epoch 8/10 MSE=0.138544
+  [lstm] epoch 9/10 MSE=0.135193
+  [lstm] epoch 10/10 MSE=0.133983
+[ok] lstm           leakdb_net1      H=10 MAE=10.0911 RMSE=16.7356 MAPE=23.31% P95=67.7% ER5=66.57% params=258,378 lat=0.44ms
+[done] lstm leakdb_net1 H=10 用时 7.3s （累计 352.9s）
+
+[run] (30/180) tcn leakdb_net1 H=10 ...
+  [tcn] epoch 1/10 MSE=1.097533
+  [tcn] epoch 2/10 MSE=0.872129
+  [tcn] epoch 3/10 MSE=0.693574
+  [tcn] epoch 4/10 MSE=0.558935
+  [tcn] epoch 5/10 MSE=0.468118
+  [tcn] epoch 6/10 MSE=0.408902
+  [tcn] epoch 7/10 MSE=0.372267
+  [tcn] epoch 8/10 MSE=0.350012
+  [tcn] epoch 9/10 MSE=0.341106
+  [tcn] epoch 10/10 MSE=0.336189
+[ok] tcn            leakdb_net1      H=10 MAE=9.6256 RMSE=16.0223 MAPE=23.26% P95=63.2% ER5=65.55% params=73,546 lat=0.62ms
+[done] tcn leakdb_net1 H=10 用时 4.5s （累计 357.4s）
+
+[run] (31/180) itransformer_s_revin_res_msconv batadal H=20 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=2.005488
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.714676
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.471070
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.278395
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.139124
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=1.054214
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=1.012135
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.991332
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.981836
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.977802
+[ok] itransformer_s_revin_res_msconv batadal          H=20 MAE=5.0860 RMSE=6.2203 MAPE=21.76% P95=55.4% ER5=76.87% params=75,231 lat=0.89ms
+[done] itransformer_s_revin_res_msconv batadal H=20 用时 3.6s （累计 360.9s）
+
+[run] (32/180) itransformer_s_revin_res batadal H=20 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.999390
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.695079
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.445915
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.251565
+  [itransformer_s_revin_res] epoch 5/10 MSE=1.113654
+  [itransformer_s_revin_res] epoch 6/10 MSE=1.031481
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.989856
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.968494
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.958282
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.954839
+[ok] itransformer_s_revin_res batadal          H=20 MAE=5.0315 RMSE=6.1679 MAPE=21.48% P95=55.1% ER5=76.59% params=74,580 lat=0.69ms
+[done] itransformer_s_revin_res batadal H=20 用时 3.3s （累计 364.2s）
+
+[run] (33/180) itransformer batadal H=20 ...
+  [itransformer] epoch 1/10 MSE=1.013337
+  [itransformer] epoch 2/10 MSE=0.809210
+  [itransformer] epoch 3/10 MSE=0.762273
+  [itransformer] epoch 4/10 MSE=0.740540
+  [itransformer] epoch 5/10 MSE=0.727192
+  [itransformer] epoch 6/10 MSE=0.717583
+  [itransformer] epoch 7/10 MSE=0.711293
+  [itransformer] epoch 8/10 MSE=0.706861
+  [itransformer] epoch 9/10 MSE=0.704284
+  [itransformer] epoch 10/10 MSE=0.703139
+[ok] itransformer   batadal          H=20 MAE=4.1933 RMSE=5.5688 MAPE=17.10% P95=46.5% ER5=69.72% params=412,692 lat=0.80ms
+[done] itransformer batadal H=20 用时 7.1s （累计 371.3s）
+
+[run] (34/180) transformer batadal H=20 ...
+  [transformer] epoch 1/10 MSE=1.147538
+  [transformer] epoch 2/10 MSE=0.963087
+  [transformer] epoch 3/10 MSE=0.868864
+  [transformer] epoch 4/10 MSE=0.808223
+  [transformer] epoch 5/10 MSE=0.758561
+  [transformer] epoch 6/10 MSE=0.722000
+  [transformer] epoch 7/10 MSE=0.699649
+  [transformer] epoch 8/10 MSE=0.687183
+  [transformer] epoch 9/10 MSE=0.681346
+  [transformer] epoch 10/10 MSE=0.679004
+[ok] transformer    batadal          H=20 MAE=4.2259 RMSE=5.5522 MAPE=17.04% P95=44.9% ER5=70.32% params=502,992 lat=0.80ms
+[done] transformer batadal H=20 用时 9.2s （累计 380.6s）
+
+[run] (35/180) lstm batadal H=20 ...
+  [lstm] epoch 1/10 MSE=1.129197
+  [lstm] epoch 2/10 MSE=0.952663
+  [lstm] epoch 3/10 MSE=0.871576
+  [lstm] epoch 4/10 MSE=0.814025
+  [lstm] epoch 5/10 MSE=0.763565
+  [lstm] epoch 6/10 MSE=0.725582
+  [lstm] epoch 7/10 MSE=0.700613
+  [lstm] epoch 8/10 MSE=0.686515
+  [lstm] epoch 9/10 MSE=0.679331
+  [lstm] epoch 10/10 MSE=0.676607
+[ok] lstm           batadal          H=20 MAE=4.2497 RMSE=5.5588 MAPE=17.18% P95=44.5% ER5=70.99% params=310,224 lat=0.45ms
+[done] lstm batadal H=20 用时 3.7s （累计 384.3s）
+
+[run] (36/180) tcn batadal H=20 ...
+  [tcn] epoch 1/10 MSE=1.212493
+  [tcn] epoch 2/10 MSE=1.159307
+  [tcn] epoch 3/10 MSE=1.114317
+  [tcn] epoch 4/10 MSE=1.080585
+  [tcn] epoch 5/10 MSE=1.053497
+  [tcn] epoch 6/10 MSE=1.033410
+  [tcn] epoch 7/10 MSE=1.018254
+  [tcn] epoch 8/10 MSE=1.007838
+  [tcn] epoch 9/10 MSE=1.001613
+  [tcn] epoch 10/10 MSE=0.999596
+[ok] tcn            batadal          H=20 MAE=5.3204 RMSE=6.6737 MAPE=22.22% P95=53.4% ER5=78.54% params=99,088 lat=0.63ms
+[done] tcn batadal H=20 用时 2.4s （累计 386.7s）
+
+[run] (37/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=20 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.369776
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.293021
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.245549
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.235844
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.230692
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.227419
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.225335
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.223974
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.223283
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.222981
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=20 MAE=0.0152 RMSE=0.0332 MAPE=16.91% P95=50.5% ER5=65.45% params=74,739 lat=0.87ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=20 用时 9.9s （累计 396.5s）
+
+[run] (38/180) itransformer_s_revin_res sml_machine-1-1 H=20 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.369937
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.288407
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.241771
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.232812
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.228122
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.225159
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.223349
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.222123
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.221461
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.221351
+[ok] itransformer_s_revin_res sml_machine-1-1  H=20 MAE=0.0152 RMSE=0.0333 MAPE=16.94% P95=50.7% ER5=65.49% params=74,196 lat=0.69ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=20 用时 9.0s （累计 405.6s）
+
+[run] (39/180) itransformer sml_machine-1-1 H=20 ...
+  [itransformer] epoch 1/10 MSE=0.446681
+  [itransformer] epoch 2/10 MSE=0.273651
+  [itransformer] epoch 3/10 MSE=0.247173
+  [itransformer] epoch 4/10 MSE=0.236623
+  [itransformer] epoch 5/10 MSE=0.230287
+  [itransformer] epoch 6/10 MSE=0.226769
+  [itransformer] epoch 7/10 MSE=0.224386
+  [itransformer] epoch 8/10 MSE=0.222948
+  [itransformer] epoch 9/10 MSE=0.222146
+  [itransformer] epoch 10/10 MSE=0.221820
+[ok] itransformer   sml_machine-1-1  H=20 MAE=0.0184 RMSE=0.0404 MAPE=17.85% P95=53.9% ER5=66.44% params=411,924 lat=0.78ms
+[done] itransformer sml_machine-1-1 H=20 用时 19.0s （累计 424.6s）
+
+[run] (40/180) transformer sml_machine-1-1 H=20 ...
+  [transformer] epoch 1/10 MSE=0.745859
+  [transformer] epoch 2/10 MSE=0.422667
+  [transformer] epoch 3/10 MSE=0.340262
+  [transformer] epoch 4/10 MSE=0.302385
+  [transformer] epoch 5/10 MSE=0.280879
+  [transformer] epoch 6/10 MSE=0.268403
+  [transformer] epoch 7/10 MSE=0.260959
+  [transformer] epoch 8/10 MSE=0.256477
+  [transformer] epoch 9/10 MSE=0.254272
+  [transformer] epoch 10/10 MSE=0.253239
+[ok] transformer    sml_machine-1-1  H=20 MAE=0.0282 RMSE=0.0505 MAPE=33.44% P95=115.5% ER5=80.95% params=486,744 lat=0.77ms
+[done] transformer sml_machine-1-1 H=20 用时 29.6s （累计 454.2s）
+
+[run] (41/180) lstm sml_machine-1-1 H=20 ...
+  [lstm] epoch 1/10 MSE=0.733869
+  [lstm] epoch 2/10 MSE=0.408101
+  [lstm] epoch 3/10 MSE=0.329974
+  [lstm] epoch 4/10 MSE=0.292990
+  [lstm] epoch 5/10 MSE=0.272719
+  [lstm] epoch 6/10 MSE=0.260739
+  [lstm] epoch 7/10 MSE=0.253472
+  [lstm] epoch 8/10 MSE=0.249104
+  [lstm] epoch 9/10 MSE=0.246837
+  [lstm] epoch 10/10 MSE=0.245942
+[ok] lstm           sml_machine-1-1  H=20 MAE=0.0284 RMSE=0.0507 MAPE=32.29% P95=106.8% ER5=81.38% params=291,672 lat=0.45ms
+[done] lstm sml_machine-1-1 H=20 用时 11.7s （累计 465.9s）
+
+[run] (42/180) tcn sml_machine-1-1 H=20 ...
+  [tcn] epoch 1/10 MSE=1.024079
+  [tcn] epoch 2/10 MSE=0.648381
+  [tcn] epoch 3/10 MSE=0.491611
+  [tcn] epoch 4/10 MSE=0.437166
+  [tcn] epoch 5/10 MSE=0.414373
+  [tcn] epoch 6/10 MSE=0.401193
+  [tcn] epoch 7/10 MSE=0.393944
+  [tcn] epoch 8/10 MSE=0.388372
+  [tcn] epoch 9/10 MSE=0.385041
+  [tcn] epoch 10/10 MSE=0.384256
+[ok] tcn            sml_machine-1-1  H=20 MAE=0.0283 RMSE=0.0465 MAPE=33.52% P95=104.8% ER5=83.52% params=90,904 lat=0.62ms
+[done] tcn sml_machine-1-1 H=20 用时 7.0s （累计 472.9s）
+
+[run] (43/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=20 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.171811
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.985881
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.860394
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.790308
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.759789
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.740963
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.729438
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.722908
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.719197
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.717490
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=20 MAE=0.0203 RMSE=0.0446 MAPE=75.87% P95=253.6% ER5=82.68% params=74,985 lat=0.88ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=20 用时 9.1s （累计 482.0s）
+
+[run] (44/180) itransformer_s_revin_res sml_machine-1-2 H=20 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.167421
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.979153
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.851378
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.782154
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.752600
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.735096
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.724213
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.717698
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.714088
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.713042
+[ok] itransformer_s_revin_res sml_machine-1-2  H=20 MAE=0.0202 RMSE=0.0445 MAPE=74.30% P95=247.0% ER5=82.53% params=74,388 lat=0.66ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=20 用时 8.3s （累计 490.3s）
+
+[run] (45/180) itransformer sml_machine-1-2 H=20 ...
+  [itransformer] epoch 1/10 MSE=0.768981
+  [itransformer] epoch 2/10 MSE=0.659649
+  [itransformer] epoch 3/10 MSE=0.638972
+  [itransformer] epoch 4/10 MSE=0.628914
+  [itransformer] epoch 5/10 MSE=0.621750
+  [itransformer] epoch 6/10 MSE=0.616329
+  [itransformer] epoch 7/10 MSE=0.612495
+  [itransformer] epoch 8/10 MSE=0.610393
+  [itransformer] epoch 9/10 MSE=0.608987
+  [itransformer] epoch 10/10 MSE=0.608433
+[ok] itransformer   sml_machine-1-2  H=20 MAE=0.0204 RMSE=0.0438 MAPE=82.75% P95=276.1% ER5=86.17% params=412,308 lat=0.79ms
+[done] itransformer sml_machine-1-2 H=20 用时 18.2s （累计 508.5s）
+
+[run] (46/180) transformer sml_machine-1-2 H=20 ...
+  [transformer] epoch 1/10 MSE=0.878808
+  [transformer] epoch 2/10 MSE=0.717225
+  [transformer] epoch 3/10 MSE=0.681103
+  [transformer] epoch 4/10 MSE=0.658204
+  [transformer] epoch 5/10 MSE=0.646441
+  [transformer] epoch 6/10 MSE=0.640289
+  [transformer] epoch 7/10 MSE=0.636192
+  [transformer] epoch 8/10 MSE=0.633566
+  [transformer] epoch 9/10 MSE=0.632252
+  [transformer] epoch 10/10 MSE=0.631493
+[ok] transformer    sml_machine-1-2  H=20 MAE=0.0251 RMSE=0.0482 MAPE=102.89% P95=328.1% ER5=91.28% params=494,868 lat=0.78ms
+[done] transformer sml_machine-1-2 H=20 用时 24.8s （累计 533.3s）
+
+[run] (47/180) lstm sml_machine-1-2 H=20 ...
+  [lstm] epoch 1/10 MSE=0.884081
+  [lstm] epoch 2/10 MSE=0.721787
+  [lstm] epoch 3/10 MSE=0.683825
+  [lstm] epoch 4/10 MSE=0.657716
+  [lstm] epoch 5/10 MSE=0.641597
+  [lstm] epoch 6/10 MSE=0.632352
+  [lstm] epoch 7/10 MSE=0.627146
+  [lstm] epoch 8/10 MSE=0.624191
+  [lstm] epoch 9/10 MSE=0.622722
+  [lstm] epoch 10/10 MSE=0.622075
+[ok] lstm           sml_machine-1-2  H=20 MAE=0.0234 RMSE=0.0464 MAPE=102.11% P95=312.3% ER5=89.47% params=300,948 lat=0.45ms
+[done] lstm sml_machine-1-2 H=20 用时 9.8s （累计 543.1s）
+
+[run] (48/180) tcn sml_machine-1-2 H=20 ...
+  [tcn] epoch 1/10 MSE=1.065455
+  [tcn] epoch 2/10 MSE=0.957928
+  [tcn] epoch 3/10 MSE=0.880547
+  [tcn] epoch 4/10 MSE=0.828991
+  [tcn] epoch 5/10 MSE=0.800463
+  [tcn] epoch 6/10 MSE=0.782119
+  [tcn] epoch 7/10 MSE=0.770971
+  [tcn] epoch 8/10 MSE=0.764411
+  [tcn] epoch 9/10 MSE=0.760693
+  [tcn] epoch 10/10 MSE=0.759739
+[ok] tcn            sml_machine-1-2  H=20 MAE=0.0324 RMSE=0.0537 MAPE=125.48% P95=434.7% ER5=93.63% params=94,996 lat=0.64ms
+[done] tcn sml_machine-1-2 H=20 用时 6.2s （累计 549.3s）
+
+[run] (49/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=20 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.201316
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.446468
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.275177
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.211547
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.181117
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.164613
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.155306
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.150073
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.147405
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.146300
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=20 MAE=28.9224 RMSE=44.6818 MAPE=8.95% P95=23.8% ER5=41.43% params=80,233 lat=0.93ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=20 用时 18.3s （累计 567.7s）
+
+[run] (50/180) itransformer_s_revin_res leakdb_hanoi1000 H=20 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.188182
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.435034
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.267925
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.205796
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.175450
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.159156
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.149860
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.144504
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.141747
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.140696
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=20 MAE=27.8606 RMSE=43.7314 MAPE=8.85% P95=23.7% ER5=40.80% params=78,484 lat=0.69ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=20 用时 17.0s （累计 584.6s）
+
+[run] (51/180) itransformer leakdb_hanoi1000 H=20 ...
+  [itransformer] epoch 1/10 MSE=0.449628
+  [itransformer] epoch 2/10 MSE=0.147727
+  [itransformer] epoch 3/10 MSE=0.115426
+  [itransformer] epoch 4/10 MSE=0.084158
+  [itransformer] epoch 5/10 MSE=0.073299
+  [itransformer] epoch 6/10 MSE=0.069132
+  [itransformer] epoch 7/10 MSE=0.066706
+  [itransformer] epoch 8/10 MSE=0.065207
+  [itransformer] epoch 9/10 MSE=0.064511
+  [itransformer] epoch 10/10 MSE=0.064193
+[ok] itransformer   leakdb_hanoi1000 H=20 MAE=37.8981 RMSE=53.8593 MAPE=14.44% P95=34.7% ER5=54.99% params=420,500 lat=0.77ms
+[done] itransformer leakdb_hanoi1000 H=20 用时 40.9s （累计 625.6s）
+
+[run] (52/180) transformer leakdb_hanoi1000 H=20 ...
+  [transformer] epoch 1/10 MSE=1.001500
+  [transformer] epoch 2/10 MSE=0.615940
+  [transformer] epoch 3/10 MSE=0.427441
+  [transformer] epoch 4/10 MSE=0.345256
+  [transformer] epoch 5/10 MSE=0.291123
+  [transformer] epoch 6/10 MSE=0.250533
+  [transformer] epoch 7/10 MSE=0.225286
+  [transformer] epoch 8/10 MSE=0.208990
+  [transformer] epoch 9/10 MSE=0.199000
+  [transformer] epoch 10/10 MSE=0.195045
+[ok] transformer    leakdb_hanoi1000 H=20 MAE=140.8885 RMSE=174.3308 MAPE=33.39% P95=86.3% ER5=80.40% params=668,180 lat=0.78ms
+[done] transformer leakdb_hanoi1000 H=20 用时 20.2s （累计 645.8s）
+
+[run] (53/180) lstm leakdb_hanoi1000 H=20 ...
+  [lstm] epoch 1/10 MSE=1.024971
+  [lstm] epoch 2/10 MSE=0.581052
+  [lstm] epoch 3/10 MSE=0.356601
+  [lstm] epoch 4/10 MSE=0.248285
+  [lstm] epoch 5/10 MSE=0.179052
+  [lstm] epoch 6/10 MSE=0.139138
+  [lstm] epoch 7/10 MSE=0.120808
+  [lstm] epoch 8/10 MSE=0.111622
+  [lstm] epoch 9/10 MSE=0.107529
+  [lstm] epoch 10/10 MSE=0.105987
+[ok] lstm           leakdb_hanoi1000 H=20 MAE=112.6405 RMSE=147.5818 MAPE=31.58% P95=88.4% ER5=81.32% params=498,836 lat=0.46ms
+[done] lstm leakdb_hanoi1000 H=20 用时 9.3s （累计 655.1s）
+
+[run] (54/180) tcn leakdb_hanoi1000 H=20 ...
+  [tcn] epoch 1/10 MSE=1.145905
+  [tcn] epoch 2/10 MSE=0.959467
+  [tcn] epoch 3/10 MSE=0.815357
+  [tcn] epoch 4/10 MSE=0.700499
+  [tcn] epoch 5/10 MSE=0.612760
+  [tcn] epoch 6/10 MSE=0.550414
+  [tcn] epoch 7/10 MSE=0.507624
+  [tcn] epoch 8/10 MSE=0.483026
+  [tcn] epoch 9/10 MSE=0.468475
+  [tcn] epoch 10/10 MSE=0.464087
+[ok] tcn            leakdb_hanoi1000 H=20 MAE=299.0034 RMSE=355.7756 MAPE=87.08% P95=243.4% ER5=96.23% params=182,292 lat=0.72ms
+[done] tcn leakdb_hanoi1000 H=20 用时 6.4s （累计 661.5s）
+
+[run] (55/180) itransformer_s_revin_res_msconv leakdb_net1 H=20 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.089642
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.452854
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.326217
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.273512
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.244856
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.228772
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.219063
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.213487
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.210542
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.209408
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=20 MAE=4.5281 RMSE=10.0108 MAPE=9.74% P95=25.0% ER5=46.38% params=74,985 lat=0.86ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=20 用时 6.9s （累计 668.4s）
+
+[run] (56/180) itransformer_s_revin_res leakdb_net1 H=20 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.066811
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.440790
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.320054
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.269361
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.241329
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.225621
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.216096
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.210260
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.207302
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.206049
+[ok] itransformer_s_revin_res leakdb_net1      H=20 MAE=4.4863 RMSE=9.9872 MAPE=9.67% P95=24.8% ER5=46.02% params=74,388 lat=0.67ms
+[done] itransformer_s_revin_res leakdb_net1 H=20 用时 6.4s （累计 674.8s）
+
+[run] (57/180) itransformer leakdb_net1 H=20 ...
+  [itransformer] epoch 1/10 MSE=0.492444
+  [itransformer] epoch 2/10 MSE=0.189626
+  [itransformer] epoch 3/10 MSE=0.161925
+  [itransformer] epoch 4/10 MSE=0.140507
+  [itransformer] epoch 5/10 MSE=0.124325
+  [itransformer] epoch 6/10 MSE=0.116936
+  [itransformer] epoch 7/10 MSE=0.113220
+  [itransformer] epoch 8/10 MSE=0.111209
+  [itransformer] epoch 9/10 MSE=0.110131
+  [itransformer] epoch 10/10 MSE=0.109592
+[ok] itransformer   leakdb_net1      H=20 MAE=4.6571 RMSE=11.6729 MAPE=12.04% P95=23.6% ER5=45.54% params=412,308 lat=0.77ms
+[done] itransformer leakdb_net1 H=20 用时 13.7s （累计 688.5s）
+
+[run] (58/180) transformer leakdb_net1 H=20 ...
+  [transformer] epoch 1/10 MSE=0.942239
+  [transformer] epoch 2/10 MSE=0.644565
+  [transformer] epoch 3/10 MSE=0.426276
+  [transformer] epoch 4/10 MSE=0.342258
+  [transformer] epoch 5/10 MSE=0.290291
+  [transformer] epoch 6/10 MSE=0.255209
+  [transformer] epoch 7/10 MSE=0.233102
+  [transformer] epoch 8/10 MSE=0.220047
+  [transformer] epoch 9/10 MSE=0.212663
+  [transformer] epoch 10/10 MSE=0.210597
+[ok] transformer    leakdb_net1      H=20 MAE=11.5115 RMSE=18.6019 MAPE=21.53% P95=49.6% ER5=69.28% params=494,868 lat=0.78ms
+[done] transformer leakdb_net1 H=20 用时 18.6s （累计 707.0s）
+
+[run] (59/180) lstm leakdb_net1 H=20 ...
+  [lstm] epoch 1/10 MSE=0.968381
+  [lstm] epoch 2/10 MSE=0.610309
+  [lstm] epoch 3/10 MSE=0.401786
+  [lstm] epoch 4/10 MSE=0.282829
+  [lstm] epoch 5/10 MSE=0.214893
+  [lstm] epoch 6/10 MSE=0.179275
+  [lstm] epoch 7/10 MSE=0.163989
+  [lstm] epoch 8/10 MSE=0.156424
+  [lstm] epoch 9/10 MSE=0.153226
+  [lstm] epoch 10/10 MSE=0.151882
+[ok] lstm           leakdb_net1      H=20 MAE=11.0752 RMSE=17.9883 MAPE=21.38% P95=49.6% ER5=68.53% params=300,948 lat=0.45ms
+[done] lstm leakdb_net1 H=20 用时 7.5s （累计 714.5s）
+
+[run] (60/180) tcn leakdb_net1 H=20 ...
+  [tcn] epoch 1/10 MSE=1.129523
+  [tcn] epoch 2/10 MSE=0.951415
+  [tcn] epoch 3/10 MSE=0.808973
+  [tcn] epoch 4/10 MSE=0.692574
+  [tcn] epoch 5/10 MSE=0.602988
+  [tcn] epoch 6/10 MSE=0.539014
+  [tcn] epoch 7/10 MSE=0.498125
+  [tcn] epoch 8/10 MSE=0.472595
+  [tcn] epoch 9/10 MSE=0.458676
+  [tcn] epoch 10/10 MSE=0.453407
+[ok] tcn            leakdb_net1      H=20 MAE=11.6482 RMSE=18.0424 MAPE=27.51% P95=79.6% ER5=71.21% params=94,996 lat=0.62ms
+[done] tcn leakdb_net1 H=20 用时 4.6s （累计 719.1s）
+
+[run] (61/180) itransformer_s_revin_res_msconv batadal H=30 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=2.040154
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.777456
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.539086
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.341746
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.198044
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=1.108784
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=1.063666
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=1.041887
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=1.031612
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=1.027934
+[ok] itransformer_s_revin_res_msconv batadal          H=30 MAE=5.3256 RMSE=6.4329 MAPE=22.66% P95=56.7% ER5=77.86% params=75,881 lat=0.89ms
+[done] itransformer_s_revin_res_msconv batadal H=30 用时 3.7s （累计 722.9s）
+
+[run] (62/180) itransformer_s_revin_res batadal H=30 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=2.025137
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.750315
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.506614
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.310103
+  [itransformer_s_revin_res] epoch 5/10 MSE=1.171515
+  [itransformer_s_revin_res] epoch 6/10 MSE=1.086616
+  [itransformer_s_revin_res] epoch 7/10 MSE=1.042939
+  [itransformer_s_revin_res] epoch 8/10 MSE=1.021266
+  [itransformer_s_revin_res] epoch 9/10 MSE=1.011105
+  [itransformer_s_revin_res] epoch 10/10 MSE=1.007165
+[ok] itransformer_s_revin_res batadal          H=30 MAE=5.2831 RMSE=6.3743 MAPE=22.55% P95=56.3% ER5=77.87% params=75,230 lat=0.69ms
+[done] itransformer_s_revin_res batadal H=30 用时 3.4s （累计 726.2s）
+
+[run] (63/180) itransformer batadal H=30 ...
+  [itransformer] epoch 1/10 MSE=1.034351
+  [itransformer] epoch 2/10 MSE=0.837386
+  [itransformer] epoch 3/10 MSE=0.792317
+  [itransformer] epoch 4/10 MSE=0.771668
+  [itransformer] epoch 5/10 MSE=0.759155
+  [itransformer] epoch 6/10 MSE=0.751023
+  [itransformer] epoch 7/10 MSE=0.745529
+  [itransformer] epoch 8/10 MSE=0.742021
+  [itransformer] epoch 9/10 MSE=0.740100
+  [itransformer] epoch 10/10 MSE=0.739245
+[ok] itransformer   batadal          H=30 MAE=4.3646 RMSE=5.7140 MAPE=17.77% P95=48.0% ER5=71.18% params=413,982 lat=0.78ms
+[done] itransformer batadal H=30 用时 7.2s （累计 733.4s）
+
+[run] (64/180) transformer batadal H=30 ...
+  [transformer] epoch 1/10 MSE=1.159571
+  [transformer] epoch 2/10 MSE=0.981552
+  [transformer] epoch 3/10 MSE=0.898310
+  [transformer] epoch 4/10 MSE=0.851840
+  [transformer] epoch 5/10 MSE=0.812154
+  [transformer] epoch 6/10 MSE=0.781325
+  [transformer] epoch 7/10 MSE=0.760721
+  [transformer] epoch 8/10 MSE=0.748588
+  [transformer] epoch 9/10 MSE=0.742115
+  [transformer] epoch 10/10 MSE=0.739736
+[ok] transformer    batadal          H=30 MAE=4.4730 RMSE=5.7884 MAPE=18.02% P95=47.4% ER5=71.93% params=549,432 lat=0.76ms
+[done] transformer batadal H=30 用时 9.4s （累计 742.8s）
+
+[run] (65/180) lstm batadal H=30 ...
+  [lstm] epoch 1/10 MSE=1.148093
+  [lstm] epoch 2/10 MSE=0.975324
+  [lstm] epoch 3/10 MSE=0.900642
+  [lstm] epoch 4/10 MSE=0.854892
+  [lstm] epoch 5/10 MSE=0.813999
+  [lstm] epoch 6/10 MSE=0.780843
+  [lstm] epoch 7/10 MSE=0.758036
+  [lstm] epoch 8/10 MSE=0.744128
+  [lstm] epoch 9/10 MSE=0.737061
+  [lstm] epoch 10/10 MSE=0.734403
+[ok] lstm           batadal          H=30 MAE=4.4993 RMSE=5.7867 MAPE=18.11% P95=46.9% ER5=72.71% params=356,664 lat=0.46ms
+[done] lstm batadal H=30 用时 3.8s （累计 746.6s）
+
+[run] (66/180) tcn batadal H=30 ...
+  [tcn] epoch 1/10 MSE=1.211090
+  [tcn] epoch 2/10 MSE=1.161584
+  [tcn] epoch 3/10 MSE=1.121930
+  [tcn] epoch 4/10 MSE=1.091701
+  [tcn] epoch 5/10 MSE=1.063293
+  [tcn] epoch 6/10 MSE=1.044833
+  [tcn] epoch 7/10 MSE=1.029712
+  [tcn] epoch 8/10 MSE=1.020819
+  [tcn] epoch 9/10 MSE=1.016841
+  [tcn] epoch 10/10 MSE=1.013335
+[ok] tcn            batadal          H=30 MAE=5.3727 RMSE=6.7043 MAPE=22.54% P95=54.0% ER5=78.73% params=122,488 lat=0.62ms
+[done] tcn batadal H=30 用时 2.5s （累计 749.0s）
+
+[run] (67/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=30 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.389080
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.310871
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.267129
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.256787
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.251281
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.247979
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.245656
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.244376
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.243498
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.243203
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=30 MAE=0.0165 RMSE=0.0347 MAPE=17.88% P95=53.7% ER5=67.07% params=75,389 lat=0.88ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=30 用时 10.5s （累计 759.5s）
+
+[run] (68/180) itransformer_s_revin_res sml_machine-1-1 H=30 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.388347
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.308101
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.263723
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.254128
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.249068
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.245968
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.243836
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.242632
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.241893
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.241548
+[ok] itransformer_s_revin_res sml_machine-1-1  H=30 MAE=0.0166 RMSE=0.0348 MAPE=18.03% P95=53.9% ER5=67.88% params=74,846 lat=0.66ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=30 用时 9.7s （累计 769.2s）
+
+[run] (69/180) itransformer sml_machine-1-1 H=30 ...
+  [itransformer] epoch 1/10 MSE=0.488049
+  [itransformer] epoch 2/10 MSE=0.291818
+  [itransformer] epoch 3/10 MSE=0.263426
+  [itransformer] epoch 4/10 MSE=0.251655
+  [itransformer] epoch 5/10 MSE=0.245094
+  [itransformer] epoch 6/10 MSE=0.241366
+  [itransformer] epoch 7/10 MSE=0.238831
+  [itransformer] epoch 8/10 MSE=0.237224
+  [itransformer] epoch 9/10 MSE=0.236487
+  [itransformer] epoch 10/10 MSE=0.236086
+[ok] itransformer   sml_machine-1-1  H=30 MAE=0.0200 RMSE=0.0423 MAPE=19.05% P95=56.3% ER5=69.49% params=413,214 lat=0.78ms
+[done] itransformer sml_machine-1-1 H=30 用时 19.6s （累计 788.9s）
+
+[run] (70/180) transformer sml_machine-1-1 H=30 ...
+  [transformer] epoch 1/10 MSE=0.770115
+  [transformer] epoch 2/10 MSE=0.441300
+  [transformer] epoch 3/10 MSE=0.355753
+  [transformer] epoch 4/10 MSE=0.316789
+  [transformer] epoch 5/10 MSE=0.295208
+  [transformer] epoch 6/10 MSE=0.282483
+  [transformer] epoch 7/10 MSE=0.274674
+  [transformer] epoch 8/10 MSE=0.270207
+  [transformer] epoch 9/10 MSE=0.267830
+  [transformer] epoch 10/10 MSE=0.266953
+[ok] transformer    sml_machine-1-1  H=30 MAE=0.0297 RMSE=0.0517 MAPE=35.69% P95=123.3% ER5=82.03% params=525,444 lat=0.81ms
+[done] transformer sml_machine-1-1 H=30 用时 30.3s （累计 819.1s）
+
+[run] (71/180) lstm sml_machine-1-1 H=30 ...
+  [lstm] epoch 1/10 MSE=0.762942
+  [lstm] epoch 2/10 MSE=0.428858
+  [lstm] epoch 3/10 MSE=0.346896
+  [lstm] epoch 4/10 MSE=0.307432
+  [lstm] epoch 5/10 MSE=0.286224
+  [lstm] epoch 6/10 MSE=0.273992
+  [lstm] epoch 7/10 MSE=0.266711
+  [lstm] epoch 8/10 MSE=0.262428
+  [lstm] epoch 9/10 MSE=0.260166
+  [lstm] epoch 10/10 MSE=0.259293
+[ok] lstm           sml_machine-1-1  H=30 MAE=0.0296 RMSE=0.0518 MAPE=34.04% P95=113.2% ER5=82.32% params=330,372 lat=0.45ms
+[done] lstm sml_machine-1-1 H=30 用时 12.3s （累计 831.4s）
+
+[run] (72/180) tcn sml_machine-1-1 H=30 ...
+  [tcn] epoch 1/10 MSE=1.038742
+  [tcn] epoch 2/10 MSE=0.658136
+  [tcn] epoch 3/10 MSE=0.498226
+  [tcn] epoch 4/10 MSE=0.441623
+  [tcn] epoch 5/10 MSE=0.420621
+  [tcn] epoch 6/10 MSE=0.407383
+  [tcn] epoch 7/10 MSE=0.399665
+  [tcn] epoch 8/10 MSE=0.396213
+  [tcn] epoch 9/10 MSE=0.393444
+  [tcn] epoch 10/10 MSE=0.391583
+[ok] tcn            sml_machine-1-1  H=30 MAE=0.0292 RMSE=0.0473 MAPE=34.48% P95=106.3% ER5=83.99% params=110,404 lat=0.62ms
+[done] tcn sml_machine-1-1 H=30 用时 7.6s （累计 839.0s）
+
+[run] (73/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=30 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.212103
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.024375
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.891802
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.824125
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.793823
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.775920
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.764313
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.757763
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.754107
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.752625
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=30 MAE=0.0214 RMSE=0.0467 MAPE=79.61% P95=264.4% ER5=83.79% params=75,635 lat=0.98ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=30 用时 9.6s （累计 848.6s）
+
+[run] (74/180) itransformer_s_revin_res sml_machine-1-2 H=30 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.205290
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.015901
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.882410
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.813724
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.784045
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.767248
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.756647
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.750175
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.747168
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.745642
+[ok] itransformer_s_revin_res sml_machine-1-2  H=30 MAE=0.0213 RMSE=0.0465 MAPE=77.80% P95=257.7% ER5=83.76% params=75,038 lat=0.70ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=30 用时 8.9s （累计 857.5s）
+
+[run] (75/180) itransformer sml_machine-1-2 H=30 ...
+  [itransformer] epoch 1/10 MSE=0.790870
+  [itransformer] epoch 2/10 MSE=0.678933
+  [itransformer] epoch 3/10 MSE=0.658274
+  [itransformer] epoch 4/10 MSE=0.649040
+  [itransformer] epoch 5/10 MSE=0.642812
+  [itransformer] epoch 6/10 MSE=0.638118
+  [itransformer] epoch 7/10 MSE=0.634709
+  [itransformer] epoch 8/10 MSE=0.632660
+  [itransformer] epoch 9/10 MSE=0.631567
+  [itransformer] epoch 10/10 MSE=0.630946
+[ok] itransformer   sml_machine-1-2  H=30 MAE=0.0213 RMSE=0.0453 MAPE=84.12% P95=281.9% ER5=87.04% params=413,598 lat=0.80ms
+[done] itransformer sml_machine-1-2 H=30 用时 18.7s （累计 876.2s）
+
+[run] (76/180) transformer sml_machine-1-2 H=30 ...
+  [transformer] epoch 1/10 MSE=0.896315
+  [transformer] epoch 2/10 MSE=0.737680
+  [transformer] epoch 3/10 MSE=0.701360
+  [transformer] epoch 4/10 MSE=0.679513
+  [transformer] epoch 5/10 MSE=0.664548
+  [transformer] epoch 6/10 MSE=0.656079
+  [transformer] epoch 7/10 MSE=0.651257
+  [transformer] epoch 8/10 MSE=0.648545
+  [transformer] epoch 9/10 MSE=0.647040
+  [transformer] epoch 10/10 MSE=0.646385
+[ok] transformer    sml_machine-1-2  H=30 MAE=0.0244 RMSE=0.0482 MAPE=103.57% P95=330.7% ER5=90.42% params=537,438 lat=0.76ms
+[done] transformer sml_machine-1-2 H=30 用时 25.4s （累计 901.6s）
+
+[run] (77/180) lstm sml_machine-1-2 H=30 ...
+  [lstm] epoch 1/10 MSE=0.896708
+  [lstm] epoch 2/10 MSE=0.735212
+  [lstm] epoch 3/10 MSE=0.699323
+  [lstm] epoch 4/10 MSE=0.674796
+  [lstm] epoch 5/10 MSE=0.658556
+  [lstm] epoch 6/10 MSE=0.648982
+  [lstm] epoch 7/10 MSE=0.643523
+  [lstm] epoch 8/10 MSE=0.640431
+  [lstm] epoch 9/10 MSE=0.638921
+  [lstm] epoch 10/10 MSE=0.638301
+[ok] lstm           sml_machine-1-2  H=30 MAE=0.0241 RMSE=0.0475 MAPE=103.00% P95=316.4% ER5=90.04% params=343,518 lat=0.46ms
+[done] lstm sml_machine-1-2 H=30 用时 10.4s （累计 911.9s）
+
+[run] (78/180) tcn sml_machine-1-2 H=30 ...
+  [tcn] epoch 1/10 MSE=1.066850
+  [tcn] epoch 2/10 MSE=0.964957
+  [tcn] epoch 3/10 MSE=0.888536
+  [tcn] epoch 4/10 MSE=0.840646
+  [tcn] epoch 5/10 MSE=0.811409
+  [tcn] epoch 6/10 MSE=0.792700
+  [tcn] epoch 7/10 MSE=0.782082
+  [tcn] epoch 8/10 MSE=0.776191
+  [tcn] epoch 9/10 MSE=0.773158
+  [tcn] epoch 10/10 MSE=0.770549
+[ok] tcn            sml_machine-1-2  H=30 MAE=0.0329 RMSE=0.0546 MAPE=125.16% P95=438.6% ER5=93.75% params=116,446 lat=0.63ms
+[done] tcn sml_machine-1-2 H=30 用时 6.7s （累计 918.6s）
+
+[run] (79/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=30 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.523865
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.668790
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.398508
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.292955
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.242151
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.214477
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.198809
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.190060
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.185544
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.183840
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=30 MAE=34.0903 RMSE=50.8124 MAPE=9.93% P95=26.5% ER5=45.19% params=80,883 lat=0.87ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=30 用时 19.5s （累计 938.1s）
+
+[run] (80/180) itransformer_s_revin_res leakdb_hanoi1000 H=30 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.514023
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.657047
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.391482
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.287643
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.236459
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.208642
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.192902
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.183973
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.179541
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.177686
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=30 MAE=33.4221 RMSE=50.2011 MAPE=9.82% P95=26.3% ER5=44.71% params=79,134 lat=0.68ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=30 用时 18.1s （累计 956.2s）
+
+[run] (81/180) itransformer leakdb_hanoi1000 H=30 ...
+  [itransformer] epoch 1/10 MSE=0.484295
+  [itransformer] epoch 2/10 MSE=0.161607
+  [itransformer] epoch 3/10 MSE=0.132353
+  [itransformer] epoch 4/10 MSE=0.100818
+  [itransformer] epoch 5/10 MSE=0.085959
+  [itransformer] epoch 6/10 MSE=0.080113
+  [itransformer] epoch 7/10 MSE=0.076872
+  [itransformer] epoch 8/10 MSE=0.074928
+  [itransformer] epoch 9/10 MSE=0.073912
+  [itransformer] epoch 10/10 MSE=0.073450
+[ok] itransformer   leakdb_hanoi1000 H=30 MAE=42.4511 RMSE=59.0224 MAPE=15.12% P95=36.7% ER5=57.14% params=421,790 lat=0.77ms
+[done] itransformer leakdb_hanoi1000 H=30 用时 41.8s （累计 998.0s）
+
+[run] (82/180) transformer leakdb_hanoi1000 H=30 ...
+  [transformer] epoch 1/10 MSE=1.043730
+  [transformer] epoch 2/10 MSE=0.759144
+  [transformer] epoch 3/10 MSE=0.551492
+  [transformer] epoch 4/10 MSE=0.437515
+  [transformer] epoch 5/10 MSE=0.367018
+  [transformer] epoch 6/10 MSE=0.303000
+  [transformer] epoch 7/10 MSE=0.258129
+  [transformer] epoch 8/10 MSE=0.235270
+  [transformer] epoch 9/10 MSE=0.222599
+  [transformer] epoch 10/10 MSE=0.218004
+[ok] transformer    leakdb_hanoi1000 H=30 MAE=156.0510 RMSE=192.8133 MAPE=41.78% P95=133.5% ER5=84.58% params=793,310 lat=0.79ms
+[done] transformer leakdb_hanoi1000 H=30 用时 21.3s （累计 1019.3s）
+
+[run] (83/180) lstm leakdb_hanoi1000 H=30 ...
+  [lstm] epoch 1/10 MSE=1.066161
+  [lstm] epoch 2/10 MSE=0.695494
+  [lstm] epoch 3/10 MSE=0.404867
+  [lstm] epoch 4/10 MSE=0.263666
+  [lstm] epoch 5/10 MSE=0.183442
+  [lstm] epoch 6/10 MSE=0.144820
+  [lstm] epoch 7/10 MSE=0.127792
+  [lstm] epoch 8/10 MSE=0.119867
+  [lstm] epoch 9/10 MSE=0.116291
+  [lstm] epoch 10/10 MSE=0.114892
+[ok] lstm           leakdb_hanoi1000 H=30 MAE=125.4825 RMSE=166.3453 MAPE=36.74% P95=125.4% ER5=81.75% params=623,966 lat=0.48ms
+[done] lstm leakdb_hanoi1000 H=30 用时 10.6s （累计 1030.0s）
+
+[run] (84/180) tcn leakdb_hanoi1000 H=30 ...
+  [tcn] epoch 1/10 MSE=1.166128
+  [tcn] epoch 2/10 MSE=1.005370
+  [tcn] epoch 3/10 MSE=0.889320
+  [tcn] epoch 4/10 MSE=0.794583
+  [tcn] epoch 5/10 MSE=0.719319
+  [tcn] epoch 6/10 MSE=0.661464
+  [tcn] epoch 7/10 MSE=0.620399
+  [tcn] epoch 8/10 MSE=0.594824
+  [tcn] epoch 9/10 MSE=0.581401
+  [tcn] epoch 10/10 MSE=0.576096
+[ok] tcn            leakdb_hanoi1000 H=30 MAE=198.1716 RMSE=250.5485 MAPE=61.28% P95=186.3% ER5=92.13% params=245,342 lat=0.60ms
+[done] tcn leakdb_hanoi1000 H=30 用时 7.5s （累计 1037.5s）
+
+[run] (85/180) itransformer_s_revin_res_msconv leakdb_net1 H=30 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.360781
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.600288
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.408314
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.336089
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.298652
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.277543
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.265386
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.258667
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.255162
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.253760
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=30 MAE=5.1129 RMSE=10.6021 MAPE=10.69% P95=28.2% ER5=49.41% params=75,635 lat=0.88ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=30 用时 7.7s （累计 1045.2s）
+
+[run] (86/180) itransformer_s_revin_res leakdb_net1 H=30 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.325893
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.575435
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.395052
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.326427
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.290781
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.270132
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.258077
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.251164
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.247595
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.246159
+[ok] itransformer_s_revin_res leakdb_net1      H=30 MAE=5.0574 RMSE=10.5565 MAPE=10.53% P95=27.9% ER5=49.01% params=75,038 lat=0.67ms
+[done] itransformer_s_revin_res leakdb_net1 H=30 用时 7.0s （累计 1052.2s）
+
+[run] (87/180) itransformer leakdb_net1 H=30 ...
+  [itransformer] epoch 1/10 MSE=0.524121
+  [itransformer] epoch 2/10 MSE=0.206742
+  [itransformer] epoch 3/10 MSE=0.181870
+  [itransformer] epoch 4/10 MSE=0.162609
+  [itransformer] epoch 5/10 MSE=0.146396
+  [itransformer] epoch 6/10 MSE=0.135915
+  [itransformer] epoch 7/10 MSE=0.130133
+  [itransformer] epoch 8/10 MSE=0.127081
+  [itransformer] epoch 9/10 MSE=0.125487
+  [itransformer] epoch 10/10 MSE=0.124883
+[ok] itransformer   leakdb_net1      H=30 MAE=4.9521 RMSE=11.8722 MAPE=12.57% P95=25.3% ER5=47.32% params=413,598 lat=0.77ms
+[done] itransformer leakdb_net1 H=30 用时 14.2s （累计 1066.4s）
+
+[run] (88/180) transformer leakdb_net1 H=30 ...
+  [transformer] epoch 1/10 MSE=0.983253
+  [transformer] epoch 2/10 MSE=0.739474
+  [transformer] epoch 3/10 MSE=0.553705
+  [transformer] epoch 4/10 MSE=0.433101
+  [transformer] epoch 5/10 MSE=0.345435
+  [transformer] epoch 6/10 MSE=0.283986
+  [transformer] epoch 7/10 MSE=0.246169
+  [transformer] epoch 8/10 MSE=0.227328
+  [transformer] epoch 9/10 MSE=0.218904
+  [transformer] epoch 10/10 MSE=0.215831
+[ok] transformer    leakdb_net1      H=30 MAE=14.9041 RMSE=22.2801 MAPE=26.77% P95=64.2% ER5=75.06% params=537,438 lat=0.76ms
+[done] transformer leakdb_net1 H=30 用时 19.1s （累计 1085.5s）
+
+[run] (89/180) lstm leakdb_net1 H=30 ...
+  [lstm] epoch 1/10 MSE=1.018738
+  [lstm] epoch 2/10 MSE=0.726347
+  [lstm] epoch 3/10 MSE=0.496801
+  [lstm] epoch 4/10 MSE=0.313690
+  [lstm] epoch 5/10 MSE=0.224285
+  [lstm] epoch 6/10 MSE=0.185750
+  [lstm] epoch 7/10 MSE=0.169516
+  [lstm] epoch 8/10 MSE=0.161826
+  [lstm] epoch 9/10 MSE=0.158162
+  [lstm] epoch 10/10 MSE=0.156800
+[ok] lstm           leakdb_net1      H=30 MAE=12.7273 RMSE=19.3036 MAPE=23.69% P95=53.8% ER5=72.94% params=343,518 lat=0.45ms
+[done] lstm leakdb_net1 H=30 用时 8.1s （累计 1093.6s）
+
+[run] (90/180) tcn leakdb_net1 H=30 ...
+  [tcn] epoch 1/10 MSE=1.142606
+  [tcn] epoch 2/10 MSE=0.986726
+  [tcn] epoch 3/10 MSE=0.870593
+  [tcn] epoch 4/10 MSE=0.774586
+  [tcn] epoch 5/10 MSE=0.695317
+  [tcn] epoch 6/10 MSE=0.632159
+  [tcn] epoch 7/10 MSE=0.587228
+  [tcn] epoch 8/10 MSE=0.559685
+  [tcn] epoch 9/10 MSE=0.543831
+  [tcn] epoch 10/10 MSE=0.537125
+[ok] tcn            leakdb_net1      H=30 MAE=12.3982 RMSE=18.8091 MAPE=29.01% P95=85.6% ER5=73.00% params=116,446 lat=0.63ms
+[done] tcn leakdb_net1 H=30 用时 5.3s （累计 1098.9s）
+
+[run] (91/180) itransformer_s_revin_res_msconv batadal H=40 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=2.080285
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.819964
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.575425
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.376001
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.233047
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=1.142369
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=1.096011
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=1.073600
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=1.063157
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=1.059178
+[ok] itransformer_s_revin_res_msconv batadal          H=40 MAE=5.4352 RMSE=6.5276 MAPE=23.28% P95=57.9% ER5=78.70% params=76,531 lat=0.88ms
+[done] itransformer_s_revin_res_msconv batadal H=40 用时 3.8s （累计 1102.7s）
+
+[run] (92/180) itransformer_s_revin_res batadal H=40 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=2.075661
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.802181
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.549142
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.346049
+  [itransformer_s_revin_res] epoch 5/10 MSE=1.206389
+  [itransformer_s_revin_res] epoch 6/10 MSE=1.120483
+  [itransformer_s_revin_res] epoch 7/10 MSE=1.076476
+  [itransformer_s_revin_res] epoch 8/10 MSE=1.054314
+  [itransformer_s_revin_res] epoch 9/10 MSE=1.043835
+  [itransformer_s_revin_res] epoch 10/10 MSE=1.039698
+[ok] itransformer_s_revin_res batadal          H=40 MAE=5.4173 RMSE=6.4882 MAPE=23.24% P95=57.5% ER5=78.63% params=75,880 lat=0.67ms
+[done] itransformer_s_revin_res batadal H=40 用时 3.5s （累计 1106.1s）
+
+[run] (93/180) itransformer batadal H=40 ...
+  [itransformer] epoch 1/10 MSE=1.051540
+  [itransformer] epoch 2/10 MSE=0.853874
+  [itransformer] epoch 3/10 MSE=0.807684
+  [itransformer] epoch 4/10 MSE=0.786780
+  [itransformer] epoch 5/10 MSE=0.774517
+  [itransformer] epoch 6/10 MSE=0.766638
+  [itransformer] epoch 7/10 MSE=0.761497
+  [itransformer] epoch 8/10 MSE=0.758219
+  [itransformer] epoch 9/10 MSE=0.756416
+  [itransformer] epoch 10/10 MSE=0.755709
+[ok] itransformer   batadal          H=40 MAE=4.4441 RMSE=5.7802 MAPE=18.11% P95=48.6% ER5=71.93% params=415,272 lat=0.79ms
+[done] itransformer batadal H=40 用时 7.3s （累计 1113.4s）
+
+[run] (94/180) transformer batadal H=40 ...
+  [transformer] epoch 1/10 MSE=1.169907
+  [transformer] epoch 2/10 MSE=1.000740
+  [transformer] epoch 3/10 MSE=0.915789
+  [transformer] epoch 4/10 MSE=0.873815
+  [transformer] epoch 5/10 MSE=0.837419
+  [transformer] epoch 6/10 MSE=0.808781
+  [transformer] epoch 7/10 MSE=0.790653
+  [transformer] epoch 8/10 MSE=0.780380
+  [transformer] epoch 9/10 MSE=0.775410
+  [transformer] epoch 10/10 MSE=0.773332
+[ok] transformer    batadal          H=40 MAE=4.6063 RMSE=5.9074 MAPE=18.53% P95=48.6% ER5=72.79% params=595,872 lat=0.76ms
+[done] transformer batadal H=40 用时 9.4s （累计 1122.9s）
+
+[run] (95/180) lstm batadal H=40 ...
+  [lstm] epoch 1/10 MSE=1.150751
+  [lstm] epoch 2/10 MSE=0.983140
+  [lstm] epoch 3/10 MSE=0.916597
+  [lstm] epoch 4/10 MSE=0.881352
+  [lstm] epoch 5/10 MSE=0.847561
+  [lstm] epoch 6/10 MSE=0.817660
+  [lstm] epoch 7/10 MSE=0.795845
+  [lstm] epoch 8/10 MSE=0.782399
+  [lstm] epoch 9/10 MSE=0.775475
+  [lstm] epoch 10/10 MSE=0.772578
+[ok] lstm           batadal          H=40 MAE=4.6392 RMSE=5.9179 MAPE=18.72% P95=48.4% ER5=73.77% params=403,104 lat=0.45ms
+[done] lstm batadal H=40 用时 3.9s （累计 1126.7s）
+
+[run] (96/180) tcn batadal H=40 ...
+  [tcn] epoch 1/10 MSE=1.212856
+  [tcn] epoch 2/10 MSE=1.165189
+  [tcn] epoch 3/10 MSE=1.127297
+  [tcn] epoch 4/10 MSE=1.096798
+  [tcn] epoch 5/10 MSE=1.071817
+  [tcn] epoch 6/10 MSE=1.054963
+  [tcn] epoch 7/10 MSE=1.039333
+  [tcn] epoch 8/10 MSE=1.030508
+  [tcn] epoch 9/10 MSE=1.026030
+  [tcn] epoch 10/10 MSE=1.025982
+[ok] tcn            batadal          H=40 MAE=5.4143 RMSE=6.7592 MAPE=22.75% P95=54.4% ER5=78.99% params=145,888 lat=0.62ms
+[done] tcn batadal H=40 用时 2.6s （累计 1129.4s）
+
+[run] (97/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=40 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.413680
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.335265
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.288746
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.277557
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.271798
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.268398
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.266085
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.264697
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.263837
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.263532
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=40 MAE=0.0179 RMSE=0.0362 MAPE=19.09% P95=56.7% ER5=69.78% params=76,039 lat=0.88ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=40 用时 10.7s （累计 1140.1s）
+
+[run] (98/180) itransformer_s_revin_res sml_machine-1-1 H=40 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.412660
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.330449
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.284799
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.274934
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.269772
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.266164
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.264178
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.262730
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.261973
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.261612
+[ok] itransformer_s_revin_res sml_machine-1-1  H=40 MAE=0.0179 RMSE=0.0363 MAPE=19.08% P95=56.8% ER5=69.81% params=75,496 lat=0.66ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=40 用时 9.9s （累计 1150.0s）
+
+[run] (99/180) itransformer sml_machine-1-1 H=40 ...
+  [itransformer] epoch 1/10 MSE=0.519529
+  [itransformer] epoch 2/10 MSE=0.309017
+  [itransformer] epoch 3/10 MSE=0.278705
+  [itransformer] epoch 4/10 MSE=0.265984
+  [itransformer] epoch 5/10 MSE=0.259574
+  [itransformer] epoch 6/10 MSE=0.255105
+  [itransformer] epoch 7/10 MSE=0.252757
+  [itransformer] epoch 8/10 MSE=0.251195
+  [itransformer] epoch 9/10 MSE=0.250210
+  [itransformer] epoch 10/10 MSE=0.249814
+[ok] itransformer   sml_machine-1-1  H=40 MAE=0.0212 RMSE=0.0439 MAPE=20.18% P95=58.7% ER5=71.72% params=414,504 lat=0.77ms
+[done] itransformer sml_machine-1-1 H=40 用时 19.8s （累计 1169.8s）
+
+[run] (100/180) transformer sml_machine-1-1 H=40 ...
+  [transformer] epoch 1/10 MSE=0.783509
+  [transformer] epoch 2/10 MSE=0.462114
+  [transformer] epoch 3/10 MSE=0.371220
+  [transformer] epoch 4/10 MSE=0.328621
+  [transformer] epoch 5/10 MSE=0.305727
+  [transformer] epoch 6/10 MSE=0.292641
+  [transformer] epoch 7/10 MSE=0.284899
+  [transformer] epoch 8/10 MSE=0.280251
+  [transformer] epoch 9/10 MSE=0.277872
+  [transformer] epoch 10/10 MSE=0.276757
+[ok] transformer    sml_machine-1-1  H=40 MAE=0.0304 RMSE=0.0523 MAPE=36.95% P95=128.1% ER5=82.68% params=564,144 lat=0.79ms
+[done] transformer sml_machine-1-1 H=40 用时 30.3s （累计 1200.1s）
+
+[run] (101/180) lstm sml_machine-1-1 H=40 ...
+  [lstm] epoch 1/10 MSE=0.771122
+  [lstm] epoch 2/10 MSE=0.443169
+  [lstm] epoch 3/10 MSE=0.360274
+  [lstm] epoch 4/10 MSE=0.319585
+  [lstm] epoch 5/10 MSE=0.297950
+  [lstm] epoch 6/10 MSE=0.285529
+  [lstm] epoch 7/10 MSE=0.278111
+  [lstm] epoch 8/10 MSE=0.273766
+  [lstm] epoch 9/10 MSE=0.271492
+  [lstm] epoch 10/10 MSE=0.270572
+[ok] lstm           sml_machine-1-1  H=40 MAE=0.0311 RMSE=0.0532 MAPE=37.23% P95=131.8% ER5=82.77% params=369,072 lat=0.45ms
+[done] lstm sml_machine-1-1 H=40 用时 12.4s （累计 1212.5s）
+
+[run] (102/180) tcn sml_machine-1-1 H=40 ...
+  [tcn] epoch 1/10 MSE=1.054989
+  [tcn] epoch 2/10 MSE=0.678170
+  [tcn] epoch 3/10 MSE=0.505810
+  [tcn] epoch 4/10 MSE=0.447664
+  [tcn] epoch 5/10 MSE=0.425781
+  [tcn] epoch 6/10 MSE=0.414035
+  [tcn] epoch 7/10 MSE=0.407294
+  [tcn] epoch 8/10 MSE=0.402697
+  [tcn] epoch 9/10 MSE=0.399338
+  [tcn] epoch 10/10 MSE=0.398988
+[ok] tcn            sml_machine-1-1  H=40 MAE=0.0306 RMSE=0.0488 MAPE=36.87% P95=115.5% ER5=84.49% params=129,904 lat=1.09ms
+[done] tcn sml_machine-1-1 H=40 用时 8.1s （累计 1220.6s）
+
+[run] (103/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=40 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.247666
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.055573
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.916761
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.845886
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.815160
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.797209
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.786315
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.779355
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.775715
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.774293
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=40 MAE=0.0221 RMSE=0.0480 MAPE=79.21% P95=263.7% ER5=84.53% params=76,285 lat=1.22ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=40 用时 9.9s （累计 1230.5s）
+
+[run] (104/180) itransformer_s_revin_res sml_machine-1-2 H=40 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.243116
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.048470
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.910399
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.838798
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.808963
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.792025
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.781401
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.774847
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.771243
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.769783
+[ok] itransformer_s_revin_res sml_machine-1-2  H=40 MAE=0.0221 RMSE=0.0480 MAPE=77.83% P95=258.5% ER5=84.42% params=75,688 lat=0.68ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=40 用时 9.1s （累计 1239.6s）
+
+[run] (105/180) itransformer sml_machine-1-2 H=40 ...
+  [itransformer] epoch 1/10 MSE=0.803869
+  [itransformer] epoch 2/10 MSE=0.691680
+  [itransformer] epoch 3/10 MSE=0.672471
+  [itransformer] epoch 4/10 MSE=0.664334
+  [itransformer] epoch 5/10 MSE=0.658476
+  [itransformer] epoch 6/10 MSE=0.654276
+  [itransformer] epoch 7/10 MSE=0.651107
+  [itransformer] epoch 8/10 MSE=0.649197
+  [itransformer] epoch 9/10 MSE=0.648083
+  [itransformer] epoch 10/10 MSE=0.647625
+[ok] itransformer   sml_machine-1-2  H=40 MAE=0.0223 RMSE=0.0464 MAPE=88.05% P95=291.8% ER5=88.11% params=414,888 lat=0.80ms
+[done] itransformer sml_machine-1-2 H=40 用时 18.8s （累计 1258.4s）
+
+[run] (106/180) transformer sml_machine-1-2 H=40 ...
+  [transformer] epoch 1/10 MSE=0.906202
+  [transformer] epoch 2/10 MSE=0.745176
+  [transformer] epoch 3/10 MSE=0.710568
+  [transformer] epoch 4/10 MSE=0.690200
+  [transformer] epoch 5/10 MSE=0.676154
+  [transformer] epoch 6/10 MSE=0.668221
+  [transformer] epoch 7/10 MSE=0.663522
+  [transformer] epoch 8/10 MSE=0.660795
+  [transformer] epoch 9/10 MSE=0.659510
+  [transformer] epoch 10/10 MSE=0.658924
+[ok] transformer    sml_machine-1-2  H=40 MAE=0.0251 RMSE=0.0491 MAPE=103.19% P95=330.4% ER5=90.92% params=580,008 lat=0.76ms
+[done] transformer sml_machine-1-2 H=40 用时 25.5s （累计 1283.9s）
+
+[run] (107/180) lstm sml_machine-1-2 H=40 ...
+  [lstm] epoch 1/10 MSE=0.906163
+  [lstm] epoch 2/10 MSE=0.745879
+  [lstm] epoch 3/10 MSE=0.712609
+  [lstm] epoch 4/10 MSE=0.688831
+  [lstm] epoch 5/10 MSE=0.672027
+  [lstm] epoch 6/10 MSE=0.661882
+  [lstm] epoch 7/10 MSE=0.656261
+  [lstm] epoch 8/10 MSE=0.653132
+  [lstm] epoch 9/10 MSE=0.651597
+  [lstm] epoch 10/10 MSE=0.651017
+[ok] lstm           sml_machine-1-2  H=40 MAE=0.0247 RMSE=0.0484 MAPE=103.24% P95=318.8% ER5=90.53% params=386,088 lat=0.45ms
+[done] lstm sml_machine-1-2 H=40 用时 10.6s （累计 1294.4s）
+
+[run] (108/180) tcn sml_machine-1-2 H=40 ...
+  [tcn] epoch 1/10 MSE=1.069952
+  [tcn] epoch 2/10 MSE=0.970934
+  [tcn] epoch 3/10 MSE=0.899471
+  [tcn] epoch 4/10 MSE=0.852913
+  [tcn] epoch 5/10 MSE=0.824893
+  [tcn] epoch 6/10 MSE=0.807557
+  [tcn] epoch 7/10 MSE=0.796853
+  [tcn] epoch 8/10 MSE=0.790126
+  [tcn] epoch 9/10 MSE=0.786713
+  [tcn] epoch 10/10 MSE=0.784862
+[ok] tcn            sml_machine-1-2  H=40 MAE=0.0337 RMSE=0.0555 MAPE=127.72% P95=452.2% ER5=93.86% params=137,896 lat=0.61ms
+[done] tcn sml_machine-1-2 H=40 用时 6.8s （累计 1301.2s）
+
+[run] (109/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=40 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.670846
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.777637
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.489959
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.364637
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.297177
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.259712
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.238054
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.226025
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.219771
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.217367
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=40 MAE=38.6997 RMSE=56.1262 MAPE=10.90% P95=29.6% ER5=47.83% params=81,533 lat=0.91ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=40 用时 20.1s （累计 1321.3s）
+
+[run] (110/180) itransformer_s_revin_res leakdb_hanoi1000 H=40 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.657139
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.768550
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.482351
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.358473
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.291090
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.253538
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.231964
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.219820
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.213628
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.211155
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=40 MAE=38.2483 RMSE=55.6995 MAPE=10.81% P95=29.4% ER5=47.45% params=79,784 lat=0.65ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=40 用时 18.5s （累计 1339.8s）
+
+[run] (111/180) itransformer leakdb_hanoi1000 H=40 ...
+  [itransformer] epoch 1/10 MSE=0.552603
+  [itransformer] epoch 2/10 MSE=0.175960
+  [itransformer] epoch 3/10 MSE=0.150031
+  [itransformer] epoch 4/10 MSE=0.125859
+  [itransformer] epoch 5/10 MSE=0.106209
+  [itransformer] epoch 6/10 MSE=0.095848
+  [itransformer] epoch 7/10 MSE=0.089481
+  [itransformer] epoch 8/10 MSE=0.085372
+  [itransformer] epoch 9/10 MSE=0.083235
+  [itransformer] epoch 10/10 MSE=0.082344
+[ok] itransformer   leakdb_hanoi1000 H=40 MAE=43.1444 RMSE=60.3692 MAPE=15.13% P95=37.3% ER5=56.17% params=423,080 lat=1.06ms
+[done] itransformer leakdb_hanoi1000 H=40 用时 42.5s （累计 1382.3s）
+
+[run] (112/180) transformer leakdb_hanoi1000 H=40 ...
+  [transformer] epoch 1/10 MSE=1.057891
+  [transformer] epoch 2/10 MSE=0.737055
+  [transformer] epoch 3/10 MSE=0.526362
+  [transformer] epoch 4/10 MSE=0.431438
+  [transformer] epoch 5/10 MSE=0.357817
+  [transformer] epoch 6/10 MSE=0.298432
+  [transformer] epoch 7/10 MSE=0.257536
+  [transformer] epoch 8/10 MSE=0.234908
+  [transformer] epoch 9/10 MSE=0.223575
+  [transformer] epoch 10/10 MSE=0.218334
+[ok] transformer    leakdb_hanoi1000 H=40 MAE=149.4507 RMSE=189.0199 MAPE=42.50% P95=138.4% ER5=85.34% params=918,440 lat=0.79ms
+[done] transformer leakdb_hanoi1000 H=40 用时 21.8s （累计 1404.1s）
+
+[run] (113/180) lstm leakdb_hanoi1000 H=40 ...
+  [lstm] epoch 1/10 MSE=1.075615
+  [lstm] epoch 2/10 MSE=0.683900
+  [lstm] epoch 3/10 MSE=0.442445
+  [lstm] epoch 4/10 MSE=0.296437
+  [lstm] epoch 5/10 MSE=0.205782
+  [lstm] epoch 6/10 MSE=0.161294
+  [lstm] epoch 7/10 MSE=0.140813
+  [lstm] epoch 8/10 MSE=0.130944
+  [lstm] epoch 9/10 MSE=0.126451
+  [lstm] epoch 10/10 MSE=0.124803
+[ok] lstm           leakdb_hanoi1000 H=40 MAE=120.5739 RMSE=157.4700 MAPE=38.06% P95=117.3% ER5=85.99% params=749,096 lat=1.50ms
+[done] lstm leakdb_hanoi1000 H=40 用时 11.4s （累计 1415.5s）
+
+[run] (114/180) tcn leakdb_hanoi1000 H=40 ...
+  [tcn] epoch 1/10 MSE=1.169293
+  [tcn] epoch 2/10 MSE=1.016026
+  [tcn] epoch 3/10 MSE=0.901506
+  [tcn] epoch 4/10 MSE=0.804082
+  [tcn] epoch 5/10 MSE=0.724265
+  [tcn] epoch 6/10 MSE=0.662804
+  [tcn] epoch 7/10 MSE=0.620811
+  [tcn] epoch 8/10 MSE=0.593774
+  [tcn] epoch 9/10 MSE=0.579877
+  [tcn] epoch 10/10 MSE=0.573767
+[ok] tcn            leakdb_hanoi1000 H=40 MAE=115.5850 RMSE=151.1186 MAPE=38.95% P95=121.2% ER5=87.33% params=308,392 lat=0.57ms
+[done] tcn leakdb_hanoi1000 H=40 用时 8.0s （累计 1423.5s）
+
+[run] (115/180) itransformer_s_revin_res_msconv leakdb_net1 H=40 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.476117
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.694055
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.469639
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.375946
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.326182
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.299556
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.284999
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.276985
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.272872
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.271269
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=40 MAE=5.4854 RMSE=10.8624 MAPE=11.23% P95=30.0% ER5=51.53% params=76,285 lat=0.92ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=40 用时 7.7s （累计 1431.2s）
+
+[run] (116/180) itransformer_s_revin_res leakdb_net1 H=40 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.464677
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.684184
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.464353
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.372985
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.323901
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.297028
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.282141
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.273999
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.269815
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.268251
+[ok] itransformer_s_revin_res leakdb_net1      H=40 MAE=5.4153 RMSE=10.7893 MAPE=11.12% P95=29.8% ER5=51.17% params=75,688 lat=0.69ms
+[done] itransformer_s_revin_res leakdb_net1 H=40 用时 7.2s （累计 1438.4s）
+
+[run] (117/180) itransformer leakdb_net1 H=40 ...
+  [itransformer] epoch 1/10 MSE=0.564140
+  [itransformer] epoch 2/10 MSE=0.223780
+  [itransformer] epoch 3/10 MSE=0.197104
+  [itransformer] epoch 4/10 MSE=0.179583
+  [itransformer] epoch 5/10 MSE=0.164837
+  [itransformer] epoch 6/10 MSE=0.153185
+  [itransformer] epoch 7/10 MSE=0.145351
+  [itransformer] epoch 8/10 MSE=0.140651
+  [itransformer] epoch 9/10 MSE=0.138196
+  [itransformer] epoch 10/10 MSE=0.137221
+[ok] itransformer   leakdb_net1      H=40 MAE=5.1165 RMSE=11.9950 MAPE=12.50% P95=26.2% ER5=48.34% params=414,888 lat=1.01ms
+[done] itransformer leakdb_net1 H=40 用时 14.5s （累计 1452.8s）
+
+[run] (118/180) transformer leakdb_net1 H=40 ...
+  [transformer] epoch 1/10 MSE=0.994415
+  [transformer] epoch 2/10 MSE=0.692935
+  [transformer] epoch 3/10 MSE=0.526582
+  [transformer] epoch 4/10 MSE=0.432723
+  [transformer] epoch 5/10 MSE=0.352238
+  [transformer] epoch 6/10 MSE=0.295862
+  [transformer] epoch 7/10 MSE=0.265463
+  [transformer] epoch 8/10 MSE=0.248307
+  [transformer] epoch 9/10 MSE=0.239651
+  [transformer] epoch 10/10 MSE=0.236499
+[ok] transformer    leakdb_net1      H=40 MAE=12.3536 RMSE=19.4556 MAPE=23.21% P95=55.9% ER5=71.57% params=580,008 lat=0.77ms
+[done] transformer leakdb_net1 H=40 用时 19.4s （累计 1472.2s）
+
+[run] (119/180) lstm leakdb_net1 H=40 ...
+  [lstm] epoch 1/10 MSE=1.029505
+  [lstm] epoch 2/10 MSE=0.717542
+  [lstm] epoch 3/10 MSE=0.496555
+  [lstm] epoch 4/10 MSE=0.336578
+  [lstm] epoch 5/10 MSE=0.249147
+  [lstm] epoch 6/10 MSE=0.205042
+  [lstm] epoch 7/10 MSE=0.184526
+  [lstm] epoch 8/10 MSE=0.174711
+  [lstm] epoch 9/10 MSE=0.170512
+  [lstm] epoch 10/10 MSE=0.168948
+[ok] lstm           leakdb_net1      H=40 MAE=9.1729 RMSE=15.8353 MAPE=19.29% P95=45.0% ER5=64.25% params=386,088 lat=0.45ms
+[done] lstm leakdb_net1 H=40 用时 8.3s （累计 1480.5s）
+
+[run] (120/180) tcn leakdb_net1 H=40 ...
+  [tcn] epoch 1/10 MSE=1.141933
+  [tcn] epoch 2/10 MSE=0.987105
+  [tcn] epoch 3/10 MSE=0.866288
+  [tcn] epoch 4/10 MSE=0.766005
+  [tcn] epoch 5/10 MSE=0.685787
+  [tcn] epoch 6/10 MSE=0.623991
+  [tcn] epoch 7/10 MSE=0.581221
+  [tcn] epoch 8/10 MSE=0.553634
+  [tcn] epoch 9/10 MSE=0.539611
+  [tcn] epoch 10/10 MSE=0.533217
+[ok] tcn            leakdb_net1      H=40 MAE=11.9748 RMSE=18.2549 MAPE=27.94% P95=80.5% ER5=73.14% params=137,896 lat=0.63ms
+[done] tcn leakdb_net1 H=40 用时 5.5s （累计 1485.9s）
+
+[run] (121/180) itransformer_s_revin_res_msconv batadal H=50 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=2.062171
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.819922
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.589432
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.389094
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.244436
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=1.151003
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=1.101789
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=1.078137
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=1.067270
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=1.063258
+[ok] itransformer_s_revin_res_msconv batadal          H=50 MAE=5.4434 RMSE=6.5516 MAPE=23.45% P95=58.3% ER5=78.69% params=77,181 lat=0.89ms
+[done] itransformer_s_revin_res_msconv batadal H=50 用时 3.8s （累计 1489.7s）
+
+[run] (122/180) itransformer_s_revin_res batadal H=50 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=2.057354
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.806867
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.565652
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.356338
+  [itransformer_s_revin_res] epoch 5/10 MSE=1.211394
+  [itransformer_s_revin_res] epoch 6/10 MSE=1.124458
+  [itransformer_s_revin_res] epoch 7/10 MSE=1.081005
+  [itransformer_s_revin_res] epoch 8/10 MSE=1.059469
+  [itransformer_s_revin_res] epoch 9/10 MSE=1.049180
+  [itransformer_s_revin_res] epoch 10/10 MSE=1.045155
+[ok] itransformer_s_revin_res batadal          H=50 MAE=5.4202 RMSE=6.5047 MAPE=23.32% P95=57.9% ER5=78.63% params=76,530 lat=0.66ms
+[done] itransformer_s_revin_res batadal H=50 用时 3.5s （累计 1493.3s）
+
+[run] (123/180) itransformer batadal H=50 ...
+  [itransformer] epoch 1/10 MSE=1.051060
+  [itransformer] epoch 2/10 MSE=0.858207
+  [itransformer] epoch 3/10 MSE=0.813242
+  [itransformer] epoch 4/10 MSE=0.792868
+  [itransformer] epoch 5/10 MSE=0.780940
+  [itransformer] epoch 6/10 MSE=0.773244
+  [itransformer] epoch 7/10 MSE=0.768241
+  [itransformer] epoch 8/10 MSE=0.765205
+  [itransformer] epoch 9/10 MSE=0.763464
+  [itransformer] epoch 10/10 MSE=0.762836
+[ok] itransformer   batadal          H=50 MAE=4.4788 RMSE=5.8122 MAPE=18.27% P95=48.9% ER5=72.18% params=416,562 lat=0.77ms
+[done] itransformer batadal H=50 用时 7.2s （累计 1500.5s）
+
+[run] (124/180) transformer batadal H=50 ...
+  [transformer] epoch 1/10 MSE=1.173025
+  [transformer] epoch 2/10 MSE=1.001072
+  [transformer] epoch 3/10 MSE=0.926194
+  [transformer] epoch 4/10 MSE=0.892613
+  [transformer] epoch 5/10 MSE=0.860451
+  [transformer] epoch 6/10 MSE=0.832753
+  [transformer] epoch 7/10 MSE=0.814138
+  [transformer] epoch 8/10 MSE=0.804116
+  [transformer] epoch 9/10 MSE=0.799028
+  [transformer] epoch 10/10 MSE=0.796791
+[ok] transformer    batadal          H=50 MAE=4.7036 RMSE=5.9881 MAPE=18.97% P95=49.4% ER5=73.66% params=642,312 lat=0.75ms
+[done] transformer batadal H=50 用时 9.4s （累计 1509.9s）
+
+[run] (125/180) lstm batadal H=50 ...
+  [lstm] epoch 1/10 MSE=1.152725
+  [lstm] epoch 2/10 MSE=0.986284
+  [lstm] epoch 3/10 MSE=0.920779
+  [lstm] epoch 4/10 MSE=0.886797
+  [lstm] epoch 5/10 MSE=0.855022
+  [lstm] epoch 6/10 MSE=0.827312
+  [lstm] epoch 7/10 MSE=0.807626
+  [lstm] epoch 8/10 MSE=0.795777
+  [lstm] epoch 9/10 MSE=0.789581
+  [lstm] epoch 10/10 MSE=0.787259
+[ok] lstm           batadal          H=50 MAE=4.6906 RMSE=5.9663 MAPE=18.99% P95=49.1% ER5=74.12% params=449,544 lat=0.45ms
+[done] lstm batadal H=50 用时 4.0s （累计 1513.9s）
+
+[run] (126/180) tcn batadal H=50 ...
+  [tcn] epoch 1/10 MSE=1.214904
+  [tcn] epoch 2/10 MSE=1.170536
+  [tcn] epoch 3/10 MSE=1.129718
+  [tcn] epoch 4/10 MSE=1.101022
+  [tcn] epoch 5/10 MSE=1.075341
+  [tcn] epoch 6/10 MSE=1.057372
+  [tcn] epoch 7/10 MSE=1.044305
+  [tcn] epoch 8/10 MSE=1.036950
+  [tcn] epoch 9/10 MSE=1.031632
+  [tcn] epoch 10/10 MSE=1.030167
+[ok] tcn            batadal          H=50 MAE=5.4281 RMSE=6.7701 MAPE=22.81% P95=54.6% ER5=79.00% params=169,288 lat=0.63ms
+[done] tcn batadal H=50 用时 2.6s （累计 1516.5s）
+
+[run] (127/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=50 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.434487
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.358885
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.308692
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.295886
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.289691
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.285996
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.283094
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.281720
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.281038
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.280532
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=50 MAE=0.0189 RMSE=0.0376 MAPE=19.96% P95=59.6% ER5=70.89% params=76,689 lat=0.86ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=50 用时 10.9s （累计 1527.4s）
+
+[run] (128/180) itransformer_s_revin_res sml_machine-1-1 H=50 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.433231
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.355259
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.307102
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.295644
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.290082
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.286371
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.283950
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.282347
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.281836
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.281310
+[ok] itransformer_s_revin_res sml_machine-1-1  H=50 MAE=0.0190 RMSE=0.0377 MAPE=20.07% P95=59.8% ER5=71.16% params=76,146 lat=0.66ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=50 用时 10.0s （累计 1537.4s）
+
+[run] (129/180) itransformer sml_machine-1-1 H=50 ...
+  [itransformer] epoch 1/10 MSE=0.548672
+  [itransformer] epoch 2/10 MSE=0.327540
+  [itransformer] epoch 3/10 MSE=0.294479
+  [itransformer] epoch 4/10 MSE=0.280555
+  [itransformer] epoch 5/10 MSE=0.273253
+  [itransformer] epoch 6/10 MSE=0.268632
+  [itransformer] epoch 7/10 MSE=0.265893
+  [itransformer] epoch 8/10 MSE=0.263940
+  [itransformer] epoch 9/10 MSE=0.263117
+  [itransformer] epoch 10/10 MSE=0.262714
+[ok] itransformer   sml_machine-1-1  H=50 MAE=0.0228 RMSE=0.0455 MAPE=21.72% P95=62.4% ER5=74.66% params=415,794 lat=0.81ms
+[done] itransformer sml_machine-1-1 H=50 用时 20.0s （累计 1557.4s）
+
+[run] (130/180) transformer sml_machine-1-1 H=50 ...
+  [transformer] epoch 1/10 MSE=0.785975
+  [transformer] epoch 2/10 MSE=0.464298
+  [transformer] epoch 3/10 MSE=0.374938
+  [transformer] epoch 4/10 MSE=0.334236
+  [transformer] epoch 5/10 MSE=0.312546
+  [transformer] epoch 6/10 MSE=0.299768
+  [transformer] epoch 7/10 MSE=0.292305
+  [transformer] epoch 8/10 MSE=0.287744
+  [transformer] epoch 9/10 MSE=0.285352
+  [transformer] epoch 10/10 MSE=0.284273
+[ok] transformer    sml_machine-1-1  H=50 MAE=0.0312 RMSE=0.0527 MAPE=38.47% P95=134.6% ER5=82.96% params=602,844 lat=0.77ms
+[done] transformer sml_machine-1-1 H=50 用时 30.7s （累计 1588.1s）
+
+[run] (131/180) lstm sml_machine-1-1 H=50 ...
+  [lstm] epoch 1/10 MSE=0.788792
+  [lstm] epoch 2/10 MSE=0.456961
+  [lstm] epoch 3/10 MSE=0.373178
+  [lstm] epoch 4/10 MSE=0.330371
+  [lstm] epoch 5/10 MSE=0.307463
+  [lstm] epoch 6/10 MSE=0.294244
+  [lstm] epoch 7/10 MSE=0.286245
+  [lstm] epoch 8/10 MSE=0.281600
+  [lstm] epoch 9/10 MSE=0.279221
+  [lstm] epoch 10/10 MSE=0.278242
+[ok] lstm           sml_machine-1-1  H=50 MAE=0.0326 RMSE=0.0544 MAPE=41.49% P95=154.3% ER5=83.43% params=407,772 lat=0.45ms
+[done] lstm sml_machine-1-1 H=50 用时 12.7s （累计 1600.8s）
+
+[run] (132/180) tcn sml_machine-1-1 H=50 ...
+  [tcn] epoch 1/10 MSE=1.056842
+  [tcn] epoch 2/10 MSE=0.686708
+  [tcn] epoch 3/10 MSE=0.515590
+  [tcn] epoch 4/10 MSE=0.457363
+  [tcn] epoch 5/10 MSE=0.433166
+  [tcn] epoch 6/10 MSE=0.421416
+  [tcn] epoch 7/10 MSE=0.412540
+  [tcn] epoch 8/10 MSE=0.409476
+  [tcn] epoch 9/10 MSE=0.405905
+  [tcn] epoch 10/10 MSE=0.404238
+[ok] tcn            sml_machine-1-1  H=50 MAE=0.0326 RMSE=0.0504 MAPE=40.11% P95=125.5% ER5=84.96% params=149,404 lat=0.60ms
+[done] tcn sml_machine-1-1 H=50 用时 8.2s （累计 1609.0s）
+
+[run] (133/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=50 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.284841
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.090776
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.944290
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.871182
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.839836
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.820922
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.809430
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.802031
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.798146
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.796447
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=50 MAE=0.0227 RMSE=0.0492 MAPE=81.29% P95=272.7% ER5=84.83% params=76,935 lat=0.89ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=50 用时 10.1s （累计 1619.1s）
+
+[run] (134/180) itransformer_s_revin_res sml_machine-1-2 H=50 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.282300
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.083290
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.933819
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.862441
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.832873
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.815161
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.803819
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.797035
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.793098
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.791902
+[ok] itransformer_s_revin_res sml_machine-1-2  H=50 MAE=0.0228 RMSE=0.0492 MAPE=80.03% P95=266.5% ER5=84.93% params=76,338 lat=0.69ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=50 用时 9.4s （累计 1628.5s）
+
+[run] (135/180) itransformer sml_machine-1-2 H=50 ...
+  [itransformer] epoch 1/10 MSE=0.814403
+  [itransformer] epoch 2/10 MSE=0.701923
+  [itransformer] epoch 3/10 MSE=0.683048
+  [itransformer] epoch 4/10 MSE=0.675031
+  [itransformer] epoch 5/10 MSE=0.669762
+  [itransformer] epoch 6/10 MSE=0.665899
+  [itransformer] epoch 7/10 MSE=0.663202
+  [itransformer] epoch 8/10 MSE=0.661300
+  [itransformer] epoch 9/10 MSE=0.660254
+  [itransformer] epoch 10/10 MSE=0.659758
+[ok] itransformer   sml_machine-1-2  H=50 MAE=0.0228 RMSE=0.0472 MAPE=89.02% P95=295.3% ER5=88.53% params=416,178 lat=0.80ms
+[done] itransformer sml_machine-1-2 H=50 用时 19.2s （累计 1647.6s）
+
+[run] (136/180) transformer sml_machine-1-2 H=50 ...
+  [transformer] epoch 1/10 MSE=0.910641
+  [transformer] epoch 2/10 MSE=0.754824
+  [transformer] epoch 3/10 MSE=0.721033
+  [transformer] epoch 4/10 MSE=0.702457
+  [transformer] epoch 5/10 MSE=0.689141
+  [transformer] epoch 6/10 MSE=0.680181
+  [transformer] epoch 7/10 MSE=0.674475
+  [transformer] epoch 8/10 MSE=0.671191
+  [transformer] epoch 9/10 MSE=0.669330
+  [transformer] epoch 10/10 MSE=0.668730
+[ok] transformer    sml_machine-1-2  H=50 MAE=0.0255 RMSE=0.0496 MAPE=103.54% P95=333.2% ER5=90.97% params=622,578 lat=0.82ms
+[done] transformer sml_machine-1-2 H=50 用时 26.0s （累计 1673.6s）
+
+[run] (137/180) lstm sml_machine-1-2 H=50 ...
+  [lstm] epoch 1/10 MSE=0.913211
+  [lstm] epoch 2/10 MSE=0.754243
+  [lstm] epoch 3/10 MSE=0.721702
+  [lstm] epoch 4/10 MSE=0.699667
+  [lstm] epoch 5/10 MSE=0.683442
+  [lstm] epoch 6/10 MSE=0.673397
+  [lstm] epoch 7/10 MSE=0.667481
+  [lstm] epoch 8/10 MSE=0.664131
+  [lstm] epoch 9/10 MSE=0.662424
+  [lstm] epoch 10/10 MSE=0.661795
+[ok] lstm           sml_machine-1-2  H=50 MAE=0.0253 RMSE=0.0491 MAPE=103.65% P95=325.5% ER5=90.96% params=428,658 lat=0.46ms
+[done] lstm sml_machine-1-2 H=50 用时 10.9s （累计 1684.5s）
+
+[run] (138/180) tcn sml_machine-1-2 H=50 ...
+  [tcn] epoch 1/10 MSE=1.069761
+  [tcn] epoch 2/10 MSE=0.971287
+  [tcn] epoch 3/10 MSE=0.900845
+  [tcn] epoch 4/10 MSE=0.856336
+  [tcn] epoch 5/10 MSE=0.830952
+  [tcn] epoch 6/10 MSE=0.813443
+  [tcn] epoch 7/10 MSE=0.802169
+  [tcn] epoch 8/10 MSE=0.795176
+  [tcn] epoch 9/10 MSE=0.791523
+  [tcn] epoch 10/10 MSE=0.790629
+[ok] tcn            sml_machine-1-2  H=50 MAE=0.0338 RMSE=0.0558 MAPE=129.15% P95=456.0% ER5=93.86% params=159,346 lat=0.80ms
+[done] tcn sml_machine-1-2 H=50 用时 7.1s （累计 1691.6s）
+
+[run] (139/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=50 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.505328
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.735604
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.484676
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.370962
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.308147
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.271901
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.251026
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.239173
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.233199
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.230872
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=50 MAE=40.0449 RMSE=58.2524 MAPE=11.14% P95=30.5% ER5=48.22% params=82,183 lat=1.06ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=50 用时 21.0s （累计 1712.6s）
+
+[run] (140/180) itransformer_s_revin_res leakdb_hanoi1000 H=50 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.492738
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.725097
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.478143
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.365660
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.302963
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.267113
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.246369
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.234545
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.228537
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.226168
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=50 MAE=39.6067 RMSE=57.7612 MAPE=11.07% P95=30.2% ER5=48.01% params=80,434 lat=0.89ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=50 用时 19.6s （累计 1732.2s）
+
+[run] (141/180) itransformer leakdb_hanoi1000 H=50 ...
+  [itransformer] epoch 1/10 MSE=0.566231
+  [itransformer] epoch 2/10 MSE=0.187991
+  [itransformer] epoch 3/10 MSE=0.160190
+  [itransformer] epoch 4/10 MSE=0.140629
+  [itransformer] epoch 5/10 MSE=0.122565
+  [itransformer] epoch 6/10 MSE=0.108290
+  [itransformer] epoch 7/10 MSE=0.100008
+  [itransformer] epoch 8/10 MSE=0.095507
+  [itransformer] epoch 9/10 MSE=0.093287
+  [itransformer] epoch 10/10 MSE=0.092429
+[ok] itransformer   leakdb_hanoi1000 H=50 MAE=42.9070 RMSE=60.1429 MAPE=15.20% P95=37.9% ER5=56.71% params=424,370 lat=1.15ms
+[done] itransformer leakdb_hanoi1000 H=50 用时 43.3s （累计 1775.5s）
+
+[run] (142/180) transformer leakdb_hanoi1000 H=50 ...
+  [transformer] epoch 1/10 MSE=1.034405
+  [transformer] epoch 2/10 MSE=0.735415
+  [transformer] epoch 3/10 MSE=0.535848
+  [transformer] epoch 4/10 MSE=0.451095
+  [transformer] epoch 5/10 MSE=0.404760
+  [transformer] epoch 6/10 MSE=0.356650
+  [transformer] epoch 7/10 MSE=0.305637
+  [transformer] epoch 8/10 MSE=0.274007
+  [transformer] epoch 9/10 MSE=0.257978
+  [transformer] epoch 10/10 MSE=0.251658
+[ok] transformer    leakdb_hanoi1000 H=50 MAE=148.7044 RMSE=188.5964 MAPE=45.04% P95=143.0% ER5=88.15% params=1,043,570 lat=0.90ms
+[done] transformer leakdb_hanoi1000 H=50 用时 22.5s （累计 1798.0s）
+
+[run] (143/180) lstm leakdb_hanoi1000 H=50 ...
+  [lstm] epoch 1/10 MSE=1.045796
+  [lstm] epoch 2/10 MSE=0.672324
+  [lstm] epoch 3/10 MSE=0.476855
+  [lstm] epoch 4/10 MSE=0.353950
+  [lstm] epoch 5/10 MSE=0.251848
+  [lstm] epoch 6/10 MSE=0.189148
+  [lstm] epoch 7/10 MSE=0.159117
+  [lstm] epoch 8/10 MSE=0.145048
+  [lstm] epoch 9/10 MSE=0.138854
+  [lstm] epoch 10/10 MSE=0.136627
+[ok] lstm           leakdb_hanoi1000 H=50 MAE=104.3119 RMSE=139.9916 MAPE=34.07% P95=101.5% ER5=85.02% params=874,226 lat=1.25ms
+[done] lstm leakdb_hanoi1000 H=50 用时 12.0s （累计 1810.1s）
+
+[run] (144/180) tcn leakdb_hanoi1000 H=50 ...
+  [tcn] epoch 1/10 MSE=1.166119
+  [tcn] epoch 2/10 MSE=1.007450
+  [tcn] epoch 3/10 MSE=0.882960
+  [tcn] epoch 4/10 MSE=0.774274
+  [tcn] epoch 5/10 MSE=0.688618
+  [tcn] epoch 6/10 MSE=0.628037
+  [tcn] epoch 7/10 MSE=0.587581
+  [tcn] epoch 8/10 MSE=0.563531
+  [tcn] epoch 9/10 MSE=0.550681
+  [tcn] epoch 10/10 MSE=0.546098
+[ok] tcn            leakdb_hanoi1000 H=50 MAE=102.3070 RMSE=134.4502 MAPE=35.66% P95=108.0% ER5=87.27% params=371,442 lat=0.56ms
+[done] tcn leakdb_hanoi1000 H=50 用时 8.8s （累计 1818.9s）
+
+[run] (145/180) itransformer_s_revin_res_msconv leakdb_net1 H=50 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.328238
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.671418
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.475707
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.389569
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.341114
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.313860
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.298751
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.290519
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.286243
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.284515
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=50 MAE=5.6113 RMSE=10.9688 MAPE=11.36% P95=30.7% ER5=52.01% params=76,935 lat=0.87ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=50 用时 8.3s （累计 1827.1s）
+
+[run] (146/180) itransformer_s_revin_res leakdb_net1 H=50 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.315735
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.660548
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.467820
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.383747
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.336221
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.308883
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.293416
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.284763
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.280491
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.278710
+[ok] itransformer_s_revin_res leakdb_net1      H=50 MAE=5.5446 RMSE=10.9019 MAPE=11.26% P95=30.4% ER5=51.72% params=76,338 lat=0.68ms
+[done] itransformer_s_revin_res leakdb_net1 H=50 用时 7.5s （累计 1834.7s）
+
+[run] (147/180) itransformer leakdb_net1 H=50 ...
+  [itransformer] epoch 1/10 MSE=0.592807
+  [itransformer] epoch 2/10 MSE=0.238432
+  [itransformer] epoch 3/10 MSE=0.208334
+  [itransformer] epoch 4/10 MSE=0.192867
+  [itransformer] epoch 5/10 MSE=0.180168
+  [itransformer] epoch 6/10 MSE=0.169953
+  [itransformer] epoch 7/10 MSE=0.161955
+  [itransformer] epoch 8/10 MSE=0.156794
+  [itransformer] epoch 9/10 MSE=0.154001
+  [itransformer] epoch 10/10 MSE=0.152943
+[ok] itransformer   leakdb_net1      H=50 MAE=5.2359 RMSE=11.7002 MAPE=12.39% P95=27.3% ER5=49.39% params=416,178 lat=0.78ms
+[done] itransformer leakdb_net1 H=50 用时 14.7s （累计 1849.4s）
+
+[run] (148/180) transformer leakdb_net1 H=50 ...
+  [transformer] epoch 1/10 MSE=0.973013
+  [transformer] epoch 2/10 MSE=0.685439
+  [transformer] epoch 3/10 MSE=0.515579
+  [transformer] epoch 4/10 MSE=0.437961
+  [transformer] epoch 5/10 MSE=0.364059
+  [transformer] epoch 6/10 MSE=0.307690
+  [transformer] epoch 7/10 MSE=0.272420
+  [transformer] epoch 8/10 MSE=0.253710
+  [transformer] epoch 9/10 MSE=0.245431
+  [transformer] epoch 10/10 MSE=0.242007
+[ok] transformer    leakdb_net1      H=50 MAE=10.4073 RMSE=17.4365 MAPE=21.08% P95=52.4% ER5=66.56% params=622,578 lat=0.75ms
+[done] transformer leakdb_net1 H=50 用时 19.7s （累计 1869.1s）
+
+[run] (149/180) lstm leakdb_net1 H=50 ...
+  [lstm] epoch 1/10 MSE=1.003324
+  [lstm] epoch 2/10 MSE=0.680984
+  [lstm] epoch 3/10 MSE=0.504811
+  [lstm] epoch 4/10 MSE=0.378456
+  [lstm] epoch 5/10 MSE=0.285720
+  [lstm] epoch 6/10 MSE=0.237880
+  [lstm] epoch 7/10 MSE=0.212556
+  [lstm] epoch 8/10 MSE=0.198754
+  [lstm] epoch 9/10 MSE=0.192307
+  [lstm] epoch 10/10 MSE=0.189895
+[ok] lstm           leakdb_net1      H=50 MAE=10.0124 RMSE=16.5117 MAPE=21.04% P95=51.5% ER5=66.81% params=428,658 lat=0.45ms
+[done] lstm leakdb_net1 H=50 用时 8.7s （累计 1877.7s）
+
+[run] (150/180) tcn leakdb_net1 H=50 ...
+  [tcn] epoch 1/10 MSE=1.141427
+  [tcn] epoch 2/10 MSE=0.981227
+  [tcn] epoch 3/10 MSE=0.853817
+  [tcn] epoch 4/10 MSE=0.748548
+  [tcn] epoch 5/10 MSE=0.667955
+  [tcn] epoch 6/10 MSE=0.610848
+  [tcn] epoch 7/10 MSE=0.572341
+  [tcn] epoch 8/10 MSE=0.548618
+  [tcn] epoch 9/10 MSE=0.536562
+  [tcn] epoch 10/10 MSE=0.531550
+[ok] tcn            leakdb_net1      H=50 MAE=11.6642 RMSE=17.8765 MAPE=27.28% P95=77.1% ER5=72.61% params=159,346 lat=0.59ms
+[done] tcn leakdb_net1 H=50 用时 5.7s （累计 1883.4s）
+
+[run] (151/180) itransformer_s_revin_res_msconv batadal H=60 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=2.047859
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.814238
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=1.588581
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=1.389669
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=1.247743
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=1.158995
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=1.113914
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=1.091387
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=1.080727
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=1.076507
+[ok] itransformer_s_revin_res_msconv batadal          H=60 MAE=5.5102 RMSE=6.6098 MAPE=23.67% P95=59.0% ER5=78.93% params=77,831 lat=0.89ms
+[done] itransformer_s_revin_res_msconv batadal H=60 用时 4.1s （累计 1887.5s）
+
+[run] (152/180) itransformer_s_revin_res batadal H=60 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=2.039405
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.799255
+  [itransformer_s_revin_res] epoch 3/10 MSE=1.569691
+  [itransformer_s_revin_res] epoch 4/10 MSE=1.367294
+  [itransformer_s_revin_res] epoch 5/10 MSE=1.225605
+  [itransformer_s_revin_res] epoch 6/10 MSE=1.140375
+  [itransformer_s_revin_res] epoch 7/10 MSE=1.096858
+  [itransformer_s_revin_res] epoch 8/10 MSE=1.075016
+  [itransformer_s_revin_res] epoch 9/10 MSE=1.064494
+  [itransformer_s_revin_res] epoch 10/10 MSE=1.060611
+[ok] itransformer_s_revin_res batadal          H=60 MAE=5.4773 RMSE=6.5770 MAPE=23.64% P95=58.7% ER5=78.88% params=77,180 lat=0.67ms
+[done] itransformer_s_revin_res batadal H=60 用时 3.7s （累计 1891.3s）
+
+[run] (153/180) itransformer batadal H=60 ...
+  [itransformer] epoch 1/10 MSE=1.057737
+  [itransformer] epoch 2/10 MSE=0.866439
+  [itransformer] epoch 3/10 MSE=0.821021
+  [itransformer] epoch 4/10 MSE=0.800179
+  [itransformer] epoch 5/10 MSE=0.787886
+  [itransformer] epoch 6/10 MSE=0.780133
+  [itransformer] epoch 7/10 MSE=0.775099
+  [itransformer] epoch 8/10 MSE=0.771971
+  [itransformer] epoch 9/10 MSE=0.770431
+  [itransformer] epoch 10/10 MSE=0.769700
+[ok] itransformer   batadal          H=60 MAE=4.5164 RMSE=5.8463 MAPE=18.44% P95=49.2% ER5=72.49% params=417,852 lat=0.79ms
+[done] itransformer batadal H=60 用时 7.5s （累计 1898.8s）
+
+[run] (154/180) transformer batadal H=60 ...
+  [transformer] epoch 1/10 MSE=1.178581
+  [transformer] epoch 2/10 MSE=1.007442
+  [transformer] epoch 3/10 MSE=0.933966
+  [transformer] epoch 4/10 MSE=0.903448
+  [transformer] epoch 5/10 MSE=0.872929
+  [transformer] epoch 6/10 MSE=0.844692
+  [transformer] epoch 7/10 MSE=0.825220
+  [transformer] epoch 8/10 MSE=0.814481
+  [transformer] epoch 9/10 MSE=0.809230
+  [transformer] epoch 10/10 MSE=0.807479
+[ok] transformer    batadal          H=60 MAE=4.7461 RMSE=6.0255 MAPE=19.13% P95=49.7% ER5=73.99% params=688,752 lat=0.76ms
+[done] transformer batadal H=60 用时 9.7s （累计 1908.5s）
+
+[run] (155/180) lstm batadal H=60 ...
+  [lstm] epoch 1/10 MSE=1.158993
+  [lstm] epoch 2/10 MSE=0.992473
+  [lstm] epoch 3/10 MSE=0.927454
+  [lstm] epoch 4/10 MSE=0.896467
+  [lstm] epoch 5/10 MSE=0.867212
+  [lstm] epoch 6/10 MSE=0.840682
+  [lstm] epoch 7/10 MSE=0.821295
+  [lstm] epoch 8/10 MSE=0.809477
+  [lstm] epoch 9/10 MSE=0.803385
+  [lstm] epoch 10/10 MSE=0.800963
+[ok] lstm           batadal          H=60 MAE=4.7463 RMSE=6.0151 MAPE=19.26% P95=49.5% ER5=74.61% params=495,984 lat=0.45ms
+[done] lstm batadal H=60 用时 4.2s （累计 1912.6s）
+
+[run] (156/180) tcn batadal H=60 ...
+  [tcn] epoch 1/10 MSE=1.217952
+  [tcn] epoch 2/10 MSE=1.168526
+  [tcn] epoch 3/10 MSE=1.133785
+  [tcn] epoch 4/10 MSE=1.104198
+  [tcn] epoch 5/10 MSE=1.081729
+  [tcn] epoch 6/10 MSE=1.063676
+  [tcn] epoch 7/10 MSE=1.050349
+  [tcn] epoch 8/10 MSE=1.042650
+  [tcn] epoch 9/10 MSE=1.036711
+  [tcn] epoch 10/10 MSE=1.037216
+[ok] tcn            batadal          H=60 MAE=5.4397 RMSE=6.7813 MAPE=22.94% P95=54.9% ER5=79.03% params=192,688 lat=0.62ms
+[done] tcn batadal H=60 用时 2.8s （累计 1915.4s）
+
+[run] (157/180) itransformer_s_revin_res_msconv sml_machine-1-1 H=60 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.452701
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.376467
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.327438
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.314232
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.307700
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.303638
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.300908
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.299278
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.298417
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.298094
+[ok] itransformer_s_revin_res_msconv sml_machine-1-1  H=60 MAE=0.0200 RMSE=0.0389 MAPE=20.87% P95=62.1% ER5=72.08% params=77,339 lat=0.86ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-1 H=60 用时 11.1s （累计 1926.6s）
+
+[run] (158/180) itransformer_s_revin_res sml_machine-1-1 H=60 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.451394
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.373411
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.326276
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.314366
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.308179
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.304177
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.301700
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.300112
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.299383
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.298913
+[ok] itransformer_s_revin_res sml_machine-1-1  H=60 MAE=0.0201 RMSE=0.0391 MAPE=21.04% P95=62.8% ER5=72.29% params=76,796 lat=0.65ms
+[done] itransformer_s_revin_res sml_machine-1-1 H=60 用时 10.4s （累计 1936.9s）
+
+[run] (159/180) itransformer sml_machine-1-1 H=60 ...
+  [itransformer] epoch 1/10 MSE=0.565947
+  [itransformer] epoch 2/10 MSE=0.342149
+  [itransformer] epoch 3/10 MSE=0.306898
+  [itransformer] epoch 4/10 MSE=0.292506
+  [itransformer] epoch 5/10 MSE=0.284514
+  [itransformer] epoch 6/10 MSE=0.279674
+  [itransformer] epoch 7/10 MSE=0.276832
+  [itransformer] epoch 8/10 MSE=0.274915
+  [itransformer] epoch 9/10 MSE=0.273923
+  [itransformer] epoch 10/10 MSE=0.273542
+[ok] itransformer   sml_machine-1-1  H=60 MAE=0.0235 RMSE=0.0467 MAPE=21.82% P95=62.4% ER5=74.34% params=417,084 lat=0.78ms
+[done] itransformer sml_machine-1-1 H=60 用时 20.4s （累计 1957.3s）
+
+[run] (160/180) transformer sml_machine-1-1 H=60 ...
+  [transformer] epoch 1/10 MSE=0.803652
+  [transformer] epoch 2/10 MSE=0.473885
+  [transformer] epoch 3/10 MSE=0.383761
+  [transformer] epoch 4/10 MSE=0.342722
+  [transformer] epoch 5/10 MSE=0.320709
+  [transformer] epoch 6/10 MSE=0.307609
+  [transformer] epoch 7/10 MSE=0.299858
+  [transformer] epoch 8/10 MSE=0.295184
+  [transformer] epoch 9/10 MSE=0.292848
+  [transformer] epoch 10/10 MSE=0.291872
+[ok] transformer    sml_machine-1-1  H=60 MAE=0.0321 RMSE=0.0537 MAPE=40.15% P95=141.7% ER5=83.60% params=641,544 lat=0.75ms
+[done] transformer sml_machine-1-1 H=60 用时 31.0s （累计 1988.3s）
+
+[run] (161/180) lstm sml_machine-1-1 H=60 ...
+  [lstm] epoch 1/10 MSE=0.798820
+  [lstm] epoch 2/10 MSE=0.467751
+  [lstm] epoch 3/10 MSE=0.384870
+  [lstm] epoch 4/10 MSE=0.340976
+  [lstm] epoch 5/10 MSE=0.317379
+  [lstm] epoch 6/10 MSE=0.303474
+  [lstm] epoch 7/10 MSE=0.295055
+  [lstm] epoch 8/10 MSE=0.290204
+  [lstm] epoch 9/10 MSE=0.287618
+  [lstm] epoch 10/10 MSE=0.286577
+[ok] lstm           sml_machine-1-1  H=60 MAE=0.0339 RMSE=0.0559 MAPE=44.32% P95=170.0% ER5=83.70% params=446,472 lat=0.50ms
+[done] lstm sml_machine-1-1 H=60 用时 13.4s （累计 2001.7s）
+
+[run] (162/180) tcn sml_machine-1-1 H=60 ...
+  [tcn] epoch 1/10 MSE=1.065717
+  [tcn] epoch 2/10 MSE=0.696101
+  [tcn] epoch 3/10 MSE=0.525159
+  [tcn] epoch 4/10 MSE=0.465519
+  [tcn] epoch 5/10 MSE=0.442628
+  [tcn] epoch 6/10 MSE=0.430720
+  [tcn] epoch 7/10 MSE=0.422467
+  [tcn] epoch 8/10 MSE=0.417575
+  [tcn] epoch 9/10 MSE=0.415373
+  [tcn] epoch 10/10 MSE=0.415013
+[ok] tcn            sml_machine-1-1  H=60 MAE=0.0326 RMSE=0.0505 MAPE=40.55% P95=128.2% ER5=85.02% params=168,904 lat=0.62ms
+[done] tcn sml_machine-1-1 H=60 用时 8.7s （累计 2010.4s）
+
+[run] (163/180) itransformer_s_revin_res_msconv sml_machine-1-2 H=60 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.296171
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=1.102372
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.951493
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.881588
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.851293
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.833438
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.821813
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.814836
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.810798
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.809175
+[ok] itransformer_s_revin_res_msconv sml_machine-1-2  H=60 MAE=0.0233 RMSE=0.0502 MAPE=82.62% P95=272.2% ER5=85.14% params=77,585 lat=0.88ms
+[done] itransformer_s_revin_res_msconv sml_machine-1-2 H=60 用时 10.4s （累计 2020.8s）
+
+[run] (164/180) itransformer_s_revin_res sml_machine-1-2 H=60 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.294062
+  [itransformer_s_revin_res] epoch 2/10 MSE=1.100369
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.948938
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.876461
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.846037
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.828065
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.816990
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.810148
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.806465
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.804884
+[ok] itransformer_s_revin_res sml_machine-1-2  H=60 MAE=0.0232 RMSE=0.0501 MAPE=81.15% P95=267.0% ER5=85.19% params=76,988 lat=0.68ms
+[done] itransformer_s_revin_res sml_machine-1-2 H=60 用时 9.7s （累计 2030.5s）
+
+[run] (165/180) itransformer sml_machine-1-2 H=60 ...
+  [itransformer] epoch 1/10 MSE=0.823725
+  [itransformer] epoch 2/10 MSE=0.708792
+  [itransformer] epoch 3/10 MSE=0.689742
+  [itransformer] epoch 4/10 MSE=0.682212
+  [itransformer] epoch 5/10 MSE=0.677271
+  [itransformer] epoch 6/10 MSE=0.673646
+  [itransformer] epoch 7/10 MSE=0.671098
+  [itransformer] epoch 8/10 MSE=0.669365
+  [itransformer] epoch 9/10 MSE=0.668336
+  [itransformer] epoch 10/10 MSE=0.667958
+[ok] itransformer   sml_machine-1-2  H=60 MAE=0.0232 RMSE=0.0478 MAPE=89.34% P95=296.4% ER5=88.74% params=417,468 lat=0.81ms
+[done] itransformer sml_machine-1-2 H=60 用时 19.4s （累计 2049.9s）
+
+[run] (166/180) transformer sml_machine-1-2 H=60 ...
+  [transformer] epoch 1/10 MSE=0.916714
+  [transformer] epoch 2/10 MSE=0.759879
+  [transformer] epoch 3/10 MSE=0.727510
+  [transformer] epoch 4/10 MSE=0.705731
+  [transformer] epoch 5/10 MSE=0.693688
+  [transformer] epoch 6/10 MSE=0.685802
+  [transformer] epoch 7/10 MSE=0.680421
+  [transformer] epoch 8/10 MSE=0.677159
+  [transformer] epoch 9/10 MSE=0.675390
+  [transformer] epoch 10/10 MSE=0.674647
+[ok] transformer    sml_machine-1-2  H=60 MAE=0.0261 RMSE=0.0500 MAPE=105.24% P95=343.9% ER5=91.35% params=665,148 lat=0.98ms
+[done] transformer sml_machine-1-2 H=60 用时 26.2s （累计 2076.1s）
+
+[run] (167/180) lstm sml_machine-1-2 H=60 ...
+  [lstm] epoch 1/10 MSE=0.916705
+  [lstm] epoch 2/10 MSE=0.757876
+  [lstm] epoch 3/10 MSE=0.727808
+  [lstm] epoch 4/10 MSE=0.707039
+  [lstm] epoch 5/10 MSE=0.690818
+  [lstm] epoch 6/10 MSE=0.680540
+  [lstm] epoch 7/10 MSE=0.674490
+  [lstm] epoch 8/10 MSE=0.671112
+  [lstm] epoch 9/10 MSE=0.669438
+  [lstm] epoch 10/10 MSE=0.668760
+[ok] lstm           sml_machine-1-2  H=60 MAE=0.0257 RMSE=0.0496 MAPE=104.78% P95=332.5% ER5=91.22% params=471,228 lat=0.45ms
+[done] lstm sml_machine-1-2 H=60 用时 11.2s （累计 2087.4s）
+
+[run] (168/180) tcn sml_machine-1-2 H=60 ...
+  [tcn] epoch 1/10 MSE=1.072760
+  [tcn] epoch 2/10 MSE=0.974605
+  [tcn] epoch 3/10 MSE=0.904963
+  [tcn] epoch 4/10 MSE=0.860317
+  [tcn] epoch 5/10 MSE=0.833977
+  [tcn] epoch 6/10 MSE=0.818951
+  [tcn] epoch 7/10 MSE=0.807519
+  [tcn] epoch 8/10 MSE=0.800714
+  [tcn] epoch 9/10 MSE=0.797434
+  [tcn] epoch 10/10 MSE=0.796254
+[ok] tcn            sml_machine-1-2  H=60 MAE=0.0341 RMSE=0.0565 MAPE=128.54% P95=457.6% ER5=93.85% params=180,796 lat=0.65ms
+[done] tcn sml_machine-1-2 H=60 用时 7.6s （累计 2095.0s）
+
+[run] (169/180) itransformer_s_revin_res_msconv leakdb_hanoi1000 H=60 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.463434
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.754232
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.506640
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.389364
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.323035
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.283990
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.261252
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.248712
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.242385
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.239926
+[ok] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=60 MAE=41.2826 RMSE=59.8864 MAPE=11.42% P95=31.1% ER5=48.80% params=82,833 lat=1.18ms
+[done] itransformer_s_revin_res_msconv leakdb_hanoi1000 H=60 用时 21.7s （累计 2116.6s）
+
+[run] (170/180) itransformer_s_revin_res leakdb_hanoi1000 H=60 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.447522
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.735858
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.495737
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.381962
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.316950
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.278399
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.255690
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.243007
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.236677
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.234212
+[ok] itransformer_s_revin_res leakdb_hanoi1000 H=60 MAE=40.9808 RMSE=59.6031 MAPE=11.36% P95=30.9% ER5=48.64% params=81,084 lat=0.81ms
+[done] itransformer_s_revin_res leakdb_hanoi1000 H=60 用时 20.0s （累计 2136.7s）
+
+[run] (171/180) itransformer leakdb_hanoi1000 H=60 ...
+  [itransformer] epoch 1/10 MSE=0.618060
+  [itransformer] epoch 2/10 MSE=0.205508
+  [itransformer] epoch 3/10 MSE=0.168791
+  [itransformer] epoch 4/10 MSE=0.147692
+  [itransformer] epoch 5/10 MSE=0.129604
+  [itransformer] epoch 6/10 MSE=0.116542
+  [itransformer] epoch 7/10 MSE=0.108709
+  [itransformer] epoch 8/10 MSE=0.104103
+  [itransformer] epoch 9/10 MSE=0.101575
+  [itransformer] epoch 10/10 MSE=0.100533
+[ok] itransformer   leakdb_hanoi1000 H=60 MAE=43.7072 RMSE=61.0752 MAPE=15.49% P95=38.0% ER5=58.26% params=425,660 lat=1.51ms
+[done] itransformer leakdb_hanoi1000 H=60 用时 43.7s （累计 2180.4s）
+
+[run] (172/180) transformer leakdb_hanoi1000 H=60 ...
+  [transformer] epoch 1/10 MSE=1.040317
+  [transformer] epoch 2/10 MSE=0.747354
+  [transformer] epoch 3/10 MSE=0.535619
+  [transformer] epoch 4/10 MSE=0.439441
+  [transformer] epoch 5/10 MSE=0.379544
+  [transformer] epoch 6/10 MSE=0.327158
+  [transformer] epoch 7/10 MSE=0.283698
+  [transformer] epoch 8/10 MSE=0.254952
+  [transformer] epoch 9/10 MSE=0.240889
+  [transformer] epoch 10/10 MSE=0.235909
+[ok] transformer    leakdb_hanoi1000 H=60 MAE=146.1104 RMSE=184.1789 MAPE=41.07% P95=130.4% ER5=84.75% params=1,168,700 lat=1.09ms
+[done] transformer leakdb_hanoi1000 H=60 用时 23.2s （累计 2203.6s）
+
+[run] (173/180) lstm leakdb_hanoi1000 H=60 ...
+  [lstm] epoch 1/10 MSE=1.047482
+  [lstm] epoch 2/10 MSE=0.664189
+  [lstm] epoch 3/10 MSE=0.466280
+  [lstm] epoch 4/10 MSE=0.348950
+  [lstm] epoch 5/10 MSE=0.252543
+  [lstm] epoch 6/10 MSE=0.194400
+  [lstm] epoch 7/10 MSE=0.165610
+  [lstm] epoch 8/10 MSE=0.151971
+  [lstm] epoch 9/10 MSE=0.145824
+  [lstm] epoch 10/10 MSE=0.143560
+[ok] lstm           leakdb_hanoi1000 H=60 MAE=105.6803 RMSE=137.7928 MAPE=33.57% P95=92.0% ER5=85.81% params=999,356 lat=1.35ms
+[done] lstm leakdb_hanoi1000 H=60 用时 12.9s （累计 2216.6s）
+
+[run] (174/180) tcn leakdb_hanoi1000 H=60 ...
+  [tcn] epoch 1/10 MSE=1.165103
+  [tcn] epoch 2/10 MSE=1.005025
+  [tcn] epoch 3/10 MSE=0.878558
+  [tcn] epoch 4/10 MSE=0.768807
+  [tcn] epoch 5/10 MSE=0.683516
+  [tcn] epoch 6/10 MSE=0.624607
+  [tcn] epoch 7/10 MSE=0.586021
+  [tcn] epoch 8/10 MSE=0.561951
+  [tcn] epoch 9/10 MSE=0.549743
+  [tcn] epoch 10/10 MSE=0.545222
+[ok] tcn            leakdb_hanoi1000 H=60 MAE=124.1400 RMSE=159.2533 MAPE=40.83% P95=123.7% ER5=88.05% params=434,492 lat=0.60ms
+[done] tcn leakdb_hanoi1000 H=60 用时 9.3s （累计 2225.8s）
+
+[run] (175/180) itransformer_s_revin_res_msconv leakdb_net1 H=60 ...
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=1.321051
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.714582
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.513250
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.418233
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.363818
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.331524
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.313347
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.303238
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.298185
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.296209
+[ok] itransformer_s_revin_res_msconv leakdb_net1      H=60 MAE=5.8015 RMSE=11.0908 MAPE=11.68% P95=31.8% ER5=52.93% params=77,585 lat=0.92ms
+[done] itransformer_s_revin_res_msconv leakdb_net1 H=60 用时 8.4s （累计 2234.3s）
+
+[run] (176/180) itransformer_s_revin_res leakdb_net1 H=60 ...
+  [itransformer_s_revin_res] epoch 1/10 MSE=1.305979
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.704160
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.506909
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.413643
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.359896
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.327570
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.308896
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.298709
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.293586
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.291546
+[ok] itransformer_s_revin_res leakdb_net1      H=60 MAE=5.7692 RMSE=11.0670 MAPE=11.60% P95=31.7% ER5=52.77% params=76,988 lat=0.68ms
+[done] itransformer_s_revin_res leakdb_net1 H=60 用时 8.6s （累计 2242.9s）
+
+[run] (177/180) itransformer leakdb_net1 H=60 ...
+  [itransformer] epoch 1/10 MSE=0.636570
+  [itransformer] epoch 2/10 MSE=0.256669
+  [itransformer] epoch 3/10 MSE=0.218092
+  [itransformer] epoch 4/10 MSE=0.201826
+  [itransformer] epoch 5/10 MSE=0.187511
+  [itransformer] epoch 6/10 MSE=0.175382
+  [itransformer] epoch 7/10 MSE=0.166829
+  [itransformer] epoch 8/10 MSE=0.161446
+  [itransformer] epoch 9/10 MSE=0.158646
+  [itransformer] epoch 10/10 MSE=0.157430
+[ok] itransformer   leakdb_net1      H=60 MAE=5.3433 RMSE=11.9444 MAPE=12.39% P95=27.4% ER5=49.82% params=417,468 lat=0.77ms
+[done] itransformer leakdb_net1 H=60 用时 15.0s （累计 2257.9s）
+
+[run] (178/180) transformer leakdb_net1 H=60 ...
+  [transformer] epoch 1/10 MSE=0.989221
+  [transformer] epoch 2/10 MSE=0.690227
+  [transformer] epoch 3/10 MSE=0.510878
+  [transformer] epoch 4/10 MSE=0.426917
+  [transformer] epoch 5/10 MSE=0.356432
+  [transformer] epoch 6/10 MSE=0.305458
+  [transformer] epoch 7/10 MSE=0.271129
+  [transformer] epoch 8/10 MSE=0.252876
+  [transformer] epoch 9/10 MSE=0.243893
+  [transformer] epoch 10/10 MSE=0.240379
+[ok] transformer    leakdb_net1      H=60 MAE=10.3464 RMSE=17.2290 MAPE=20.86% P95=51.2% ER5=66.71% params=665,148 lat=0.76ms
+[done] transformer leakdb_net1 H=60 用时 19.9s （累计 2277.8s）
+
+[run] (179/180) lstm leakdb_net1 H=60 ...
+  [lstm] epoch 1/10 MSE=1.011727
+  [lstm] epoch 2/10 MSE=0.684554
+  [lstm] epoch 3/10 MSE=0.494651
+  [lstm] epoch 4/10 MSE=0.364441
+  [lstm] epoch 5/10 MSE=0.275871
+  [lstm] epoch 6/10 MSE=0.230100
+  [lstm] epoch 7/10 MSE=0.206729
+  [lstm] epoch 8/10 MSE=0.194637
+  [lstm] epoch 9/10 MSE=0.188809
+  [lstm] epoch 10/10 MSE=0.186693
+[ok] lstm           leakdb_net1      H=60 MAE=10.2923 RMSE=16.8079 MAPE=21.30% P95=52.6% ER5=67.59% params=471,228 lat=0.45ms
+[done] lstm leakdb_net1 H=60 用时 9.0s （累计 2286.8s）
+
+[run] (180/180) tcn leakdb_net1 H=60 ...
+  [tcn] epoch 1/10 MSE=1.139994
+  [tcn] epoch 2/10 MSE=0.982140
+  [tcn] epoch 3/10 MSE=0.855590
+  [tcn] epoch 4/10 MSE=0.751007
+  [tcn] epoch 5/10 MSE=0.671736
+  [tcn] epoch 6/10 MSE=0.614681
+  [tcn] epoch 7/10 MSE=0.576684
+  [tcn] epoch 8/10 MSE=0.552257
+  [tcn] epoch 9/10 MSE=0.540158
+  [tcn] epoch 10/10 MSE=0.535144
+[ok] tcn            leakdb_net1      H=60 MAE=11.8938 RMSE=18.0616 MAPE=27.94% P95=80.0% ER5=73.07% params=180,796 lat=0.61ms
+[done] tcn leakdb_net1 H=60 用时 6.1s （累计 2292.9s）
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.csv rows=538
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.md
+[horizon] finished: failed=0 remaining=0

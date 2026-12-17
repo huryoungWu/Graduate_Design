@@ -20,7 +20,7 @@ OUT = HERE / "ALL_MODELS_ALL_DATASETS_COMPARISON.md"
 
 DATASETS = ["psm", "sml_machine-1-1", "sml_machine-1-2", "sml_machine-2-1",
             "batadal", "leakdb_hanoi500", "leakdb_hanoi1000", "leakdb_net1",
-            "swat", "wadi"]
+            "swat", "wadi", "wuhan", "mianyang"]
 SHORT_DS = {
     "psm": "psm",
     "sml_machine-1-1": "sml-1-1",
@@ -32,6 +32,8 @@ SHORT_DS = {
     "leakdb_net1": "net1",
     "swat": "swat",
     "wadi": "wadi",
+    "wuhan": "wuhan",
+    "mianyang": "mianyang",
 }
 
 NEW = [
@@ -55,6 +57,7 @@ NEW = [
 REFS = ["itransformer", "graph_wavenet", "transformer", "lstm",
         "seq2seq_lstm", "rnn", "micn", "timesnet", "tcn", "moderntcn"]
 FULL = NEW + REFS
+PAPER_MODELS = {"itransformer_ffc", "sst_itransformer", "mm_itransformer"}
 
 SHORT = {
     "itransformer_s_revin_res": "基线 s_revin_res",
@@ -146,12 +149,14 @@ def rank_map(values: dict[str, float]) -> dict[str, float]:
 def load():
     with (HERE / "SUMMARY.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
+    # 本报告只统计 H=1；多步预测结果单独在 HORIZON_SWEEP_REPORT.md 中汇总
+    rows = [r for r in rows if int(float(r.get("horizon", 1))) == 1]
     data = {(r["model"], r["dataset"]): r for r in rows}
     missing = [(m, ds) for m in FULL for ds in DATASETS
                if (m, ds) not in data]
     if missing:
         raise SystemExit(f"缺少运行结果：{missing[:5]} ...")
-    partial = sorted({r["model"] for r in rows} - set(FULL))
+    partial = sorted({r["model"] for r in rows} - set(FULL) - PAPER_MODELS)
     partial_rows = [r for r in rows if r["model"] in partial]
     meta = {}
     for ds in DATASETS:
@@ -159,11 +164,11 @@ def load():
         meta[ds] = json.loads(p.read_text(encoding="utf-8"))["dataset_meta"]
     normal = json.loads((HERE / "normal_mae_cache.json").read_text(
         encoding="utf-8"))
-    return data, partial_rows, meta, normal
+    return data, partial_rows, meta, normal, len(rows)
 
 
 def main():
-    data, partial_rows, meta, normal = load()
+    data, partial_rows, meta, normal, n_rows = load()
     val = lambda m, ds, k: float(data[(m, ds)][k])  # noqa: E731
 
     # 逐数据集逐指标排名
@@ -263,13 +268,20 @@ def main():
 
     add("# 全模型 × 全数据集时序预测对比（H=1）")
     add("")
-    add("> 数据源：`forecasting/SUMMARY.csv`（276 次运行，10 个数据集）。"
-        "主表覆盖 26 个在全部 10 个数据集上都有完整结果的模型；"
-        "只在 SWaT/PSM 上运行的 12 个早期变体见附录 A。")
+    n_ds = len(DATASETS)
+    n_model = len(FULL)
+    n_partial_models = len({r["model"] for r in partial_rows})
+    add(f"> 数据源：`forecasting/SUMMARY.csv`（{n_rows} 次运行，{n_ds} 个数据集）。"
+        f"主表覆盖 {n_model} 个在全部 {n_ds} 个数据集上都有完整结果的模型；"
+        f"只在 SWaT/PSM 上运行的 {n_partial_models} 个早期变体见附录 A。"
+        "三篇论文的 iTransformer 变体（FFC/SST/MM）因单独在 "
+        "`ITRANSFORMER_THREE_PAPER_VARIANTS_COMPARISON.md` 中对比，不参与本表排名。")
     add("")
     add("## 1. 实验口径")
     add("")
-    add("- 数据集：10 个 clean 多元工业时序数据集；每个数据集按时间顺序切分训练/验证/测试。")
+    add(f"- 数据集：{n_ds} 个 clean 多元工业时序数据集（{n_ds - 2} 个公开基准 + 2 个"
+        "无标签真实水厂数据集 `wuhan` / `mianyang`）；每个数据集按时间顺序"
+        "切分训练/验证/测试。")
     add("- 预测设置：`L=60`，`H=1`；MSE 损失、Adam `lr=1e-4`、batch 256、"
         "10 epoch × 800 batch、`seed=42`。")
     add("- 所有模型在每个数据集上独立训练，使用同一结构/超参，不做数据集特定调参。"
@@ -279,14 +291,21 @@ def main():
         "MAPE/P95-APE/ER5 只统计 `|y| > 1%·P99(|y|)` 的点，"
         "并排除 P99≤1e-8 或有效点 <max(30, 20%) 的近常量/稀疏通道。")
     add("- 参数量只统计可训练张量；延迟为 batch=1 的中位数，训练 GPU 上测量 200 次。")
-    add("- 排名：每个数据集内对 26 个模型排名，1=最好；并列取平均名次。"
-        "“平均排名”先对每个数据集排名、再对 10 个数据集取平均；"
-        "“排名std”为这 10 个名次的标准差。")
+    add(f"- 排名：每个数据集内对 {n_model} 个模型排名，1=最好；并列取平均名次。"
+        f"“平均排名”先对每个数据集排名、再对 {n_ds} 个数据集取平均；"
+        f"“排名std”为这 {n_ds} 个名次的标准差。")
     add("- 鲁棒性：测试输入加 σ=0.01/0.05 高斯噪声，或随机置零 5%/10%；"
         "相对退化 = (扰动后 MAE − 干净 MAE) / 干净 MAE。")
     add("- “跨领域稳定性”按项目定义文档统一指**跨数据集稳定性**，"
-        "即同一模型在 10 个数据集上重新训练后的性能水平与排名波动，"
+        f"即同一模型在 {n_ds} 个数据集上重新训练后的性能水平与排名波动，"
         "不是 zero-shot 迁移。")
+    add("- `wuhan` / `mianyang` 为无标签真实水厂数据（验证/测试标签全 0，"
+        "不参与异常标签相关口径）：Wuhan 截断到第一个连续缺失段之前"
+        "（2026-06-11~2026-07-16，1 s，114 通道），Mianyang 全段"
+        "（2026-04-14~2026-06-09，2 s，58 通道）；孤立缺失与极端坏值"
+        "（超出列鲁棒界 1000 倍，如 -6e23 哨兵值）用前向填充替换；"
+        "删除训练段恒定列；按 70%/6%/24% 时间顺序切分（验证/测试段取"
+        "后 30% 的 20%/80%，与 SWaT/WADI 切分规则一致）。")
     add("")
 
     add("## 2. 数据集与模型")
@@ -310,7 +329,8 @@ def main():
         add(f"| {SHORT[m]} | `{m}` | {TYPE[m]} | {prange(m)} | {lat_stats(m)} |")
     add("")
     add("> 参数量随输入通道数变化（输入投影/变量嵌入维度），同一模型在不同数据集上不同；"
-        "表中为 10 个数据集的范围。延迟为 10 个数据集上的均值±std，亚毫秒波动较大，只作量级参考。")
+        f"表中为 {n_ds} 个数据集的范围。延迟为 {n_ds} 个数据集上的均值±std，"
+        "亚毫秒波动较大，只作量级参考。")
     add("")
 
     add("## 3. 每个模型在每个数据集上的主指标")
@@ -363,7 +383,7 @@ def main():
             f"{f2(mean(MR['p95_ape'][x]))} | {f2(mean(MR['er5_pct'][x]))} | "
             f"{f2(avg_rank[x])} | {wins[x]} | {top3[x]} |")
     add("")
-    add("> 每个单元格是该指标在 10 个数据集上的平均排名（1=最好）。"
+    add(f"> 每个单元格是该指标在 {n_ds} 个数据集上的平均排名（1=最好）。"
         "五指标平均排名用于衡量跨数据集泛化水平；最后两列只统计 MAE。")
     add("")
 
@@ -379,7 +399,7 @@ def main():
         add(f"| `{ds}` | " + " | ".join(cells) + " |")
     add("")
     win_txt = "、".join(f"{SHORT[m]} {n} 次" for m, n in win_count.most_common())
-    add(f"> 10 个数据集各自的第一名：{win_txt}。"
+    add(f"> {n_ds} 个数据集各自的第一名：{win_txt}。"
         "没有模型在所有数据集上第一，说明数据集间差异实质存在。")
     add("")
 
@@ -394,11 +414,15 @@ def main():
             f"{mx:.2f} | `{DATASETS[ratios.index(mx)]}` |")
     add("")
     med_all = [statistics.median(drift[m]) for m in FULL]
+    max_ds_count = Counter(DATASETS[r.index(max(r))] for r in drift.values())
+    max_txt = "、".join(f"`{ds}`（{n} 次）" for ds, n in max_ds_count.most_common(4))
     add("> 比值 = 测试段正常点 MAE / 验证段正常点 MAE，衡量同一数据集内"
-        "验证段→测试段的时间漂移放大倍数。26 个模型的中位数集中在 "
-        f"{min(med_all):.2f}–{max(med_all):.2f}，差异很小；"
-        "最大值全部出现在 WADI（SWaT 次之），是这两个数据集"
-        "验证段与测试段工况差异本身很大所致。该比值受数据集主导，"
+        "验证段→测试段的时间漂移放大倍数。"
+        f"{n_model} 个模型的中位数集中在 "
+        f"{min(med_all):.2f}–{max(med_all):.2f}；"
+        f"各模型最大比值所在数据集分布：{max_txt}。"
+        "WADI/SWaT 的工况差异本身很大，`wuhan`/`mianyang` 无异常标签且验证/"
+        "测试段为连续时间段，比值更接近 1。该比值受数据集主导，"
         "**不能单独用来给模型泛化性排序**，应与 4.1/4.2 的测试 MAE 排名结合阅读。")
     add("")
 
@@ -413,7 +437,7 @@ def main():
                  for key, _ in [("mae", "干净")] + CONDS]
         add(f"| {SHORT[x]} | " + " | ".join(cells) + f" | {f2(rob_rank[x])} |")
     add("")
-    add("> 每个数据集内按扰动后 MAE 对 26 个模型排名，再对 10 个数据集平均。"
+    add(f"> 每个数据集内按扰动后 MAE 对 {n_model} 个模型排名，再对 {n_ds} 个数据集平均。"
         "该口径避免了“本身误差大所以相对退化小”的假象，是跨架构鲁棒性的主口径。")
     add("")
 
@@ -472,7 +496,7 @@ def main():
         add(f"| {SHORT[x]} | " + " | ".join(cells)
             + f" | {f2(avg_rank[x])} | {f2(rank_std[x])} |")
     add("")
-    add("> 每格为“10 个数据集平均排名 ± 排名std”。"
+    add(f"> 每格为“{n_ds} 个数据集平均排名 ± 排名std”。"
         "平均排名反映水平，排名std反映跨数据集波动；"
         "排名std小也可能是“稳定地差”，需与平均排名一起看。")
     add("")
@@ -543,7 +567,7 @@ def main():
         f"`{SHORT[best_ref]}`（{avg_rank[best_ref]:.2f}），"
         f"经典架构中最好的是 `{SHORT[best_classic]}`"
         f"（{avg_rank[best_classic]:.2f}）。")
-    add(f"2. **数据集差异**：10 个数据集的第一名分散在 "
+    add(f"2. **数据集差异**：{n_ds} 个数据集的第一名分散在 "
         + "、".join(f"`{SHORT[m]}`（{n} 次）" for m, n in win_count.most_common())
         + "。`Transformer` 在 BATADAL 上 MAE 最低，但在 LeakDB 上明显退化，"
         "平均排名仍靠后；这说明单数据集第一名不能代表跨领域稳定性。")
@@ -551,12 +575,12 @@ def main():
         + "、".join(f"`{SHORT[m]}`（{rob_rank[m]:.2f}）" for m in rob_top5)
         + f"；{new_rob16_txt}。"
         f"鲁棒性最好的是 `{SHORT[best_rob]}`。")
-    add(f"4. **相对退化（辅助口径）**：新方案的 10 数据集平均退化在 "
+    add(f"4. **相对退化（辅助口径）**：新方案的 {n_ds} 数据集平均退化在 "
         f"{min(new_degs)*100:.2f}%–{max(new_degs)*100:.2f}%；"
         f"`{SHORT[lowest_deg]}` 的相对退化最低（{deg_mean[lowest_deg]*100:.2f}%），"
         f"但其五指标平均排名为 {avg_rank[lowest_deg]:.2f}，"
         "说明“相对退化小”只是因为干净 MAE 本身高，不能据此判定更鲁棒。"
-        f"全体 26×10 组合上，缺失 10% 的平均退化"
+        f"全体 {n_model}×{n_ds} 组合上，缺失 10% 的平均退化"
         f"（{overall_cond['mae_missing_0.10']*100:.2f}%）远大于噪声 5%"
         f"（{overall_cond['mae_noise_0.05']*100:.2f}%），缺失比噪声更难恢复。")
     add(f"5. **跨领域稳定性**：平均排名最好的 `{SHORT[best_level]}`"
@@ -592,9 +616,9 @@ def main():
             f"（{krange(inputg)}、{latm(inputg)}、{avg_rank[inputg]:.2f}）；"
             f"`{SHORT[base]}` 更轻（{krange(base)}、{latm(base)}）"
             f"但平均排名 {avg_rank[base]:.2f}。")
-    add(f"7. **时间漂移**：26 个模型的正常点 val→test 比值中位数都在 "
+    add(f"7. **时间漂移**：{n_model} 个模型的正常点 val→test 比值中位数都在 "
         f"{min(med_all):.2f}–{max(med_all):.2f}，"
-        "差异远小于数据集之间的差异；最大值全部出现在 WADI（SWaT 次之）。"
+        "差异远小于数据集之间的差异；最大值主要出现在 WADI/SWaT。"
         "因此跨时间段泛化主要由数据集工况决定，模型结构不是主导因素。")
     add(f"8. **使用建议**：若只看平均精度，选 `{SHORT[best_level]}`；"
         f"若更看重跨数据集波动，选 `{SHORT[fft]}` 或 `{SHORT[scalar]}`；"
@@ -606,7 +630,7 @@ def main():
 
     add("## 附录 A. 仅在 SWaT/PSM 上运行的早期变体")
     add("")
-    add("这些变体没有跑满 10 个数据集，不参与上面的 26 模型排名；"
+    add(f"这些变体没有跑满 {n_ds} 个数据集，不参与上面的 {n_model} 模型排名；"
         "列出已有结果供消融参考。")
     add("")
     add("| 模型 | 数据集 | 参数量 | MAE | RMSE | MAPE | P95-APE | ER5 | 延迟(ms) |")
@@ -630,8 +654,8 @@ def main():
     add("| 参数量 | 可训练张量元素数 | 视场景 |")
     add("| 延迟 | batch=1 单次前向中位数，200 次重复 | 视场景 |")
     add("| 鲁棒性退化 | (扰动后 MAE − 干净 MAE)/干净 MAE，四种扰动平均 | 是 |")
-    add("| 平均排名 | 每个数据集内排名后，对 10 个数据集平均 | 是 |")
-    add("| 排名std | 10 个数据集名次的标准差，衡量跨数据集波动 | 是 |")
+    add(f"| 平均排名 | 每个数据集内排名后，对 {n_ds} 个数据集平均 | 是 |")
+    add(f"| 排名std | {n_ds} 个数据集名次的标准差，衡量跨数据集波动 | 是 |")
     add("| 平均CV | 五项指标跨数据集 std/mean 的平均，仅辅助 | 是 |")
     add("")
     add("> 复现：`python -I forecasting/all_datasets_report.py`。"

@@ -37,66 +37,142 @@ def resolve_device(name):
 # ----------------------------------------------------------------------
 # 指标
 # ----------------------------------------------------------------------
-def phys_metrics(true_z, pred_z, mean, scale, train_std):
-    """物理量纲指标。主口径=旧报告掩码（|y|>1% P99(|y|)），floor 作辅助。"""
-    true = true_z.astype(np.float64) * scale + mean
-    pred = pred_z.astype(np.float64) * scale + mean
-    err = pred - true
-    mae_c = np.mean(np.abs(err), axis=(0, 1))
-    rmse_c = np.sqrt(np.mean(err ** 2, axis=(0, 1)))
+def _prep_phys_metrics(true_z, mean, scale, train_std):
+    """缓存与预测无关的物理量纲目标统计，供同一目标多次（干净+扰动）复用。
 
-    # 主口径：逐通道只统计 |y| > 1% * P99(|y|) 的点（与旧报告一致）
-    scales = np.percentile(np.abs(true), 99, axis=(0, 1))
-    mapes, p95s, er5s, rets, pooled_ape = [], [], [], [], []
-    valid_ch, excluded_ch = 0, 0
-    for j in range(true.shape[2]):
-        yj = true[:, :, j].ravel()
-        pj = pred[:, :, j].ravel()
-        sc = float(scales[j])
+    逐通道构造 float64 目标矩阵，避免在长测试段（如 Wuhan 72.8 万窗口）上
+    同时产生多个 [C, N*H] 临时数组导致 MemoryError。
+    """
+    n, h, c = true_z.shape
+    true_cn = np.empty((c, n * h), dtype=np.float64)
+    for j in range(c):
+        true_cn[j] = (true_z[:, :, j].astype(np.float64).ravel()
+                      * float(scale[j]) + float(mean[j]))
+    channels = []
+    valid_ch = excluded_ch = 0
+    rets = []
+    for j in range(c):
+        yj = true_cn[j]
+        sc = float(np.percentile(np.abs(yj), 99))
         if not np.isfinite(sc) or sc <= 1e-8:
             excluded_ch += 1
             continue
         mask = np.abs(yj) > 0.01 * sc
-        if mask.sum() < max(30, 0.2 * len(yj)):  # 近零/稀疏通道不计入百分比指标
+        if int(mask.sum()) < max(30, 0.2 * len(yj)):
             excluded_ch += 1
             continue
         valid_ch += 1
-        rets.append(float(mask.mean()))
-        ape = 100.0 * np.abs(yj[mask] - pj[mask]) / np.abs(yj[mask])
-        mapes.append(float(ape.mean()))
-        p95s.append(float(np.percentile(ape, 95)))
-        er5s.append(float(np.mean(ape > 5.0) * 100.0))
-        pooled_ape.append(ape)
-
-    # 辅助口径：分母 max(|y|, 1% train_std)（恒定通道回退 1%|mean|）
+        ret = float(mask.mean())
+        rets.append(ret)
+        channels.append((j, mask, ret))
     eps = np.where(train_std > 0, 0.01 * train_std,
                    0.01 * np.maximum(np.abs(mean), 1e-8))
-    denom = np.maximum(np.abs(true), eps[None, None, :])
-    denom = np.maximum(denom, 1e-12)
-    ape_floor = 100.0 * np.abs(err) / denom
-    ape_floor[(true == 0) & (pred == 0)] = 0.0
-    ape_floor = np.clip(ape_floor, 0.0, 1e6)
+    return {"true_cn": true_cn, "channels": channels,
+            "valid_ch": valid_ch, "excluded_ch": excluded_ch,
+            "retained_tags": rets, "eps": eps,
+            "n_points": n * h, "n_channels": c}
 
-    pooled = (np.concatenate(pooled_ape) if pooled_ape
-              else np.array([np.nan]))
+
+def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
+    """物理量纲指标。主口径=旧报告掩码（|y|>1% P99(|y|)），floor 作辅助。
+
+    逐通道计算，峰值内存只保留一份目标与一份预测 float64 矩阵 + 单通道临时数组。
+    """
+    if prep is None:
+        prep = _prep_phys_metrics(true_z, mean, scale, train_std)
+    true_cn = prep["true_cn"]
+    n_channels = prep["n_channels"]
+    pred_cn = np.empty_like(true_cn)
+    for j in range(n_channels):
+        pred_cn[j] = (pred_z[:, :, j].astype(np.float64).ravel()
+                      * float(scale[j]) + float(mean[j]))
+
+    channel_meta = {j: (mask, ret) for j, mask, ret in prep["channels"]}
+    mae_sum = 0.0
+    rmse_sum = 0.0
+    abs_sum = 0.0
+    sq_sum = 0.0
+    total_pts = 0
+    mapes, p95s, er5s, pooled_ape = [], [], [], []
+    for j in range(n_channels):
+        yj = true_cn[j]
+        pj = pred_cn[j]
+        d = pj - yj
+        ad = np.abs(d)
+        mae_sum += float(ad.mean())
+        sq = float(np.dot(d, d))
+        rmse_sum += float(np.sqrt(sq / d.size))
+        abs_sum += float(ad.sum())
+        sq_sum += sq
+        total_pts += d.size
+        if j in channel_meta:
+            mask = channel_meta[j][0]
+            ym = yj[mask]
+            ape = 100.0 * np.abs(ym - pj[mask]) / np.abs(ym)
+            mapes.append(float(ape.mean()))
+            p95s.append(float(np.percentile(ape, 95)))
+            er5s.append(float(np.mean(ape > 5.0) * 100.0))
+            # 全局 pooled P95 是辅助口径，用 float32 分块降低峰值内存
+            pooled_ape.append(ape.astype(np.float32))
+    valid_ch = prep["valid_ch"]
+    excluded_ch = prep["excluded_ch"]
+    rets = prep["retained_tags"]
+
+    if pooled_ape:
+        pooled = np.concatenate(pooled_ape)
+        mape_pooled = float(pooled.mean(dtype=np.float64))
+        p95_ape_pooled = float(np.percentile(pooled, 95))
+        er5_pct_pooled = float(np.mean(pooled > 5.0) * 100.0)
+        del pooled, pooled_ape
+    else:
+        mape_pooled = p95_ape_pooled = er5_pct_pooled = float("nan")
+
+    # 辅助口径：分母 max(|y|, 1% train_std)（恒定通道回退 1%|mean|）
+    eps = prep["eps"]
+    floor_parts = []
+    floor_sum = 0.0
+    floor_er5 = 0
+    floor_count = 0
+    for j in range(n_channels):
+        yj = true_cn[j]
+        pj = pred_cn[j]
+        den = np.abs(yj)
+        np.maximum(den, eps[j], out=den)
+        np.maximum(den, 1e-12, out=den)
+        ap = 100.0 * np.abs(pj - yj) / den
+        ap[(yj == 0) & (pj == 0)] = 0.0
+        np.clip(ap, 0.0, 1e6, out=ap)
+        floor_sum += float(ap.sum())
+        floor_er5 += int(np.count_nonzero(ap > 5.0))
+        floor_count += ap.size
+        floor_parts.append(ap.astype(np.float32))
+    if floor_parts:
+        ape_floor = np.concatenate(floor_parts)
+        mape_floor = floor_sum / floor_count
+        p95_ape_floor = float(np.percentile(ape_floor, 95))
+        er5_pct_floor = floor_er5 / floor_count * 100.0
+        del ape_floor, floor_parts
+    else:
+        mape_floor = p95_ape_floor = er5_pct_floor = float("nan")
+
     return {
         "mape": float(np.mean(mapes)) if mapes else float("nan"),
         "p95_ape": float(np.mean(p95s)) if p95s else float("nan"),
         "er5_pct": float(np.mean(er5s)) if er5s else float("nan"),
         "retained_ratio": float(np.mean(rets)) if rets else float("nan"),
         "valid_channels": int(valid_ch), "excluded_channels": int(excluded_ch),
-        "mape_pooled": float(np.nanmean(pooled)),
-        "p95_ape_pooled": float(np.nanpercentile(pooled, 95)),
-        "er5_pct_pooled": float(np.nanmean(pooled > 5.0) * 100.0),
-        "mape_floor": float(np.mean(ape_floor)),
-        "p95_ape_floor": float(np.percentile(ape_floor, 95)),
-        "er5_pct_floor": float(np.mean(ape_floor > 5.0) * 100.0),
-        "mae": float(np.mean(mae_c)),
-        "rmse": float(np.mean(rmse_c)),
-        "mae_pooled": float(np.mean(np.abs(err))),
-        "rmse_pooled": float(np.sqrt(np.mean(err ** 2))),
-        "n_points": int(true.shape[0] * true.shape[1]),
-        "n_channels": int(true.shape[2]),
+        "mape_pooled": mape_pooled,
+        "p95_ape_pooled": p95_ape_pooled,
+        "er5_pct_pooled": er5_pct_pooled,
+        "mape_floor": float(mape_floor),
+        "p95_ape_floor": float(p95_ape_floor),
+        "er5_pct_floor": float(er5_pct_floor),
+        "mae": float(mae_sum / n_channels) if n_channels else float("nan"),
+        "rmse": float(rmse_sum / n_channels) if n_channels else float("nan"),
+        "mae_pooled": float(abs_sum / max(total_pts, 1)),
+        "rmse_pooled": float(np.sqrt(sq_sum / max(total_pts, 1))),
+        "n_points": int(prep["n_points"]),
+        "n_channels": int(n_channels),
     }
 
 
@@ -112,9 +188,9 @@ def _labels_at_target(y, seq_len, pred_len):
     return w[seq_len:]
 
 
-def _pred_summary(true_z, pred_z, b):
+def _pred_summary(true_z, pred_z, b, prep=None):
     return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
-                        b["train_std"])
+                        b["train_std"], prep=prep)
 
 
 # ----------------------------------------------------------------------
@@ -136,12 +212,52 @@ def run_one(model_name, dataset, horizon, args, device):
     model, train_s, last_loss = M.train_model(model_name, Xtr_c, cfg, device)
     params, size_bytes = M.param_stats(model)
 
+    # H>1 时 [N,H,C] 全量预测数组对长测试段会 OOM，默认等间距抽样评估；
+    # H=1 保持全量，与已有结果口径完全一致。
+    max_w = getattr(args, "eval_max_windows", None)
+    if H > 1 and max_w is None:
+        max_w = 5000
+    if max_w is not None and max_w <= 0:
+        max_w = None
+    save_pred = (H == 1) or bool(
+        getattr(args, "save_horizon_predictions", False))
+
     pv, tv = M.predict_windows(model, model_name, Xv_c, b["val_X"],
-                               L, H, device)
+                               L, H, device, max_windows=max_w)
     pt, tt = M.predict_windows(model, model_name, Xt_c, b["test_X"],
-                               L, H, device)
-    met_v = _pred_summary(tv, pv, b)
-    met_t = _pred_summary(tt, pt, b)
+                               L, H, device, max_windows=max_w)
+    n_eval_v, n_eval_t = int(len(pv)), int(len(pt))
+
+    out_dir = OUT / model_name / dataset
+    if H != 1:
+        out_dir = out_dir / f"H{H}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if save_pred:
+        lead = _labels_at_target(b["val_y"], L, H)
+        tlead = _labels_at_target(b["test_y"], L, H)
+        nv = min(len(pv), len(lead))
+        nt = min(len(pt), len(tlead))
+        np.savez_compressed(
+            out_dir / "predictions.npz",
+            val_pred=_to_phys(pv[:nv], b["scaler_mean"], b["scaler_scale"]),
+            val_true=_to_phys(tv[:nv], b["scaler_mean"], b["scaler_scale"]),
+            val_label=lead[:nv].astype(np.int8),
+            val_index=np.arange(L, L + nv, dtype=np.int64),
+            test_pred=_to_phys(pt[:nt], b["scaler_mean"], b["scaler_scale"]),
+            test_true=_to_phys(tt[:nt], b["scaler_mean"], b["scaler_scale"]),
+            test_label=tlead[:nt].astype(np.int8),
+            test_index=np.arange(L, L + nt, dtype=np.int64),
+        )
+        del lead, tlead
+
+    prep_v = _prep_phys_metrics(tv, b["scaler_mean"], b["scaler_scale"],
+                                b["train_std"])
+    met_v = _pred_summary(tv, pv, b, prep=prep_v)
+    del prep_v, pv, tv
+    prep_t = _prep_phys_metrics(tt, b["scaler_mean"], b["scaler_scale"],
+                                b["train_std"])
+    met_t = _pred_summary(tt, pt, b, prep=prep_t)
+    del pt
 
     # 鲁棒性：只扰动输入，目标保持干净
     rob = {}
@@ -160,8 +276,9 @@ def run_one(model_name, dataset, horizon, args, device):
                 Xp = Xt_c.copy()
                 Xp[mask] = 0.0
             pp, _ = M.predict_windows(model, model_name, Xp, b["test_X"],
-                                      L, H, device)
-            mm = _pred_summary(tt, pp, b)
+                                      L, H, device, max_windows=max_w)
+            mm = _pred_summary(tt, pp, b, prep=prep_t)
+            del pp
             rob[cname] = {
                 **mm,
                 "delta_mae": mm["mae"] - met_t["mae"],
@@ -171,26 +288,7 @@ def run_one(model_name, dataset, horizon, args, device):
 
     lat_med, lat_p95 = M.latency_ms(model, model_name, b["train_X"].shape[1],
                                     L, H, device)
-    lead = _labels_at_target(b["val_y"], L, H)
-    tlead = _labels_at_target(b["test_y"], L, H)
-    nv = min(len(pv), len(lead))
-    nt = min(len(pt), len(tlead))
 
-    out_dir = OUT / model_name / dataset
-    if H != 1:
-        out_dir = out_dir / f"H{H}"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(
-        out_dir / "predictions.npz",
-        val_pred=_to_phys(pv[:nv], b["scaler_mean"], b["scaler_scale"]),
-        val_true=_to_phys(tv[:nv], b["scaler_mean"], b["scaler_scale"]),
-        val_label=lead[:nv].astype(np.int8),
-        val_index=np.arange(L, L + nv, dtype=np.int64),
-        test_pred=_to_phys(pt[:nt], b["scaler_mean"], b["scaler_scale"]),
-        test_true=_to_phys(tt[:nt], b["scaler_mean"], b["scaler_scale"]),
-        test_label=tlead[:nt].astype(np.int8),
-        test_index=np.arange(L, L + nt, dtype=np.int64),
-    )
     result = {
         "schema_version": SCHEMA, "package": "forecasting",
         "model": model_name, "dataset": dataset, "horizon": H,
@@ -209,7 +307,9 @@ def run_one(model_name, dataset, horizon, args, device):
             "batch_size": args.batch_size, "max_batches": args.max_batches,
             "lr": args.lr, "seed": args.seed, "grad_clip": cfg.grad_clip,
             "scaler": "standard", "device": str(device),
+            "eval_max_windows": max_w,
         },
+        "eval_windows": {"val": n_eval_v, "test": n_eval_t},
         "training": {
             "train_time_s": float(train_s), "last_train_mse": float(last_loss),
             "train_windows": int(max(0, len(b["train_X"]) - L - H + 1)),
@@ -219,7 +319,7 @@ def run_one(model_name, dataset, horizon, args, device):
                     "p95_ms": float(lat_p95), "device": str(device),
                     "warmup": 20, "repeats": 200},
         "metrics": {"val": met_v, "test": met_t, "robustness": rob},
-        "files": {"predictions": "predictions.npz"},
+        "files": ({"predictions": "predictions.npz"} if save_pred else {}),
         "elapsed_s": float(time.time() - t0),
     }
     (out_dir / "metrics.json").write_text(
@@ -386,6 +486,11 @@ def main():
     ap.add_argument("--seq-len", type=int, default=60)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--eval-max-windows", type=int, default=None,
+                    help="H>1 时每个 split 评估窗口上限；None=默认 5000，"
+                         "<=0 表示不抽样（全量）")
+    ap.add_argument("--save-horizon-predictions", action="store_true",
+                    help="H>1 也保存 predictions.npz（默认不保存，避免占满磁盘）")
     ap.add_argument("--no-robustness", action="store_true")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--smoke", action="store_true")

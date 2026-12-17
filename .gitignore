@@ -1,11 +1,13 @@
 01_PSM/
 02_SML/
 03_BATADAL/
-04_BattLeDIM/
-05_SMAP_MSL
+04_WUHAN/
+05_SMAP_MSL/
+06_MIANYANG/
 07_LeakDB/
 08_SWaT/
 09_WADI/
+10_BISHAN/
 
 runs
 repro_anomaly_transformer/data/

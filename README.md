@@ -19,9 +19,9 @@ anomaly_detection/
 两个包都不 import 旧 `models/`、`repro_anomaly_transformer/`、`_scripts/`，也互不 import。
 旧三个目录已在 SWaT 验收通过后删除；根目录的一次性脚本仍引用旧代码，已停用。
 
-## 数据集（10 个 clean 多元数据集）
+## 数据集（12 个 clean 多元数据集）
 
-PSM、SML machine-1-1 / 1-2 / 2-1、BATADAL、LeakDB hanoi500 / hanoi1000 / net1、SWaT、WADI。
+PSM、SML machine-1-1 / 1-2 / 2-1、BATADAL、LeakDB hanoi500 / hanoi1000 / net1、SWaT、WADI、Wuhan、Mianyang。
 预处理协议：训练段只含正常；验证集取测试段正例段的前 20%；StandardScaler 只在训练段拟合；
 SWaT/WADI 按 `period` 切分且保留全部列，其余数据集删除训练段恒定列。
 
@@ -96,7 +96,7 @@ python -I anomaly_detection/models.py --summary
 
 ## 当前结果状态
 
-- 数据：10 个 clean 数据集缓存已重建（`forecasting/cache/` 与 `anomaly_detection/cache/`，逐字节一致）。
+- 数据：12 个 clean 数据集缓存已重建（`forecasting/cache/` 与 `anomaly_detection/cache/`，逐字节一致）。
 - 时序预测：10 模型 × 10 数据集 = 100 个结果；汇总见 `forecasting/SUMMARY.csv/.md`。
 - 异常检测：22 模型 × 10 数据集 = 220 个结果；汇总见
   `anomaly_detection/SUMMARY.csv/.md`、`SUMMARY_WIDE.csv`、`SUMMARY_DYNAMIC.csv`。

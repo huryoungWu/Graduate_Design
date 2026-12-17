@@ -23,7 +23,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 DATASETS = ["psm", "sml_machine-1-1", "sml_machine-1-2", "sml_machine-2-1",
             "batadal", "leakdb_hanoi500", "leakdb_hanoi1000", "leakdb_net1",
-            "swat", "wadi"]
+            "swat", "wadi", "wuhan", "mianyang"]
+# 无标签真实水厂数据：val/test 全为正常点，直接取 metrics 的 mae_pooled
+UNLABELED = {"wuhan", "mianyang"}
 MODELS = [
     "itransformer_s_revin_res",
     "itransformer_s_revin_res_gnn",
@@ -94,12 +96,22 @@ def test_metric(key):
 
 
 def load_or_compute_normal(models, datasets, path):
-    """仅正常点的 val/test MAE；缺失时从 predictions.npz 现算并缓存。"""
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    out = {}
+    """仅正常点的 val/test MAE；缺失时从 metrics/predictions 现算并补全缓存。"""
+    out = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    changed = False
     for m in models:
         for ds in datasets:
+            key = f"{m}|{ds}"
+            if key in out and out[key].get("val") is not None \
+                    and out[key].get("test") is not None:
+                continue
+            mp = HERE / m / ds / "metrics.json"
+            if ds in UNLABELED and mp.exists():
+                r = json.loads(mp.read_text(encoding="utf-8"))
+                out[key] = {"val": r["metrics"]["val"]["mae_pooled"],
+                            "test": r["metrics"]["test"]["mae_pooled"]}
+                changed = True
+                continue
             p = HERE / m / ds / "predictions.npz"
             if not p.exists():
                 continue
@@ -110,8 +122,10 @@ def load_or_compute_normal(models, datasets, path):
                 mask = z[f"{sp}_label"] == 0
                 rec[sp] = (float(np.mean(np.abs(pred[mask] - true[mask])))
                            if mask.any() else None)
-            out[f"{m}|{ds}"] = rec
-    path.write_text(json.dumps(out), encoding="utf-8")
+            out[key] = rec
+            changed = True
+    if changed:
+        path.write_text(json.dumps(out), encoding="utf-8")
     return out
 
 
@@ -128,7 +142,7 @@ def main():
     args = ap.parse_args()
     data = load(args.models + args.refs, args.datasets)
     normal = load_or_compute_normal(
-        args.models, args.datasets, HERE / "normal_mae_cache.json")
+        args.models + args.refs, args.datasets, HERE / "normal_mae_cache.json")
     L = []
     add = L.append
 

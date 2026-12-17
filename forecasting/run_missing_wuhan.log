@@ -1,0 +1,36 @@
+[run] device=cuda datasets=1 models=3 horizons=[1]
+  [seq2seq_lstm] epoch 1/10 MSE=0.210449
+  [seq2seq_lstm] epoch 2/10 MSE=0.024463
+  [seq2seq_lstm] epoch 3/10 MSE=0.012236
+  [seq2seq_lstm] epoch 4/10 MSE=0.008490
+  [seq2seq_lstm] epoch 5/10 MSE=0.006722
+  [seq2seq_lstm] epoch 6/10 MSE=0.005633
+  [seq2seq_lstm] epoch 7/10 MSE=0.005180
+  [seq2seq_lstm] epoch 8/10 MSE=0.004806
+  [seq2seq_lstm] epoch 9/10 MSE=0.004636
+  [seq2seq_lstm] epoch 10/10 MSE=0.004648
+[ok] seq2seq_lstm   wuhan            H=1 MAE=11738.0107 RMSE=16832.7870 MAPE=6.78% P95=19.9% ER5=31.57% params=528,754 lat=0.60ms
+  [rnn] epoch 1/10 MSE=0.137661
+  [rnn] epoch 2/10 MSE=0.020319
+  [rnn] epoch 3/10 MSE=0.012156
+  [rnn] epoch 4/10 MSE=0.009036
+  [rnn] epoch 5/10 MSE=0.007491
+  [rnn] epoch 6/10 MSE=0.006548
+  [rnn] epoch 7/10 MSE=0.005953
+  [rnn] epoch 8/10 MSE=0.005677
+  [rnn] epoch 9/10 MSE=0.005448
+  [rnn] epoch 10/10 MSE=0.005332
+[ok] rnn            wuhan            H=1 MAE=10274.5281 RMSE=15617.0157 MAPE=4.94% P95=11.7% ER5=29.75% params=79,218 lat=2.50ms
+  [micn] epoch 1/10 MSE=0.294527
+  [micn] epoch 2/10 MSE=0.092894
+  [micn] epoch 3/10 MSE=0.066960
+  [micn] epoch 4/10 MSE=0.055510
+  [micn] epoch 5/10 MSE=0.049770
+  [micn] epoch 6/10 MSE=0.046516
+  [micn] epoch 7/10 MSE=0.045032
+  [micn] epoch 8/10 MSE=0.044238
+  [micn] epoch 9/10 MSE=0.043439
+  [micn] epoch 10/10 MSE=0.043227
+[ok] micn           wuhan            H=1 MAE=10721.5141 RMSE=15851.0872 MAPE=6.85% P95=18.0% ER5=34.14% params=88,754 lat=1.42ms
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.csv rows=358
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.md

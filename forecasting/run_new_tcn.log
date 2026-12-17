@@ -1,0 +1,25 @@
+[run] device=cuda datasets=2 models=1 horizons=[1]
+  [tcn] epoch 1/10 MSE=0.445019
+  [tcn] epoch 2/10 MSE=0.155264
+  [tcn] epoch 3/10 MSE=0.117156
+  [tcn] epoch 4/10 MSE=0.101519
+  [tcn] epoch 5/10 MSE=0.092591
+  [tcn] epoch 6/10 MSE=0.087366
+  [tcn] epoch 7/10 MSE=0.083710
+  [tcn] epoch 8/10 MSE=0.081478
+  [tcn] epoch 9/10 MSE=0.080500
+  [tcn] epoch 10/10 MSE=0.080081
+[ok] tcn            wuhan            H=1 MAE=12741.6293 RMSE=17398.4441 MAPE=10.88% P95=26.5% ER5=40.80% params=64,690 lat=1.12ms
+  [tcn] epoch 1/10 MSE=0.433925
+  [tcn] epoch 2/10 MSE=0.165846
+  [tcn] epoch 3/10 MSE=0.122578
+  [tcn] epoch 4/10 MSE=0.101023
+  [tcn] epoch 5/10 MSE=0.089764
+  [tcn] epoch 6/10 MSE=0.083402
+  [tcn] epoch 7/10 MSE=0.079600
+  [tcn] epoch 8/10 MSE=0.077487
+  [tcn] epoch 9/10 MSE=0.076516
+  [tcn] epoch 10/10 MSE=0.076445
+[ok] tcn            mianyang         H=1 MAE=23.2096 RMSE=35.5715 MAPE=5.58% P95=14.3% ER5=33.07% params=57,466 lat=0.61ms
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.csv rows=308
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.md

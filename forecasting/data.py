@@ -32,13 +32,13 @@ CACHE = Path(__file__).resolve().parent / "cache"
 DATASETS = [
     "psm", "sml_machine-1-1", "sml_machine-1-2", "sml_machine-2-1",
     "batadal", "leakdb_hanoi500", "leakdb_hanoi1000", "leakdb_net1",
-    "swat", "wadi",
+    "swat", "wadi", "wuhan", "mianyang",
 ]
 SAMPLING_SECONDS = {
     "psm": 60, "sml_machine-1-1": 60, "sml_machine-1-2": 60,
     "sml_machine-2-1": 60, "batadal": 3600,
     "leakdb_hanoi500": 1800, "leakdb_hanoi1000": 1800, "leakdb_net1": 1800,
-    "swat": 1, "wadi": 1,
+    "swat": 1, "wadi": 1, "wuhan": 1, "mianyang": 2,
 }
 # (C, n_train, n_val, n_test, val_pos, test_pos) 用于构建后自检。
 EXPECTED = {
@@ -52,6 +52,10 @@ EXPECTED = {
     "leakdb_net1": (33, 17520, 9198, 8322, 453, 453),
     "swat": (45, 495000, 89983, 359936, 5187, 49434),
     "wadi": (98, 784571, 34560, 138241, 1501, 8476),
+    # Wuhan/Mianyang 为无标签真实水厂数据，构建后由 _build_clean_large 填入；
+    # 先置 None，verify() 会跳过 EXPECTED 为 None 的项。
+    "wuhan": (114, 2125702, 182203, 728813, 0, 0),
+    "mianyang": (58, 1698267, 145566, 582264, 0, 0),
 }
 
 
@@ -250,6 +254,228 @@ def build_swat_wadi():
     _build_period("wadi", ROOT / "09_WADI" / "WADI_all_1s.csv")
 
 
+def _find_first_long_nan_run(path, feature_cols, max_run=10,
+                             chunksize=100000):
+    """找到第一个连续缺失（任一路 NaN）超过 max_run 的起始行号。
+
+    Wuhan 数据在 2026-07-16 后大量传感器停止上报（成片缺失），截断到完整
+    数据段；不超过 max_run 的孤立缺失行在前向填充阶段处理。
+    """
+    bad_run = 0
+    row_base = 0
+    total = 0
+    for ch in pd.read_csv(path, usecols=feature_cols, chunksize=chunksize):
+        arr = ch.to_numpy(dtype=np.float32, na_value=np.nan)
+        n = len(arr)
+        if n == 0:
+            continue
+        bad = np.isnan(arr).any(axis=1)
+        if bad.any():
+            idx = np.flatnonzero(bad)
+            brk = np.flatnonzero(np.diff(idx) > 1)
+            starts = np.r_[idx[0], idx[brk + 1]]
+            ends = np.r_[idx[brk], idx[-1]]
+            for s, e in zip(starts, ends):
+                s_i, e_i = int(s), int(e)
+                if s_i == 0 and bad_run > 0:
+                    total_run = bad_run + (e_i - s_i + 1)
+                    start_global = row_base - bad_run
+                else:
+                    total_run = e_i - s_i + 1
+                    start_global = row_base + s_i
+                if total_run > max_run:
+                    return start_global
+            if int(ends[-1]) == n - 1:
+                bad_run = (bad_run if int(starts[-1]) == 0 else 0) + \
+                    int(ends[-1] - starts[-1] + 1)
+            else:
+                bad_run = 0
+        else:
+            bad_run = 0
+        row_base += n
+        total += n
+    return total
+
+
+def _sample_column_bounds(path, feat, time_col, trim, chunksize=100000,
+                          target=200000, k=1000.0):
+    """用分块抽样估计每列鲁棒上下界，识别传感器坏值（如 -6e23、异常尖峰）。
+
+    对每列取 0.1%/50%/99.9% 分位数，robust = max(q99.9-q0.1, 0.1*|median|, 1e-6)，
+    超出 median ± k·robust 的单元视为坏值（k=1000 只命中极端垃圾值，不裁剪正常
+    波动与合法阶跃）。返回 (lo, hi) 两个 float64 数组。
+    """
+    stride = max(1, trim // target)
+    samples = []
+    seen = 0
+    reader = pd.read_csv(path, usecols=feat, chunksize=chunksize)
+    for ch in reader:
+        if seen >= trim:
+            break
+        if seen + len(ch) > trim:
+            ch = ch.iloc[:trim - seen]
+        arr = ch[feat].to_numpy(dtype=np.float32, na_value=np.nan)
+        samples.append(arr[::stride])
+        seen += len(arr)
+    sample = np.concatenate(samples, axis=0)
+    del samples
+    q = np.nanpercentile(sample, [0.1, 50.0, 99.9], axis=0)
+    del sample
+    med = q[1]
+    spread = q[2] - q[0]
+    robust = np.maximum.reduce([spread, np.abs(med) * 0.1,
+                                np.full_like(med, 1e-6)])
+    return med - k * robust, med + k * robust
+
+
+def _build_clean_large(name, path, time_col, drop_cols, sampling_seconds,
+                       note, split_frac=0.7, max_nan_run=10,
+                       chunksize=100000):
+    """大体积无标签真实数据：流式读取 + 缺失/坏值清洗 + 时序切分缓存。
+
+    与已有非 SWaT/WADI 数据集协议一致：删除训练段恒定列；StandardScaler 只在
+    训练段拟合；按时间顺序切分。缺失段截断到第一个连续缺失段之前；孤立缺失
+    与极端坏值（超出鲁棒界 k=1000 倍）用前向填充替换。无标签时 val_y/test_y
+    全 0，验证/测试段取末尾 (1-split_frac) 部分的 20% 与 80%（与 SWaT/WADI
+    的 split 后 20% 验证规则一致；split_frac 为复现工程选择）。
+    """
+    header = pd.read_csv(path, nrows=0).columns.tolist()
+    drop = {time_col, *drop_cols}
+    feat = [c for c in header if c not in drop]
+    n_feat = len(feat)
+    trim = _find_first_long_nan_run(path, feat, max_run=max_nan_run,
+                                    chunksize=chunksize)
+    lo, hi = _sample_column_bounds(path, feat, time_col, trim,
+                                   chunksize=chunksize)
+    out = CACHE / name
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = out / "_raw.bin"
+    split_idx = int(trim * split_frac)
+    val_end = split_idx + int((trim - split_idx) * 0.2)
+    raw = np.memmap(tmp, dtype=np.float32, mode="w+",
+                    shape=(trim, n_feat))
+    cnt = np.zeros(n_feat, dtype=np.int64)
+    s = np.zeros(n_feat, dtype=np.float64)
+    ss = np.zeros(n_feat, dtype=np.float64)
+    last = np.zeros(n_feat, dtype=np.float32)
+    n_outlier = np.zeros(n_feat, dtype=np.int64)
+    n_missing = np.zeros(n_feat, dtype=np.int64)
+    written = 0
+    first_ts = last_ts = None
+    reader = pd.read_csv(path, usecols=feat + [time_col],
+                         chunksize=chunksize, dtype={time_col: str})
+    for ch in reader:
+        if written >= trim:
+            break
+        if written + len(ch) > trim:
+            ch = ch.iloc[:trim - written]
+        if first_ts is None:
+            first_ts = str(ch[time_col].iloc[0])
+        last_ts = str(ch[time_col].iloc[-1])
+        arr = ch[feat].to_numpy(dtype=np.float32, na_value=np.nan)
+        finite = np.isfinite(arr)
+        nan_cell = ~finite
+        out_cell = finite & ((arr < lo.astype(np.float32)) |
+                             (arr > hi.astype(np.float32)))
+        bad = nan_cell | out_cell
+        n_missing += nan_cell.sum(axis=0)
+        n_outlier += out_cell.sum(axis=0)
+        if bad.any():
+            # 逐列前向填充（结合跨 chunk 的 last），连续坏值沿用上一行填充值
+            bad_rows = np.flatnonzero(bad.any(axis=1))
+            for i in bad_rows:
+                row = arr[i]
+                bm = bad[i]
+                prev = arr[i - 1] if i > 0 else last
+                row[bm] = prev[bm]
+                arr[i] = row
+        last[:] = arr[-1]
+        n = len(arr)
+        raw[written:written + n] = arr
+        m = max(0, min(n, split_idx - written))
+        if m > 0:
+            a = arr[:m].astype(np.float64)
+            cnt += m
+            s += a.sum(axis=0)
+            ss += (a * a).sum(axis=0)
+        written += n
+    if written != trim:
+        raise RuntimeError(f"{name}: wrote {written} != trim {trim}")
+    raw.flush()
+    del arr, ch, reader
+    mean = s / np.maximum(cnt, 1)
+    var = ss / np.maximum(cnt, 1) - mean * mean
+    std = np.sqrt(np.maximum(var, 0.0))
+    keep_idx = np.flatnonzero(std > 1e-12)
+    feats = [feat[i] for i in keep_idx]
+    n_kept = len(feats)
+    # 按时间顺序流式写出标准化后的 train/val/test npy，避免额外大数组常驻内存
+    for fn, a, b in [("train_X.npy", 0, split_idx),
+                     ("val_X.npy", split_idx, val_end),
+                     ("test_X.npy", val_end, trim)]:
+        dest = np.lib.format.open_memmap(
+            out / fn, mode="w+", dtype=np.float32, shape=(b - a, n_kept))
+        for i in range(a, b, chunksize):
+            j = min(b, i + chunksize)
+            block = raw[i:j, keep_idx]
+            block = (block - mean[keep_idx]) / std[keep_idx]
+            dest[i - a:j - a] = block
+        dest.flush()
+        del dest
+    np.save(out / "val_y.npy",
+            np.zeros(val_end - split_idx, dtype=np.int8))
+    np.save(out / "test_y.npy",
+            np.zeros(trim - val_end, dtype=np.int8))
+    keep_std = std[keep_idx]
+    keep_mean = mean[keep_idx]
+    meta = {
+        "name": name, "features": feats, "n_features": n_kept,
+        "train_rows": int(split_idx), "val_rows": int(val_end - split_idx),
+        "test_rows": int(trim - val_end),
+        "val_positives": 0, "test_positives": 0,
+        "scaler_mean": keep_mean.tolist(),
+        "scaler_scale": keep_std.tolist(),
+        "train_std": keep_std.tolist(),
+        "sampling_seconds": int(sampling_seconds),
+        "split_idx": int(split_idx), "val_end": int(val_end),
+        "raw_paths": [str(path)], "note": note,
+        "time_first": first_ts, "time_last": last_ts,
+        "dropped_constant_cols": [feat[i] for i in np.flatnonzero(
+            std <= 1e-12)],
+        "cleaned_missing_cells": int(n_missing.sum()),
+        "cleaned_outlier_cells": int(n_outlier.sum()),
+        "cleaned_outlier_cols": [feat[i] for i in np.flatnonzero(
+            n_outlier > 0)],
+    }
+    (out / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    del raw
+    tmp.unlink(missing_ok=True)
+    print(f"[cache] {name:18s} train={meta['train_rows']:>8,} "
+          f"val={meta['val_rows']:>8,} test={meta['test_rows']:>8,} "
+          f"C={n_kept:>3d} (dropped {n_feat - n_kept} const) "
+          f"time={first_ts}~{last_ts}", flush=True)
+    return meta
+
+
+def build_wuhan():
+    return _build_clean_large(
+        "wuhan", ROOT / "04_WUHAN" / "Wuhan.csv",
+        time_col="F_DateTime", drop_cols={"F_TimeStamp"},
+        sampling_seconds=SAMPLING_SECONDS["wuhan"],
+        note=("Wuhan real water plant; truncate before first sustained NaN "
+              "outage; drop train-constant cols; chronological 70/6/24 split"))
+
+
+def build_mianyang():
+    return _build_clean_large(
+        "mianyang", ROOT / "06_MIANYANG" / "Mianyang.csv",
+        time_col="时间", drop_cols=set(),
+        sampling_seconds=SAMPLING_SECONDS["mianyang"],
+        note=("Mianyang real water plant; drop train-constant cols; "
+              "chronological 70/6/24 split"))
+
+
 BUILDERS = {
     "psm": build_psm,
     "sml_machine-1-1": lambda: build_sml(["machine-1-1"]),
@@ -261,6 +487,8 @@ BUILDERS = {
     "leakdb_net1": build_leakdb,
     "swat": build_swat_wadi,
     "wadi": build_swat_wadi,
+    "wuhan": build_wuhan,
+    "mianyang": build_mianyang,
 }
 
 
@@ -305,6 +533,9 @@ def verify(name: str) -> bool:
     exp = EXPECTED[name]
     got = (b["train_X"].shape[1], len(b["train_X"]), len(b["val_X"]),
            len(b["test_X"]), int(b["val_y"].sum()), int(b["test_y"].sum()))
+    if exp is None:
+        print(f"[verify] {name:18s} OK (no expected tuple) got={got}")
+        return True
     ok = got == exp
     print(f"[verify] {name:18s} {'OK' if ok else 'FAIL'} got={got} exp={exp}")
     return ok

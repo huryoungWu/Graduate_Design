@@ -1,0 +1,633 @@
+[run] device=cuda datasets=2 models=25 horizons=[1]
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.001662
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.001564
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.001488
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.001500
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.001534
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.001447
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.001408
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.001397
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.001401
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.001446
+[ok] itransformer_s_revin_res wuhan            H=1 MAE=8955.4597 RMSE=14494.5554 MAPE=0.31% P95=0.8% ER5=0.90% params=78,337 lat=0.73ms
+D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+  [itransformer_s_revin_res_gnn] epoch 1/10 MSE=0.001645
+  [itransformer_s_revin_res_gnn] epoch 2/10 MSE=0.001493
+  [itransformer_s_revin_res_gnn] epoch 3/10 MSE=0.001485
+  [itransformer_s_revin_res_gnn] epoch 4/10 MSE=0.001497
+  [itransformer_s_revin_res_gnn] epoch 5/10 MSE=0.001404
+  [itransformer_s_revin_res_gnn] epoch 6/10 MSE=0.001411
+  [itransformer_s_revin_res_gnn] epoch 7/10 MSE=0.001447
+  [itransformer_s_revin_res_gnn] epoch 8/10 MSE=0.001420
+  [itransformer_s_revin_res_gnn] epoch 9/10 MSE=0.001368
+  [itransformer_s_revin_res_gnn] epoch 10/10 MSE=0.001376
+[ok] itransformer_s_revin_res_gnn wuhan            H=1 MAE=8955.5386 RMSE=14500.8229 MAPE=0.31% P95=0.8% ER5=0.91% params=87,042 lat=1.05ms
+  [itransformer_s_revin_res_gnn_control] epoch 1/10 MSE=0.001651
+  [itransformer_s_revin_res_gnn_control] epoch 2/10 MSE=0.001519
+  [itransformer_s_revin_res_gnn_control] epoch 3/10 MSE=0.001513
+  [itransformer_s_revin_res_gnn_control] epoch 4/10 MSE=0.001520
+  [itransformer_s_revin_res_gnn_control] epoch 5/10 MSE=0.001435
+  [itransformer_s_revin_res_gnn_control] epoch 6/10 MSE=0.001445
+  [itransformer_s_revin_res_gnn_control] epoch 7/10 MSE=0.001475
+  [itransformer_s_revin_res_gnn_control] epoch 8/10 MSE=0.001452
+  [itransformer_s_revin_res_gnn_control] epoch 9/10 MSE=0.001396
+  [itransformer_s_revin_res_gnn_control] epoch 10/10 MSE=0.001404
+[ok] itransformer_s_revin_res_gnn_control wuhan            H=1 MAE=8955.4822 RMSE=14495.1646 MAPE=0.31% P95=0.8% ER5=0.90% params=87,042 lat=1.53ms
+  [itransformer_s_revin_res_gnn_only] epoch 1/10 MSE=0.001875
+  [itransformer_s_revin_res_gnn_only] epoch 2/10 MSE=0.001549
+  [itransformer_s_revin_res_gnn_only] epoch 3/10 MSE=0.001501
+  [itransformer_s_revin_res_gnn_only] epoch 4/10 MSE=0.001557
+  [itransformer_s_revin_res_gnn_only] epoch 5/10 MSE=0.001557
+  [itransformer_s_revin_res_gnn_only] epoch 6/10 MSE=0.001490
+  [itransformer_s_revin_res_gnn_only] epoch 7/10 MSE=0.001464
+  [itransformer_s_revin_res_gnn_only] epoch 8/10 MSE=0.001437
+  [itransformer_s_revin_res_gnn_only] epoch 9/10 MSE=0.001483
+  [itransformer_s_revin_res_gnn_only] epoch 10/10 MSE=0.001482
+[ok] itransformer_s_revin_res_gnn_only wuhan            H=1 MAE=8955.5972 RMSE=14508.8559 MAPE=0.31% P95=0.8% ER5=0.90% params=20,098 lat=0.52ms
+  [itransformer_s_revin_res_tcn] epoch 1/10 MSE=0.001813
+  [itransformer_s_revin_res_tcn] epoch 2/10 MSE=0.001671
+  [itransformer_s_revin_res_tcn] epoch 3/10 MSE=0.001649
+  [itransformer_s_revin_res_tcn] epoch 4/10 MSE=0.001595
+  [itransformer_s_revin_res_tcn] epoch 5/10 MSE=0.001618
+  [itransformer_s_revin_res_tcn] epoch 6/10 MSE=0.001487
+  [itransformer_s_revin_res_tcn] epoch 7/10 MSE=0.001489
+  [itransformer_s_revin_res_tcn] epoch 8/10 MSE=0.001542
+  [itransformer_s_revin_res_tcn] epoch 9/10 MSE=0.001484
+  [itransformer_s_revin_res_tcn] epoch 10/10 MSE=0.001554
+[ok] itransformer_s_revin_res_tcn wuhan            H=1 MAE=8955.1992 RMSE=14495.4078 MAPE=0.31% P95=0.8% ER5=0.90% params=80,161 lat=0.98ms
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 1/10 MSE=0.001703
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 2/10 MSE=0.001531
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 3/10 MSE=0.001526
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 4/10 MSE=0.001482
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 5/10 MSE=0.001438
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 6/10 MSE=0.001533
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 7/10 MSE=0.001541
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 8/10 MSE=0.001457
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 9/10 MSE=0.001474
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 10/10 MSE=0.001423
+[ok] itransformer_s_revin_res_ffn_bottleneck wuhan            H=1 MAE=8955.4995 RMSE=14496.9261 MAPE=0.31% P95=0.8% ER5=0.91% params=53,569 lat=1.42ms
+  [itransformer_s_revin_res_ffn_glu] epoch 1/10 MSE=0.001744
+  [itransformer_s_revin_res_ffn_glu] epoch 2/10 MSE=0.001544
+  [itransformer_s_revin_res_ffn_glu] epoch 3/10 MSE=0.001473
+  [itransformer_s_revin_res_ffn_glu] epoch 4/10 MSE=0.001493
+  [itransformer_s_revin_res_ffn_glu] epoch 5/10 MSE=0.001487
+  [itransformer_s_revin_res_ffn_glu] epoch 6/10 MSE=0.001435
+  [itransformer_s_revin_res_ffn_glu] epoch 7/10 MSE=0.001457
+  [itransformer_s_revin_res_ffn_glu] epoch 8/10 MSE=0.001405
+  [itransformer_s_revin_res_ffn_glu] epoch 9/10 MSE=0.001475
+  [itransformer_s_revin_res_ffn_glu] epoch 10/10 MSE=0.001430
+[ok] itransformer_s_revin_res_ffn_glu wuhan            H=1 MAE=8955.5010 RMSE=14496.3323 MAPE=0.31% P95=0.8% ER5=0.90% params=70,145 lat=1.01ms
+  [itransformer_s_revin_res_ffn_shared] epoch 1/10 MSE=0.001693
+  [itransformer_s_revin_res_ffn_shared] epoch 2/10 MSE=0.001549
+  [itransformer_s_revin_res_ffn_shared] epoch 3/10 MSE=0.001538
+  [itransformer_s_revin_res_ffn_shared] epoch 4/10 MSE=0.001481
+  [itransformer_s_revin_res_ffn_shared] epoch 5/10 MSE=0.001476
+  [itransformer_s_revin_res_ffn_shared] epoch 6/10 MSE=0.001381
+  [itransformer_s_revin_res_ffn_shared] epoch 7/10 MSE=0.001436
+  [itransformer_s_revin_res_ffn_shared] epoch 8/10 MSE=0.001440
+  [itransformer_s_revin_res_ffn_shared] epoch 9/10 MSE=0.001429
+  [itransformer_s_revin_res_ffn_shared] epoch 10/10 MSE=0.001425
+[ok] itransformer_s_revin_res_ffn_shared wuhan            H=1 MAE=8955.3507 RMSE=14493.4252 MAPE=0.31% P95=0.8% ER5=0.90% params=61,761 lat=0.96ms
+  [itransformer_s_revin_res_ar_scalar] epoch 1/10 MSE=0.001662
+  [itransformer_s_revin_res_ar_scalar] epoch 2/10 MSE=0.001564
+  [itransformer_s_revin_res_ar_scalar] epoch 3/10 MSE=0.001488
+  [itransformer_s_revin_res_ar_scalar] epoch 4/10 MSE=0.001500
+  [itransformer_s_revin_res_ar_scalar] epoch 5/10 MSE=0.001534
+  [itransformer_s_revin_res_ar_scalar] epoch 6/10 MSE=0.001447
+  [itransformer_s_revin_res_ar_scalar] epoch 7/10 MSE=0.001408
+  [itransformer_s_revin_res_ar_scalar] epoch 8/10 MSE=0.001397
+  [itransformer_s_revin_res_ar_scalar] epoch 9/10 MSE=0.001401
+  [itransformer_s_revin_res_ar_scalar] epoch 10/10 MSE=0.001445
+[ok] itransformer_s_revin_res_ar_scalar wuhan            H=1 MAE=8955.4581 RMSE=14494.5165 MAPE=0.31% P95=0.8% ER5=0.90% params=78,341 lat=0.76ms
+  [itransformer_s_revin_res_ar_channel] epoch 1/10 MSE=0.001662
+  [itransformer_s_revin_res_ar_channel] epoch 2/10 MSE=0.001564
+  [itransformer_s_revin_res_ar_channel] epoch 3/10 MSE=0.001488
+  [itransformer_s_revin_res_ar_channel] epoch 4/10 MSE=0.001500
+  [itransformer_s_revin_res_ar_channel] epoch 5/10 MSE=0.001533
+  [itransformer_s_revin_res_ar_channel] epoch 6/10 MSE=0.001446
+  [itransformer_s_revin_res_ar_channel] epoch 7/10 MSE=0.001407
+  [itransformer_s_revin_res_ar_channel] epoch 8/10 MSE=0.001397
+  [itransformer_s_revin_res_ar_channel] epoch 9/10 MSE=0.001401
+  [itransformer_s_revin_res_ar_channel] epoch 10/10 MSE=0.001445
+[ok] itransformer_s_revin_res_ar_channel wuhan            H=1 MAE=8955.4570 RMSE=14494.4744 MAPE=0.31% P95=0.8% ER5=0.90% params=78,593 lat=0.87ms
+  [itransformer_s_revin_res_ar_input] epoch 1/10 MSE=0.001689
+  [itransformer_s_revin_res_ar_input] epoch 2/10 MSE=0.001561
+  [itransformer_s_revin_res_ar_input] epoch 3/10 MSE=0.001481
+  [itransformer_s_revin_res_ar_input] epoch 4/10 MSE=0.001488
+  [itransformer_s_revin_res_ar_input] epoch 5/10 MSE=0.001456
+  [itransformer_s_revin_res_ar_input] epoch 6/10 MSE=0.001402
+  [itransformer_s_revin_res_ar_input] epoch 7/10 MSE=0.001401
+  [itransformer_s_revin_res_ar_input] epoch 8/10 MSE=0.001464
+  [itransformer_s_revin_res_ar_input] epoch 9/10 MSE=0.001414
+  [itransformer_s_revin_res_ar_input] epoch 10/10 MSE=0.001425
+[ok] itransformer_s_revin_res_ar_input wuhan            H=1 MAE=8955.3750 RMSE=14494.7913 MAPE=0.31% P95=0.8% ER5=0.90% params=84,769 lat=1.04ms
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.001698
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.001484
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.001513
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.001410
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.001432
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.001391
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.001416
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.001424
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.001442
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.001416
+[ok] itransformer_s_revin_res_msconv wuhan            H=1 MAE=8955.5610 RMSE=14495.7284 MAPE=0.31% P95=0.8% ER5=0.90% params=80,392 lat=0.92ms
+  [itransformer_s_revin_res_decomp] epoch 1/10 MSE=0.001740
+  [itransformer_s_revin_res_decomp] epoch 2/10 MSE=0.001563
+  [itransformer_s_revin_res_decomp] epoch 3/10 MSE=0.001524
+  [itransformer_s_revin_res_decomp] epoch 4/10 MSE=0.001498
+  [itransformer_s_revin_res_decomp] epoch 5/10 MSE=0.001484
+  [itransformer_s_revin_res_decomp] epoch 6/10 MSE=0.001451
+  [itransformer_s_revin_res_decomp] epoch 7/10 MSE=0.001443
+  [itransformer_s_revin_res_decomp] epoch 8/10 MSE=0.001427
+  [itransformer_s_revin_res_decomp] epoch 9/10 MSE=0.001376
+  [itransformer_s_revin_res_decomp] epoch 10/10 MSE=0.001397
+[ok] itransformer_s_revin_res_decomp wuhan            H=1 MAE=8955.4731 RMSE=14497.7215 MAPE=0.31% P95=0.8% ER5=0.91% params=82,241 lat=0.76ms
+  [itransformer_s_revin_res_fft] epoch 1/10 MSE=0.001691
+  [itransformer_s_revin_res_fft] epoch 2/10 MSE=0.001551
+  [itransformer_s_revin_res_fft] epoch 3/10 MSE=0.001554
+  [itransformer_s_revin_res_fft] epoch 4/10 MSE=0.001483
+  [itransformer_s_revin_res_fft] epoch 5/10 MSE=0.001428
+  [itransformer_s_revin_res_fft] epoch 6/10 MSE=0.001506
+  [itransformer_s_revin_res_fft] epoch 7/10 MSE=0.001468
+  [itransformer_s_revin_res_fft] epoch 8/10 MSE=0.001407
+  [itransformer_s_revin_res_fft] epoch 9/10 MSE=0.001424
+  [itransformer_s_revin_res_fft] epoch 10/10 MSE=0.001433
+[ok] itransformer_s_revin_res_fft wuhan            H=1 MAE=8955.4177 RMSE=14494.8081 MAPE=0.31% P95=0.8% ER5=0.90% params=79,425 lat=0.78ms
+  [itransformer_s_revin_res_combo] epoch 1/10 MSE=0.001771
+  [itransformer_s_revin_res_combo] epoch 2/10 MSE=0.001626
+  [itransformer_s_revin_res_combo] epoch 3/10 MSE=0.001583
+  [itransformer_s_revin_res_combo] epoch 4/10 MSE=0.001540
+  [itransformer_s_revin_res_combo] epoch 5/10 MSE=0.001500
+  [itransformer_s_revin_res_combo] epoch 6/10 MSE=0.001471
+  [itransformer_s_revin_res_combo] epoch 7/10 MSE=0.001478
+  [itransformer_s_revin_res_combo] epoch 8/10 MSE=0.001448
+  [itransformer_s_revin_res_combo] epoch 9/10 MSE=0.001423
+  [itransformer_s_revin_res_combo] epoch 10/10 MSE=0.001435
+[ok] itransformer_s_revin_res_combo wuhan            H=1 MAE=8955.4973 RMSE=14500.4816 MAPE=0.31% P95=0.8% ER5=0.90% params=64,098 lat=1.38ms
+  [itransformer_s_revin_res_combo_acc] epoch 1/10 MSE=0.001676
+  [itransformer_s_revin_res_combo_acc] epoch 2/10 MSE=0.001532
+  [itransformer_s_revin_res_combo_acc] epoch 3/10 MSE=0.001476
+  [itransformer_s_revin_res_combo_acc] epoch 4/10 MSE=0.001524
+  [itransformer_s_revin_res_combo_acc] epoch 5/10 MSE=0.001412
+  [itransformer_s_revin_res_combo_acc] epoch 6/10 MSE=0.001392
+  [itransformer_s_revin_res_combo_acc] epoch 7/10 MSE=0.001410
+  [itransformer_s_revin_res_combo_acc] epoch 8/10 MSE=0.001376
+  [itransformer_s_revin_res_combo_acc] epoch 9/10 MSE=0.001406
+  [itransformer_s_revin_res_combo_acc] epoch 10/10 MSE=0.001325
+[ok] itransformer_s_revin_res_combo_acc wuhan            H=1 MAE=8955.3410 RMSE=14496.7906 MAPE=0.31% P95=0.8% ER5=0.90% params=87,912 lat=1.34ms
+  [itransformer] epoch 1/10 MSE=0.016309
+  [itransformer] epoch 2/10 MSE=0.003813
+  [itransformer] epoch 3/10 MSE=0.002935
+  [itransformer] epoch 4/10 MSE=0.002485
+  [itransformer] epoch 5/10 MSE=0.002196
+  [itransformer] epoch 6/10 MSE=0.002110
+  [itransformer] epoch 7/10 MSE=0.001959
+  [itransformer] epoch 8/10 MSE=0.001943
+  [itransformer] epoch 9/10 MSE=0.001888
+  [itransformer] epoch 10/10 MSE=0.001870
+[ok] itransformer   wuhan            H=1 MAE=8860.3185 RMSE=14434.6214 MAPE=0.50% P95=1.2% ER5=1.14% params=420,225 lat=0.79ms
+  [graph_wavenet] epoch 1/10 MSE=0.046551
+  [graph_wavenet] epoch 2/10 MSE=0.006160
+  [graph_wavenet] epoch 3/10 MSE=0.004737
+  [graph_wavenet] epoch 4/10 MSE=0.004070
+  [graph_wavenet] epoch 5/10 MSE=0.003587
+  [graph_wavenet] epoch 6/10 MSE=0.003305
+  [graph_wavenet] epoch 7/10 MSE=0.003079
+  [graph_wavenet] epoch 8/10 MSE=0.003014
+  [graph_wavenet] epoch 9/10 MSE=0.002969
+  [graph_wavenet] epoch 10/10 MSE=0.002936
+[ok] graph_wavenet  wuhan            H=1 MAE=8574.2943 RMSE=14230.7290 MAPE=1.08% P95=1.9% ER5=1.36% params=12,545 lat=1.43ms
+  [transformer] epoch 1/10 MSE=0.112327
+  [transformer] epoch 2/10 MSE=0.015605
+  [transformer] epoch 3/10 MSE=0.008473
+  [transformer] epoch 4/10 MSE=0.005675
+  [transformer] epoch 5/10 MSE=0.004246
+  [transformer] epoch 6/10 MSE=0.003523
+  [transformer] epoch 7/10 MSE=0.003126
+  [transformer] epoch 8/10 MSE=0.002920
+  [transformer] epoch 9/10 MSE=0.002803
+  [transformer] epoch 10/10 MSE=0.002754
+[ok] transformer    wuhan            H=1 MAE=10093.7269 RMSE=15419.0088 MAPE=3.33% P95=8.6% ER5=16.11% params=434,802 lat=1.08ms
+  [lstm] epoch 1/10 MSE=0.134443
+  [lstm] epoch 2/10 MSE=0.015313
+  [lstm] epoch 3/10 MSE=0.009094
+  [lstm] epoch 4/10 MSE=0.006662
+  [lstm] epoch 5/10 MSE=0.005578
+  [lstm] epoch 6/10 MSE=0.004977
+  [lstm] epoch 7/10 MSE=0.004570
+  [lstm] epoch 8/10 MSE=0.004336
+  [lstm] epoch 9/10 MSE=0.004218
+  [lstm] epoch 10/10 MSE=0.004160
+[ok] lstm           wuhan            H=1 MAE=11376.1789 RMSE=16488.5144 MAPE=5.17% P95=13.5% ER5=26.58% params=271,986 lat=0.67ms
+  [seq2seq_lstm] epoch 1/10 MSE=0.210449
+  [seq2seq_lstm] epoch 2/10 MSE=0.024463
+  [seq2seq_lstm] epoch 3/10 MSE=0.012236
+  [seq2seq_lstm] epoch 4/10 MSE=0.008490
+  [seq2seq_lstm] epoch 5/10 MSE=0.006722
+  [seq2seq_lstm] epoch 6/10 MSE=0.005633
+  [seq2seq_lstm] epoch 7/10 MSE=0.005180
+  [seq2seq_lstm] epoch 8/10 MSE=0.004806
+  [seq2seq_lstm] epoch 9/10 MSE=0.004636
+  [seq2seq_lstm] epoch 10/10 MSE=0.004648
+[fail] seq2seq_lstm wuhan H=1: MemoryError: Unable to allocate 453. MiB for an array with shape (59345067,) and data type float64
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 195, in run_one
+    mm = _pred_summary(tt, pp, b, prep=prep_t)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 142, in _pred_summary
+    return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 114, in phys_metrics
+    "mape_pooled": float(np.nanmean(pooled)),
+  File "D:\Python\lib\site-packages\numpy\lib\_nanfunctions_impl.py", line 1033, in nanmean
+    arr, mask = _replace_nan(a, 0)
+  File "D:\Python\lib\site-packages\numpy\lib\_nanfunctions_impl.py", line 109, in _replace_nan
+    a = np.array(a, subok=True, copy=True)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 453. MiB for an array with shape (59345067,) and data type float64
+  [rnn] epoch 1/10 MSE=0.137661
+  [rnn] epoch 2/10 MSE=0.020319
+  [rnn] epoch 3/10 MSE=0.012156
+  [rnn] epoch 4/10 MSE=0.009036
+  [rnn] epoch 5/10 MSE=0.007491
+  [rnn] epoch 6/10 MSE=0.006548
+  [rnn] epoch 7/10 MSE=0.005953
+  [rnn] epoch 8/10 MSE=0.005677
+  [rnn] epoch 9/10 MSE=0.005448
+  [rnn] epoch 10/10 MSE=0.005332
+[fail] rnn wuhan H=1: MemoryError: Unable to allocate 634. MiB for an array with shape (728753, 1, 114) and data type float64
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 175, in run_one
+    met_t = _pred_summary(tt, pt, b, prep=prep_t)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 142, in _pred_summary
+    return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 78, in phys_metrics
+    (pred_z.astype(np.float64) * scale + mean).transpose(2, 0, 1)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 634. MiB for an array with shape (728753, 1, 114) and data type float64
+  [micn] epoch 1/10 MSE=0.294527
+  [micn] epoch 2/10 MSE=0.092894
+  [micn] epoch 3/10 MSE=0.066960
+  [micn] epoch 4/10 MSE=0.055510
+  [micn] epoch 5/10 MSE=0.049770
+  [micn] epoch 6/10 MSE=0.046516
+  [micn] epoch 7/10 MSE=0.045032
+  [micn] epoch 8/10 MSE=0.044238
+  [micn] epoch 9/10 MSE=0.043439
+  [micn] epoch 10/10 MSE=0.043227
+[fail] micn wuhan H=1: MemoryError: Unable to allocate 634. MiB for an array with shape (83077842,) and data type float64
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 195, in run_one
+    mm = _pred_summary(tt, pp, b, prep=prep_t)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 142, in _pred_summary
+    return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 118, in phys_metrics
+    "p95_ape_floor": float(np.percentile(ape_floor, 95)),
+  File "D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py", line 4273, in percentile
+    return _quantile_unchecked(
+  File "D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py", line 4550, in _quantile_unchecked
+    return _ureduce(a,
+  File "D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py", line 3894, in _ureduce
+    r = func(a, **kwargs)
+  File "D:\Python\lib\site-packages\numpy\lib\_function_base_impl.py", line 4722, in _quantile_ureduce_func
+    arr = a.flatten()
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 634. MiB for an array with shape (83077842,) and data type float64
+  [timesnet] epoch 1/10 MSE=0.337948
+  [timesnet] epoch 2/10 MSE=0.103616
+  [timesnet] epoch 3/10 MSE=0.076086
+  [timesnet] epoch 4/10 MSE=0.062708
+  [timesnet] epoch 5/10 MSE=0.055859
+  [timesnet] epoch 6/10 MSE=0.052187
+  [timesnet] epoch 7/10 MSE=0.049982
+  [timesnet] epoch 8/10 MSE=0.048863
+  [timesnet] epoch 9/10 MSE=0.048371
+  [timesnet] epoch 10/10 MSE=0.048181
+[fail] timesnet wuhan H=1: MemoryError: Unable to allocate 453. MiB for an array with shape (59345067,) and data type float64
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 195, in run_one
+    mm = _pred_summary(tt, pp, b, prep=prep_t)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 142, in _pred_summary
+    return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 114, in phys_metrics
+    "mape_pooled": float(np.nanmean(pooled)),
+  File "D:\Python\lib\site-packages\numpy\lib\_nanfunctions_impl.py", line 1033, in nanmean
+    arr, mask = _replace_nan(a, 0)
+  File "D:\Python\lib\site-packages\numpy\lib\_nanfunctions_impl.py", line 109, in _replace_nan
+    a = np.array(a, subok=True, copy=True)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 453. MiB for an array with shape (59345067,) and data type float64
+  [moderntcn] epoch 1/10 MSE=0.347404
+  [moderntcn] epoch 2/10 MSE=0.086591
+  [moderntcn] epoch 3/10 MSE=0.061773
+  [moderntcn] epoch 4/10 MSE=0.051290
+  [moderntcn] epoch 5/10 MSE=0.045240
+  [moderntcn] epoch 6/10 MSE=0.042259
+  [moderntcn] epoch 7/10 MSE=0.040266
+  [moderntcn] epoch 8/10 MSE=0.039357
+  [moderntcn] epoch 9/10 MSE=0.038828
+  [moderntcn] epoch 10/10 MSE=0.038640
+[fail] moderntcn wuhan H=1: MemoryError: Unable to allocate 107. MiB for an array with shape (4096, 60, 114) and data type float32
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 165, in run_one
+    pv, tv = M.predict_windows(model, model_name, Xv_c, b["val_X"],
+  File "D:\Python\lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\models.py", line 1672, in predict_windows
+    x = torch.from_numpy(np.ascontiguousarray(xw)).float().to(device)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 107. MiB for an array with shape (4096, 60, 114) and data type float32
+  [itransformer_s_revin_res] epoch 1/10 MSE=0.001237
+  [itransformer_s_revin_res] epoch 2/10 MSE=0.001023
+  [itransformer_s_revin_res] epoch 3/10 MSE=0.000991
+  [itransformer_s_revin_res] epoch 4/10 MSE=0.000965
+  [itransformer_s_revin_res] epoch 5/10 MSE=0.000954
+  [itransformer_s_revin_res] epoch 6/10 MSE=0.000956
+  [itransformer_s_revin_res] epoch 7/10 MSE=0.000939
+  [itransformer_s_revin_res] epoch 8/10 MSE=0.000945
+  [itransformer_s_revin_res] epoch 9/10 MSE=0.000935
+  [itransformer_s_revin_res] epoch 10/10 MSE=0.000917
+[fail] itransformer_s_revin_res mianyang H=1: MemoryError: Unable to allocate 258. MiB for an array with shape (58, 582204) and data type float64
+Traceback (most recent call last):
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 449, in main
+    run_one(model, ds, H, args, device)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 195, in run_one
+    mm = _pred_summary(tt, pp, b, prep=prep_t)
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 142, in _pred_summary
+    return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
+  File "C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\run.py", line 100, in phys_metrics
+    denom = np.maximum(np.abs(true_cn), eps[:, None])
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 258. MiB for an array with shape (58, 582204) and data type float64
+  [itransformer_s_revin_res_gnn] epoch 1/10 MSE=0.001199
+  [itransformer_s_revin_res_gnn] epoch 2/10 MSE=0.000999
+  [itransformer_s_revin_res_gnn] epoch 3/10 MSE=0.000970
+  [itransformer_s_revin_res_gnn] epoch 4/10 MSE=0.000964
+  [itransformer_s_revin_res_gnn] epoch 5/10 MSE=0.000952
+  [itransformer_s_revin_res_gnn] epoch 6/10 MSE=0.000940
+  [itransformer_s_revin_res_gnn] epoch 7/10 MSE=0.000930
+  [itransformer_s_revin_res_gnn] epoch 8/10 MSE=0.000924
+  [itransformer_s_revin_res_gnn] epoch 9/10 MSE=0.000914
+  [itransformer_s_revin_res_gnn] epoch 10/10 MSE=0.000927
+[ok] itransformer_s_revin_res_gnn mianyang         H=1 MAE=1.4010 RMSE=5.4614 MAPE=0.29% P95=1.2% ER5=0.48% params=83,458 lat=2.48ms
+  [itransformer_s_revin_res_gnn_control] epoch 1/10 MSE=0.001207
+  [itransformer_s_revin_res_gnn_control] epoch 2/10 MSE=0.001007
+  [itransformer_s_revin_res_gnn_control] epoch 3/10 MSE=0.000976
+  [itransformer_s_revin_res_gnn_control] epoch 4/10 MSE=0.000968
+  [itransformer_s_revin_res_gnn_control] epoch 5/10 MSE=0.000952
+  [itransformer_s_revin_res_gnn_control] epoch 6/10 MSE=0.000938
+  [itransformer_s_revin_res_gnn_control] epoch 7/10 MSE=0.000928
+  [itransformer_s_revin_res_gnn_control] epoch 8/10 MSE=0.000922
+  [itransformer_s_revin_res_gnn_control] epoch 9/10 MSE=0.000914
+  [itransformer_s_revin_res_gnn_control] epoch 10/10 MSE=0.000927
+[ok] itransformer_s_revin_res_gnn_control mianyang         H=1 MAE=1.3918 RMSE=5.4488 MAPE=0.28% P95=1.2% ER5=0.47% params=83,458 lat=2.49ms
+  [itransformer_s_revin_res_gnn_only] epoch 1/10 MSE=0.001234
+  [itransformer_s_revin_res_gnn_only] epoch 2/10 MSE=0.001035
+  [itransformer_s_revin_res_gnn_only] epoch 3/10 MSE=0.001001
+  [itransformer_s_revin_res_gnn_only] epoch 4/10 MSE=0.000972
+  [itransformer_s_revin_res_gnn_only] epoch 5/10 MSE=0.000960
+  [itransformer_s_revin_res_gnn_only] epoch 6/10 MSE=0.000946
+  [itransformer_s_revin_res_gnn_only] epoch 7/10 MSE=0.000968
+  [itransformer_s_revin_res_gnn_only] epoch 8/10 MSE=0.000946
+  [itransformer_s_revin_res_gnn_only] epoch 9/10 MSE=0.000937
+  [itransformer_s_revin_res_gnn_only] epoch 10/10 MSE=0.000951
+[ok] itransformer_s_revin_res_gnn_only mianyang         H=1 MAE=1.4183 RMSE=5.5165 MAPE=0.29% P95=1.1% ER5=0.50% params=16,514 lat=1.79ms
+  [itransformer_s_revin_res_tcn] epoch 1/10 MSE=0.001213
+  [itransformer_s_revin_res_tcn] epoch 2/10 MSE=0.001030
+  [itransformer_s_revin_res_tcn] epoch 3/10 MSE=0.000977
+  [itransformer_s_revin_res_tcn] epoch 4/10 MSE=0.000986
+  [itransformer_s_revin_res_tcn] epoch 5/10 MSE=0.000947
+  [itransformer_s_revin_res_tcn] epoch 6/10 MSE=0.000962
+  [itransformer_s_revin_res_tcn] epoch 7/10 MSE=0.000944
+  [itransformer_s_revin_res_tcn] epoch 8/10 MSE=0.000936
+  [itransformer_s_revin_res_tcn] epoch 9/10 MSE=0.000908
+  [itransformer_s_revin_res_tcn] epoch 10/10 MSE=0.000924
+[ok] itransformer_s_revin_res_tcn mianyang         H=1 MAE=1.3834 RMSE=5.4577 MAPE=0.26% P95=1.0% ER5=0.44% params=75,681 lat=1.77ms
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 1/10 MSE=0.001240
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 2/10 MSE=0.001015
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 3/10 MSE=0.001002
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 4/10 MSE=0.000981
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 5/10 MSE=0.000965
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 6/10 MSE=0.000966
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 7/10 MSE=0.000926
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 8/10 MSE=0.000951
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 9/10 MSE=0.000925
+  [itransformer_s_revin_res_ffn_bottleneck] epoch 10/10 MSE=0.000946
+[ok] itransformer_s_revin_res_ffn_bottleneck mianyang         H=1 MAE=1.4037 RMSE=5.4782 MAPE=0.29% P95=1.2% ER5=0.48% params=49,985 lat=1.89ms
+  [itransformer_s_revin_res_ffn_glu] epoch 1/10 MSE=0.001171
+  [itransformer_s_revin_res_ffn_glu] epoch 2/10 MSE=0.001017
+  [itransformer_s_revin_res_ffn_glu] epoch 3/10 MSE=0.000999
+  [itransformer_s_revin_res_ffn_glu] epoch 4/10 MSE=0.000980
+  [itransformer_s_revin_res_ffn_glu] epoch 5/10 MSE=0.000961
+  [itransformer_s_revin_res_ffn_glu] epoch 6/10 MSE=0.000946
+  [itransformer_s_revin_res_ffn_glu] epoch 7/10 MSE=0.000933
+  [itransformer_s_revin_res_ffn_glu] epoch 8/10 MSE=0.000930
+  [itransformer_s_revin_res_ffn_glu] epoch 9/10 MSE=0.000912
+  [itransformer_s_revin_res_ffn_glu] epoch 10/10 MSE=0.000930
+[ok] itransformer_s_revin_res_ffn_glu mianyang         H=1 MAE=1.4022 RMSE=5.4698 MAPE=0.29% P95=1.2% ER5=0.50% params=66,561 lat=1.93ms
+  [itransformer_s_revin_res_ffn_shared] epoch 1/10 MSE=0.001267
+  [itransformer_s_revin_res_ffn_shared] epoch 2/10 MSE=0.001036
+  [itransformer_s_revin_res_ffn_shared] epoch 3/10 MSE=0.001018
+  [itransformer_s_revin_res_ffn_shared] epoch 4/10 MSE=0.000989
+  [itransformer_s_revin_res_ffn_shared] epoch 5/10 MSE=0.000960
+  [itransformer_s_revin_res_ffn_shared] epoch 6/10 MSE=0.000978
+  [itransformer_s_revin_res_ffn_shared] epoch 7/10 MSE=0.000953
+  [itransformer_s_revin_res_ffn_shared] epoch 8/10 MSE=0.000938
+  [itransformer_s_revin_res_ffn_shared] epoch 9/10 MSE=0.000931
+  [itransformer_s_revin_res_ffn_shared] epoch 10/10 MSE=0.000951
+[ok] itransformer_s_revin_res_ffn_shared mianyang         H=1 MAE=1.3979 RMSE=5.4701 MAPE=0.28% P95=1.2% ER5=0.48% params=58,177 lat=1.90ms
+  [itransformer_s_revin_res_ar_scalar] epoch 1/10 MSE=0.001237
+  [itransformer_s_revin_res_ar_scalar] epoch 2/10 MSE=0.001024
+  [itransformer_s_revin_res_ar_scalar] epoch 3/10 MSE=0.000991
+  [itransformer_s_revin_res_ar_scalar] epoch 4/10 MSE=0.000965
+  [itransformer_s_revin_res_ar_scalar] epoch 5/10 MSE=0.000954
+  [itransformer_s_revin_res_ar_scalar] epoch 6/10 MSE=0.000956
+  [itransformer_s_revin_res_ar_scalar] epoch 7/10 MSE=0.000939
+  [itransformer_s_revin_res_ar_scalar] epoch 8/10 MSE=0.000945
+  [itransformer_s_revin_res_ar_scalar] epoch 9/10 MSE=0.000935
+  [itransformer_s_revin_res_ar_scalar] epoch 10/10 MSE=0.000917
+[ok] itransformer_s_revin_res_ar_scalar mianyang         H=1 MAE=1.3947 RMSE=5.4624 MAPE=0.28% P95=1.2% ER5=0.47% params=74,757 lat=1.91ms
+  [itransformer_s_revin_res_ar_channel] epoch 1/10 MSE=0.001237
+  [itransformer_s_revin_res_ar_channel] epoch 2/10 MSE=0.001023
+  [itransformer_s_revin_res_ar_channel] epoch 3/10 MSE=0.000990
+  [itransformer_s_revin_res_ar_channel] epoch 4/10 MSE=0.000964
+  [itransformer_s_revin_res_ar_channel] epoch 5/10 MSE=0.000953
+  [itransformer_s_revin_res_ar_channel] epoch 6/10 MSE=0.000955
+  [itransformer_s_revin_res_ar_channel] epoch 7/10 MSE=0.000938
+  [itransformer_s_revin_res_ar_channel] epoch 8/10 MSE=0.000944
+  [itransformer_s_revin_res_ar_channel] epoch 9/10 MSE=0.000934
+  [itransformer_s_revin_res_ar_channel] epoch 10/10 MSE=0.000916
+[ok] itransformer_s_revin_res_ar_channel mianyang         H=1 MAE=1.3945 RMSE=5.4624 MAPE=0.28% P95=1.2% ER5=0.47% params=75,009 lat=1.02ms
+  [itransformer_s_revin_res_ar_input] epoch 1/10 MSE=0.001181
+  [itransformer_s_revin_res_ar_input] epoch 2/10 MSE=0.001021
+  [itransformer_s_revin_res_ar_input] epoch 3/10 MSE=0.000958
+  [itransformer_s_revin_res_ar_input] epoch 4/10 MSE=0.000983
+  [itransformer_s_revin_res_ar_input] epoch 5/10 MSE=0.000948
+  [itransformer_s_revin_res_ar_input] epoch 6/10 MSE=0.000936
+  [itransformer_s_revin_res_ar_input] epoch 7/10 MSE=0.000921
+  [itransformer_s_revin_res_ar_input] epoch 8/10 MSE=0.000913
+  [itransformer_s_revin_res_ar_input] epoch 9/10 MSE=0.000925
+  [itransformer_s_revin_res_ar_input] epoch 10/10 MSE=0.000893
+[ok] itransformer_s_revin_res_ar_input mianyang         H=1 MAE=1.3869 RMSE=5.4559 MAPE=0.27% P95=1.2% ER5=0.46% params=81,185 lat=2.55ms
+  [itransformer_s_revin_res_msconv] epoch 1/10 MSE=0.001173
+  [itransformer_s_revin_res_msconv] epoch 2/10 MSE=0.001019
+  [itransformer_s_revin_res_msconv] epoch 3/10 MSE=0.000993
+  [itransformer_s_revin_res_msconv] epoch 4/10 MSE=0.000936
+  [itransformer_s_revin_res_msconv] epoch 5/10 MSE=0.000914
+  [itransformer_s_revin_res_msconv] epoch 6/10 MSE=0.000935
+  [itransformer_s_revin_res_msconv] epoch 7/10 MSE=0.000928
+  [itransformer_s_revin_res_msconv] epoch 8/10 MSE=0.000924
+  [itransformer_s_revin_res_msconv] epoch 9/10 MSE=0.000930
+  [itransformer_s_revin_res_msconv] epoch 10/10 MSE=0.000930
+[ok] itransformer_s_revin_res_msconv mianyang         H=1 MAE=1.3910 RMSE=5.4550 MAPE=0.28% P95=1.2% ER5=0.46% params=75,800 lat=2.48ms
+  [itransformer_s_revin_res_decomp] epoch 1/10 MSE=0.001267
+  [itransformer_s_revin_res_decomp] epoch 2/10 MSE=0.001020
+  [itransformer_s_revin_res_decomp] epoch 3/10 MSE=0.000987
+  [itransformer_s_revin_res_decomp] epoch 4/10 MSE=0.000975
+  [itransformer_s_revin_res_decomp] epoch 5/10 MSE=0.000966
+  [itransformer_s_revin_res_decomp] epoch 6/10 MSE=0.000935
+  [itransformer_s_revin_res_decomp] epoch 7/10 MSE=0.000907
+  [itransformer_s_revin_res_decomp] epoch 8/10 MSE=0.000942
+  [itransformer_s_revin_res_decomp] epoch 9/10 MSE=0.000922
+  [itransformer_s_revin_res_decomp] epoch 10/10 MSE=0.000923
+[ok] itransformer_s_revin_res_decomp mianyang         H=1 MAE=1.3921 RMSE=5.4666 MAPE=0.28% P95=1.2% ER5=0.46% params=78,657 lat=1.94ms
+  [itransformer_s_revin_res_fft] epoch 1/10 MSE=0.001213
+  [itransformer_s_revin_res_fft] epoch 2/10 MSE=0.001015
+  [itransformer_s_revin_res_fft] epoch 3/10 MSE=0.000985
+  [itransformer_s_revin_res_fft] epoch 4/10 MSE=0.000959
+  [itransformer_s_revin_res_fft] epoch 5/10 MSE=0.000932
+  [itransformer_s_revin_res_fft] epoch 6/10 MSE=0.000969
+  [itransformer_s_revin_res_fft] epoch 7/10 MSE=0.000927
+  [itransformer_s_revin_res_fft] epoch 8/10 MSE=0.000910
+  [itransformer_s_revin_res_fft] epoch 9/10 MSE=0.000938
+  [itransformer_s_revin_res_fft] epoch 10/10 MSE=0.000951
+[ok] itransformer_s_revin_res_fft mianyang         H=1 MAE=1.3914 RMSE=5.4583 MAPE=0.28% P95=1.2% ER5=0.47% params=75,841 lat=2.13ms
+  [itransformer_s_revin_res_combo] epoch 1/10 MSE=0.001296
+  [itransformer_s_revin_res_combo] epoch 2/10 MSE=0.001059
+  [itransformer_s_revin_res_combo] epoch 3/10 MSE=0.001020
+  [itransformer_s_revin_res_combo] epoch 4/10 MSE=0.000991
+  [itransformer_s_revin_res_combo] epoch 5/10 MSE=0.000959
+  [itransformer_s_revin_res_combo] epoch 6/10 MSE=0.000970
+  [itransformer_s_revin_res_combo] epoch 7/10 MSE=0.000964
+  [itransformer_s_revin_res_combo] epoch 8/10 MSE=0.000957
+  [itransformer_s_revin_res_combo] epoch 9/10 MSE=0.000959
+  [itransformer_s_revin_res_combo] epoch 10/10 MSE=0.000937
+[ok] itransformer_s_revin_res_combo mianyang         H=1 MAE=1.3978 RMSE=5.4781 MAPE=0.29% P95=1.1% ER5=0.51% params=59,618 lat=3.77ms
+  [itransformer_s_revin_res_combo_acc] epoch 1/10 MSE=0.001210
+  [itransformer_s_revin_res_combo_acc] epoch 2/10 MSE=0.001004
+  [itransformer_s_revin_res_combo_acc] epoch 3/10 MSE=0.000976
+  [itransformer_s_revin_res_combo_acc] epoch 4/10 MSE=0.000952
+  [itransformer_s_revin_res_combo_acc] epoch 5/10 MSE=0.000930
+  [itransformer_s_revin_res_combo_acc] epoch 6/10 MSE=0.000906
+  [itransformer_s_revin_res_combo_acc] epoch 7/10 MSE=0.000906
+  [itransformer_s_revin_res_combo_acc] epoch 8/10 MSE=0.000918
+  [itransformer_s_revin_res_combo_acc] epoch 9/10 MSE=0.000923
+  [itransformer_s_revin_res_combo_acc] epoch 10/10 MSE=0.000889
+[ok] itransformer_s_revin_res_combo_acc mianyang         H=1 MAE=1.3846 RMSE=5.4486 MAPE=0.27% P95=1.2% ER5=0.45% params=83,320 lat=3.27ms
+  [itransformer] epoch 1/10 MSE=0.033043
+  [itransformer] epoch 2/10 MSE=0.003797
+  [itransformer] epoch 3/10 MSE=0.002563
+  [itransformer] epoch 4/10 MSE=0.002061
+  [itransformer] epoch 5/10 MSE=0.001816
+  [itransformer] epoch 6/10 MSE=0.001661
+  [itransformer] epoch 7/10 MSE=0.001548
+  [itransformer] epoch 8/10 MSE=0.001483
+  [itransformer] epoch 9/10 MSE=0.001445
+  [itransformer] epoch 10/10 MSE=0.001445
+[ok] itransformer   mianyang         H=1 MAE=1.9618 RMSE=5.9126 MAPE=0.51% P95=1.8% ER5=0.80% params=413,057 lat=1.90ms
+  [graph_wavenet] epoch 1/10 MSE=0.055590
+  [graph_wavenet] epoch 2/10 MSE=0.008096
+  [graph_wavenet] epoch 3/10 MSE=0.005522
+  [graph_wavenet] epoch 4/10 MSE=0.004285
+  [graph_wavenet] epoch 5/10 MSE=0.003569
+  [graph_wavenet] epoch 6/10 MSE=0.003116
+  [graph_wavenet] epoch 7/10 MSE=0.002853
+  [graph_wavenet] epoch 8/10 MSE=0.002706
+  [graph_wavenet] epoch 9/10 MSE=0.002605
+  [graph_wavenet] epoch 10/10 MSE=0.002580
+[ok] graph_wavenet  mianyang         H=1 MAE=3.5831 RMSE=8.0834 MAPE=1.34% P95=2.9% ER5=2.66% params=12,545 lat=0.65ms
+  [transformer] epoch 1/10 MSE=0.091289
+  [transformer] epoch 2/10 MSE=0.012554
+  [transformer] epoch 3/10 MSE=0.007287
+  [transformer] epoch 4/10 MSE=0.005061
+  [transformer] epoch 5/10 MSE=0.003892
+  [transformer] epoch 6/10 MSE=0.003259
+  [transformer] epoch 7/10 MSE=0.002893
+  [transformer] epoch 8/10 MSE=0.002615
+  [transformer] epoch 9/10 MSE=0.002592
+  [transformer] epoch 10/10 MSE=0.002543
+[ok] transformer    mianyang         H=1 MAE=5.9442 RMSE=12.6310 MAPE=1.48% P95=4.3% ER5=5.67% params=420,410 lat=1.38ms
+  [lstm] epoch 1/10 MSE=0.108022
+  [lstm] epoch 2/10 MSE=0.011147
+  [lstm] epoch 3/10 MSE=0.007079
+  [lstm] epoch 4/10 MSE=0.005477
+  [lstm] epoch 5/10 MSE=0.004701
+  [lstm] epoch 6/10 MSE=0.004299
+  [lstm] epoch 7/10 MSE=0.004041
+  [lstm] epoch 8/10 MSE=0.003917
+  [lstm] epoch 9/10 MSE=0.003790
+  [lstm] epoch 10/10 MSE=0.003733
+[ok] lstm           mianyang         H=1 MAE=8.0693 RMSE=16.3806 MAPE=1.99% P95=6.3% ER5=8.75% params=236,090 lat=2.09ms
+  [seq2seq_lstm] epoch 1/10 MSE=0.227404
+  [seq2seq_lstm] epoch 2/10 MSE=0.017767
+  [seq2seq_lstm] epoch 3/10 MSE=0.009906
+  [seq2seq_lstm] epoch 4/10 MSE=0.006661
+  [seq2seq_lstm] epoch 5/10 MSE=0.005191
+  [seq2seq_lstm] epoch 6/10 MSE=0.004442
+  [seq2seq_lstm] epoch 7/10 MSE=0.004103
+  [seq2seq_lstm] epoch 8/10 MSE=0.003899
+  [seq2seq_lstm] epoch 9/10 MSE=0.003786
+  [seq2seq_lstm] epoch 10/10 MSE=0.003718
+[ok] seq2seq_lstm   mianyang         H=1 MAE=12.5679 RMSE=23.5284 MAPE=2.69% P95=8.6% ER5=12.49% params=464,186 lat=0.60ms
+  [rnn] epoch 1/10 MSE=0.101647
+  [rnn] epoch 2/10 MSE=0.013859
+  [rnn] epoch 3/10 MSE=0.008767
+  [rnn] epoch 4/10 MSE=0.006794
+  [rnn] epoch 5/10 MSE=0.005819
+  [rnn] epoch 6/10 MSE=0.005158
+  [rnn] epoch 7/10 MSE=0.004852
+  [rnn] epoch 8/10 MSE=0.004636
+  [rnn] epoch 9/10 MSE=0.004492
+  [rnn] epoch 10/10 MSE=0.004448
+[ok] rnn            mianyang         H=1 MAE=7.1200 RMSE=13.7890 MAPE=1.94% P95=5.2% ER5=8.31% params=64,826 lat=0.35ms
+  [micn] epoch 1/10 MSE=0.304807
+  [micn] epoch 2/10 MSE=0.089887
+  [micn] epoch 3/10 MSE=0.065257
+  [micn] epoch 4/10 MSE=0.055338
+  [micn] epoch 5/10 MSE=0.050366
+  [micn] epoch 6/10 MSE=0.047699
+  [micn] epoch 7/10 MSE=0.046113
+  [micn] epoch 8/10 MSE=0.045525
+  [micn] epoch 9/10 MSE=0.045036
+  [micn] epoch 10/10 MSE=0.044800
+[ok] micn           mianyang         H=1 MAE=18.3232 RMSE=29.0680 MAPE=4.18% P95=11.2% ER5=22.14% params=49,274 lat=1.26ms
+  [timesnet] epoch 1/10 MSE=0.390263
+  [timesnet] epoch 2/10 MSE=0.114395
+  [timesnet] epoch 3/10 MSE=0.074995
+  [timesnet] epoch 4/10 MSE=0.061894
+  [timesnet] epoch 5/10 MSE=0.055384
+  [timesnet] epoch 6/10 MSE=0.051986
+  [timesnet] epoch 7/10 MSE=0.050202
+  [timesnet] epoch 8/10 MSE=0.049160
+  [timesnet] epoch 9/10 MSE=0.048685
+  [timesnet] epoch 10/10 MSE=0.048609
+[ok] timesnet       mianyang         H=1 MAE=20.4926 RMSE=31.8042 MAPE=4.77% P95=12.5% ER5=26.15% params=27,002 lat=0.35ms
+  [moderntcn] epoch 1/10 MSE=0.402710
+  [moderntcn] epoch 2/10 MSE=0.106178
+  [moderntcn] epoch 3/10 MSE=0.071580
+  [moderntcn] epoch 4/10 MSE=0.059006
+  [moderntcn] epoch 5/10 MSE=0.051941
+  [moderntcn] epoch 6/10 MSE=0.047900
+  [moderntcn] epoch 7/10 MSE=0.045670
+  [moderntcn] epoch 8/10 MSE=0.044870
+  [moderntcn] epoch 9/10 MSE=0.043821
+  [moderntcn] epoch 10/10 MSE=0.043930
+[ok] moderntcn      mianyang         H=1 MAE=17.2028 RMSE=27.7406 MAPE=2.80% P95=6.4% ER5=10.03% params=8,022 lat=0.23ms
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.csv rows=355
+[summary] wrote C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\SUMMARY.md
