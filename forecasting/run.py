@@ -11,9 +11,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import shutil
 import sys
 import time
 import traceback
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +26,9 @@ sys.path.insert(0, str(HERE))
 import data as D  # noqa: E402
 import models as M  # noqa: E402
 
-OUT = HERE
+OUT = HERE / "direct"      # 直接预测结果目录：forecasting/direct/<model>/<dataset>/
+ROLLING_DIR = HERE / "rolling"  # 滚动递推结果目录
+SUMMARY_DIR = HERE         # SUMMARY.csv / SUMMARY.md 仍放在 forecasting/ 根目录
 SCHEMA = "forecasting/1"
 
 
@@ -88,8 +92,10 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
                       * float(scale[j]) + float(mean[j]))
 
     channel_meta = {j: (mask, ret) for j, mask, ret in prep["channels"]}
-    mae_sum = 0.0
-    rmse_sum = 0.0
+    mae_all_sum = 0.0
+    rmse_all_sum = 0.0
+    mae_valid_sum = 0.0
+    rmse_valid_sum = 0.0
     abs_sum = 0.0
     sq_sum = 0.0
     total_pts = 0
@@ -99,13 +105,18 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
         pj = pred_cn[j]
         d = pj - yj
         ad = np.abs(d)
-        mae_sum += float(ad.mean())
+        mae_j = float(ad.mean())
         sq = float(np.dot(d, d))
-        rmse_sum += float(np.sqrt(sq / d.size))
+        rmse_j = float(np.sqrt(sq / d.size))
+        mae_all_sum += mae_j
+        rmse_all_sum += rmse_j
         abs_sum += float(ad.sum())
         sq_sum += sq
         total_pts += d.size
         if j in channel_meta:
+            # 有效通道（与 MAPE/P95-APE/ER5 同一筛选）才计入主口径 MAE/RMSE
+            mae_valid_sum += mae_j
+            rmse_valid_sum += rmse_j
             mask = channel_meta[j][0]
             ym = yj[mask]
             ape = 100.0 * np.abs(ym - pj[mask]) / np.abs(ym)
@@ -167,12 +178,21 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
         "mape_floor": float(mape_floor),
         "p95_ape_floor": float(p95_ape_floor),
         "er5_pct_floor": float(er5_pct_floor),
-        "mae": float(mae_sum / n_channels) if n_channels else float("nan"),
-        "rmse": float(rmse_sum / n_channels) if n_channels else float("nan"),
+        "mae": (float(mae_valid_sum / valid_ch) if valid_ch
+                else float(mae_all_sum / n_channels) if n_channels
+                else float("nan")),
+        "rmse": (float(rmse_valid_sum / valid_ch) if valid_ch
+                 else float(rmse_all_sum / n_channels) if n_channels
+                 else float("nan")),
+        "mae_all_channels": float(mae_all_sum / n_channels) if n_channels
+        else float("nan"),
+        "rmse_all_channels": float(rmse_all_sum / n_channels) if n_channels
+        else float("nan"),
         "mae_pooled": float(abs_sum / max(total_pts, 1)),
         "rmse_pooled": float(np.sqrt(sq_sum / max(total_pts, 1))),
         "n_points": int(prep["n_points"]),
         "n_channels": int(n_channels),
+        "n_valid_channels": int(valid_ch),
     }
 
 
@@ -205,11 +225,17 @@ def run_one(model_name, dataset, horizon, args, device):
                         batch_size=args.batch_size,
                         max_batches=args.max_batches, lr=args.lr,
                         seed=args.seed)
-    # 与旧 benchmark 一致：训练输入裁剪到训练段 0.1%/99.9%；
+    gaps = b.get("gaps") or {"train": [], "val": [], "test": []}
+    use_clip = not bool(getattr(args, "no_input_clip", False))
+    # 训练输入裁剪到训练段 0.1%/99.9%（--no-input-clip 可关闭做敏感性分析）；
     # 评估目标保持原始（未裁剪）尺度，避免裁剪掩盖真实误差。
-    Xtr_c, Xv_c, Xt_c = D.clip_train(b["train_X"], b["val_X"], b["test_X"])
+    if use_clip:
+        Xtr_c, Xv_c, Xt_c = D.clip_train(b["train_X"], b["val_X"], b["test_X"])
+    else:
+        Xtr_c, Xv_c, Xt_c = b["train_X"], b["val_X"], b["test_X"]
     t0 = time.time()
-    model, train_s, last_loss = M.train_model(model_name, Xtr_c, cfg, device)
+    model, train_s, last_loss = M.train_model(
+        model_name, Xtr_c, cfg, device, gap_positions=gaps.get("train"))
     params, size_bytes = M.param_stats(model)
 
     # H>1 时 [N,H,C] 全量预测数组对长测试段会 OOM，默认等间距抽样评估；
@@ -223,9 +249,11 @@ def run_one(model_name, dataset, horizon, args, device):
         getattr(args, "save_horizon_predictions", False))
 
     pv, tv = M.predict_windows(model, model_name, Xv_c, b["val_X"],
-                               L, H, device, max_windows=max_w)
+                               L, H, device, max_windows=max_w,
+                               gap_positions=gaps.get("val"))
     pt, tt = M.predict_windows(model, model_name, Xt_c, b["test_X"],
-                               L, H, device, max_windows=max_w)
+                               L, H, device, max_windows=max_w,
+                               gap_positions=gaps.get("test"))
     n_eval_v, n_eval_t = int(len(pv)), int(len(pt))
 
     out_dir = OUT / model_name / dataset
@@ -276,7 +304,8 @@ def run_one(model_name, dataset, horizon, args, device):
                 Xp = Xt_c.copy()
                 Xp[mask] = 0.0
             pp, _ = M.predict_windows(model, model_name, Xp, b["test_X"],
-                                      L, H, device, max_windows=max_w)
+                                      L, H, device, max_windows=max_w,
+                                      gap_positions=gaps.get("test"))
             mm = _pred_summary(tt, pp, b, prep=prep_t)
             del pp
             rob[cname] = {
@@ -307,12 +336,15 @@ def run_one(model_name, dataset, horizon, args, device):
             "batch_size": args.batch_size, "max_batches": args.max_batches,
             "lr": args.lr, "seed": args.seed, "grad_clip": cfg.grad_clip,
             "scaler": "standard", "device": str(device),
-            "eval_max_windows": max_w,
+            "eval_max_windows": max_w, "input_clip": bool(use_clip),
+            "use_clean": getattr(args, "use_clean", None),
+            "cleaning_version": b["meta"].get("cleaning_version"),
         },
         "eval_windows": {"val": n_eval_v, "test": n_eval_t},
         "training": {
             "train_time_s": float(train_s), "last_train_mse": float(last_loss),
-            "train_windows": int(max(0, len(b["train_X"]) - L - H + 1)),
+            "train_windows": int(len(D.valid_window_starts(
+                len(b["train_X"]), L + H, gaps.get("train")))),
             "params": int(params), "size_bytes": int(size_bytes),
         },
         "latency": {"batch_size": 1, "median_ms": float(lat_med),
@@ -336,13 +368,18 @@ def run_one(model_name, dataset, horizon, args, device):
 # 汇总
 # ----------------------------------------------------------------------
 def _iter_metrics():
-    for p in sorted(OUT.glob("*/*/metrics.json")):
-        yield json.loads(p.read_text(encoding="utf-8"))
-    for p in sorted(OUT.glob("*/*/H*/metrics.json")):
-        yield json.loads(p.read_text(encoding="utf-8"))
+    seen = set()
+    for base in (OUT, ROLLING_DIR, HERE):
+        for pat in ("*/*/metrics.json", "*/*/H*/metrics.json"):
+            for p in sorted(base.glob(pat)):
+                if p in seen:
+                    continue
+                seen.add(p)
+                yield json.loads(p.read_text(encoding="utf-8"))
 
 
-def summarize():
+def summarize(tag=None):
+    tag = tag or datetime.now().strftime("%Y%m%d_%H%M%S")
     rows = []
     for r in _iter_metrics():
         if r.get("status") != "ok":
@@ -351,6 +388,7 @@ def summarize():
         rb = r["metrics"].get("robustness", {})
         rows.append({
             "model": r["model"], "dataset": r["dataset"],
+            "mode": r.get("mode", "direct"),
             "horizon": r["horizon"],
             "params": r["training"]["params"],
             "size_bytes": r["training"]["size_bytes"],
@@ -370,82 +408,100 @@ def summarize():
         print("[summary] no metrics found")
         return
     cols = list(rows[0].keys())
-    with open(OUT / "SUMMARY.csv", "w", newline="", encoding="utf-8-sig") as f:
+    csv_path = SUMMARY_DIR / "SUMMARY.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    print(f"[summary] wrote {OUT / 'SUMMARY.csv'} rows={len(rows)}")
-    _write_md(rows)
+    ts_csv = SUMMARY_DIR / f"SUMMARY_{tag}.csv"
+    shutil.copyfile(csv_path, ts_csv)
+    print(f"[summary] wrote {csv_path} rows={len(rows)} "
+          f"(timestamped: {ts_csv.name})", flush=True)
+    _write_md(rows, SUMMARY_DIR / "SUMMARY.md")
+    ts_md = SUMMARY_DIR / f"SUMMARY_{tag}.md"
+    shutil.copyfile(SUMMARY_DIR / "SUMMARY.md", ts_md)
+    print(f"[summary] wrote timestamped copy {ts_md}", flush=True)
 
 
-def _write_md(rows):
-    models = sorted({r["model"] for r in rows})
-    datasets = sorted({r["dataset"] for r in rows})
+def _write_md(rows, path=None):
+    path = Path(path) if path is not None else SUMMARY_DIR / "SUMMARY.md"
     lines = ["# 时序预测汇总", "",
+             "- `mode` 列区分 `direct`（直接窗口预测）与 `rolling`（滚动递推预测）；"
+             "两者使用相同的数据划分与评估指标口径。",
              "- 指标为反标准化后的物理量纲；主口径 MAPE/P95-APE/ER5 只统计",
              "  `|y| > 1% * P99(|y|)` 的点（与旧报告一致）；`mape_floor` 为",
              "  `max(|y|, 0.01*train_std_c)` 的辅助口径。",
              "- MAE/RMSE/MAPE 先逐通道再宏平均；pooled 值见 metrics.json。",
              "- 延迟为 batch=1 中位数，训练设备；大小为参数+buffer 字节数。", ""]
+    modes_all = sorted({r["mode"] for r in rows})
 
     for H in sorted({r["horizon"] for r in rows}):
         sub = [r for r in rows if r["horizon"] == H]
         lines += [f"## H={H} 主指标", "",
-                  "| model | dataset | MAE | RMSE | MAPE(%) | P95-APE(%) | ER5(%) |",
-                  "|---|---|---:|---:|---:|---:|---:|"]
-        for r in sorted(sub, key=lambda x: (x["dataset"], x["mae"])):
+                  "| mode | model | dataset | MAE | RMSE | MAPE(%) | P95-APE(%) | ER5(%) |",
+                  "|---|---|---|---:|---:|---:|---:|---:|"]
+        for r in sorted(sub, key=lambda x: (x["mode"], x["dataset"], x["mae"])):
             lines.append(
-                f"| {r['model']} | {r['dataset']} | {r['mae']:.4f} | "
-                f"{r['rmse']:.4f} | {r['mape']:.2f} | {r['p95_ape']:.2f} | "
-                f"{r['er5_pct']:.2f} |")
+                f"| {r['mode']} | {r['model']} | {r['dataset']} | "
+                f"{r['mae']:.4f} | {r['rmse']:.4f} | {r['mape']:.2f} | "
+                f"{r['p95_ape']:.2f} | {r['er5_pct']:.2f} |")
         lines.append("")
 
-    # 各数据集 MAE 透视
+    # 各数据集 MAE 透视（按 mode 分开）
     h1 = [r for r in rows if r["horizon"] == 1]
-    ds_list = sorted({r["dataset"] for r in h1})
-    models = sorted({r["model"] for r in h1})
-    lines += ["## 各数据集 MAE（H=1，物理量纲）", "",
-              "| model | " + " | ".join(ds_list) + " | mean |",
-              "|---|" + "|".join(["---:"] * (len(ds_list) + 1)) + "|"]
-    for m in models:
-        vals = {r["dataset"]: r["mae"] for r in h1 if r["model"] == m}
-        arr = [vals.get(d, float("nan")) for d in ds_list]
-        lines.append(f"| {m} | " + " | ".join(
-            "—" if v != v else f"{v:.4f}" for v in arr
-        ) + f" | {np.nanmean(arr):.4f} |")
-    lines.append("")
+    lines += ["## 各数据集 MAE（H=1，物理量纲）", ""]
+    for mode in sorted({r["mode"] for r in h1}) if h1 else []:
+        sub = [r for r in h1 if r["mode"] == mode]
+        ds_list = sorted({r["dataset"] for r in sub})
+        h1_models = sorted({r["model"] for r in sub})
+        lines += [f"### {mode} 模式", "",
+                  "| model | " + " | ".join(ds_list) + " | mean |",
+                  "|---|" + "|".join(["---:"] * (len(ds_list) + 1)) + "|"]
+        for m in h1_models:
+            vals = {r["dataset"]: r["mae"] for r in sub if r["model"] == m}
+            arr = [vals.get(d, float("nan")) for d in ds_list]
+            lines.append(f"| {m} | " + " | ".join(
+                "—" if v != v else f"{v:.4f}" for v in arr
+            ) + f" | {np.nanmean(arr):.4f} |")
+        lines.append("")
 
-    # 稳定性：每个模型在数据集上的 MAE 统计与排名
-    lines += ["## 跨数据集稳定性（MAE，越低越好）", "",
-              "| model | n | mean MAE | std MAE | min MAE | mean rank | "
-              "rank std | worst rank | top3 | wins |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    # 稳定性：每个模型在数据集上的 MAE 统计与排名（按 H、mode 分开）
+    lines += ["## 跨数据集稳定性（MAE，越低越好）", ""]
     for H in sorted({r["horizon"] for r in rows}):
-        sub = [r for r in rows if r["horizon"] == H]
-        by_ds = {}
-        for r in sub:
-            by_ds.setdefault(r["dataset"], []).append(r)
-        ranks = {r["model"]: [] for r in sub}
-        for ds, arr in by_ds.items():
-            arr = sorted(arr, key=lambda x: x["mae"])
-            for i, r in enumerate(arr, 1):
-                ranks[r["model"]].append(i)
-        for model in sorted(ranks):
-            rs = [r for r in sub if r["model"] == model]
-            maes = np.array([r["mae"] for r in rs], dtype=float)
-            rr = np.array(ranks[model], dtype=float)
-            lines.append(
-                f"| {model} (H={H}) | {len(maes)} | {maes.mean():.4f} | "
-                f"{maes.std():.4f} | {maes.min():.4f} | {rr.mean():.2f} | "
-                f"{rr.std():.2f} | {int(rr.max())} | "
-                f"{int((rr <= 3).sum())} | {int((rr == 1).sum())} |")
-    lines.append("")
+        for mode in modes_all:
+            sub = [r for r in rows
+                   if r["horizon"] == H and r["mode"] == mode]
+            if not sub:
+                continue
+            lines += [f"### H={H} · {mode} 模式", "",
+                      "| model | n | mean MAE | std MAE | min MAE | mean rank | "
+                      "rank std | worst rank | top3 | wins |",
+                      "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+            by_ds = {}
+            for r in sub:
+                by_ds.setdefault(r["dataset"], []).append(r)
+            ranks = {r["model"]: [] for r in sub}
+            for ds, arr in by_ds.items():
+                arr = sorted(arr, key=lambda x: x["mae"])
+                for i, r in enumerate(arr, 1):
+                    ranks[r["model"]].append(i)
+            for model in sorted(ranks):
+                rs = [r for r in sub if r["model"] == model]
+                maes = np.array([r["mae"] for r in rs], dtype=float)
+                rr = np.array(ranks[model], dtype=float)
+                lines.append(
+                    f"| {model} | {len(maes)} | {maes.mean():.4f} | "
+                    f"{maes.std():.4f} | {maes.min():.4f} | {rr.mean():.2f} | "
+                    f"{rr.std():.2f} | {int(rr.max())} | "
+                    f"{int((rr <= 3).sum())} | {int((rr == 1).sum())} |")
+            lines.append("")
 
-    # 鲁棒性
-    lines += ["## 鲁棒性（SWaT H=1，测试集 MAE）", "",
+    # 鲁棒性（rolling 无扰动指标，仅列 direct）
+    lines += ["## 鲁棒性（SWaT H=1，direct 模式，测试集 MAE）", "",
               "| model | clean | noise 0.01 | noise 0.05 | missing 5% | missing 10% |",
               "|---|---:|---:|---:|---:|---:|"]
-    sw1 = [r for r in rows if r["dataset"] == "swat" and r["horizon"] == 1]
+    sw1 = [r for r in rows if r["dataset"] == "swat"
+           and r["horizon"] == 1 and r["mode"] == "direct"]
     for r in sorted(sw1, key=lambda x: x["mae"]):
         def cell(v):
             return ("—" if v is None or not np.isfinite(v) else
@@ -459,15 +515,16 @@ def _write_md(rows):
 
     # 规模/延迟
     lines += ["## 规模与实时性（SWaT）", "",
-              "| model | params | size | latency(ms) |", "|---|---:|---:|---:|"]
+              "| mode | model | params | size | latency(ms) |",
+              "|---|---|---:|---:|---:|"]
     sw = [r for r in rows if r["dataset"] == "swat" and r["horizon"] == 1]
-    for r in sorted(sw, key=lambda x: x["params"]):
-        lines.append(f"| {r['model']} | {r['params']:,} | "
+    for r in sorted(sw, key=lambda x: (x["mode"], x["params"])):
+        lines.append(f"| {r['mode']} | {r['model']} | {r['params']:,} | "
                      f"{r['size_bytes'] / 1e6:.3f} MB | "
                      f"{r['latency_ms']:.3f} |")
     lines.append("")
-    (OUT / "SUMMARY.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"[summary] wrote {OUT / 'SUMMARY.md'}")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"[summary] wrote {path}", flush=True)
 
 
 # ----------------------------------------------------------------------
@@ -492,6 +549,8 @@ def main():
     ap.add_argument("--save-horizon-predictions", action="store_true",
                     help="H>1 也保存 predictions.npz（默认不保存，避免占满磁盘）")
     ap.add_argument("--no-robustness", action="store_true")
+    ap.add_argument("--no-input-clip", action="store_true",
+                    help="关闭训练段 0.1%%/99.9%% 输入裁剪（裁剪敏感性分析）")
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()

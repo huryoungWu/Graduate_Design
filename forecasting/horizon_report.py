@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """汇总多步预测（H=10,20,...,60）性能指标并生成报告。
 
-读取 forecasting/<model>/<dataset>/metrics.json（H=1）与
-forecasting/<model>/<dataset>/H<H>/metrics.json（H>1）。只使用标准库。
+读取 forecasting/direct/<model>/<dataset>/metrics.json（H=1）与
+forecasting/direct/<model>/<dataset>/H<H>/metrics.json（H>1）。
+（兼容旧的 forecasting/<model>/<dataset>/... 路径）只使用标准库。
 
 输出：
     forecasting/HORIZON_SWEEP.csv     全部 model×dataset×H 指标长表
@@ -115,8 +116,16 @@ def rank_map(values: dict[str, float]) -> dict[str, float]:
 
 def metrics_path(model, dataset, horizon):
     if horizon == 1:
-        return HERE / model / dataset / "metrics.json"
-    return HERE / model / dataset / f"H{horizon}" / "metrics.json"
+        rel = Path(model) / dataset / "metrics.json"
+    else:
+        rel = Path(model) / dataset / f"H{horizon}" / "metrics.json"
+    new = HERE / "direct" / rel
+    if new.exists():
+        return new
+    old = HERE / rel
+    if old.exists():
+        return old
+    return new
 
 
 def load_scope(models, datasets):
@@ -140,12 +149,12 @@ def discover(args):
     # 只保留至少有一个 H>1 结果的模型/数据集
     avail_models = []
     for m in models:
-        if any((HERE / m / ds / f"H{H}" / "metrics.json").exists()
+        if any(metrics_path(m, ds, H).exists()
                for ds in datasets for H in HORIZONS if H > 1):
             avail_models.append(m)
     avail_ds = []
     for ds in datasets:
-        if any((HERE / m / ds / f"H{H}" / "metrics.json").exists()
+        if any(metrics_path(m, ds, H).exists()
                for m in avail_models for H in HORIZONS if H > 1):
             avail_ds.append(ds)
     return avail_models, avail_ds
@@ -239,7 +248,7 @@ def main():
     add = L.append
     add("# 多步时序预测性能汇总（H=1 与 H=10–60）")
     add("")
-    add(f"> 数据源：`forecasting/<model>/<dataset>/[H<h>/]metrics.json`。"
+    add(f"> 数据源：`forecasting/direct/<model>/<dataset>/[H<h>/]metrics.json`。"
         f"覆盖 {len(models)} 个代表模型 × {len(datasets)} 个数据集 × "
         f"预测步长 {hs_multi}；同时列出同一模型/数据集子集的 H=1 结果作为参照。"
         f"长表见 `{csv_path.name}`，H=1 全量 26 模型的排名与稳定性分析见 "

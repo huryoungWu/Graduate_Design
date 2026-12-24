@@ -120,8 +120,10 @@ def rank_map(values):
 def load():
     with (HERE / "SUMMARY.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
-    # 本报告只统计 H=1；多步预测结果见 HORIZON_SWEEP_REPORT.md
-    rows = [r for r in rows if int(float(r.get("horizon", 1))) == 1]
+    # 本报告只统计 H=1 的 direct 结果
+    rows = [r for r in rows
+            if int(float(r.get("horizon", 1))) == 1
+            and r.get("mode", "direct") == "direct"]
     data = {(r["model"], r["dataset"]): r for r in rows}
     missing = [(m, ds) for m in FULL for ds in DATASETS
                if (m, ds) not in data]
@@ -129,7 +131,9 @@ def load():
         raise SystemExit(f"缺少运行结果 {len(missing)} 项，例如 {missing[:5]}")
     meta = {}
     for ds in DATASETS:
-        p = HERE / "mm_itransformer" / ds / "metrics.json"
+        p = HERE / "direct" / "mm_itransformer" / ds / "metrics.json"
+        if not p.exists():
+            p = HERE / "mm_itransformer" / ds / "metrics.json"
         meta[ds] = json.loads(p.read_text(encoding="utf-8"))["dataset_meta"]
     return data, meta, len(rows)
 

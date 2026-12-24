@@ -29,13 +29,16 @@ OUT = HERE / "seed_study_swat.json"
 def eval_seed(name, seed, device, L=60, H=1, epochs=10, max_batches=800,
               batch_size=256, lr=1e-4):
     b = D.load("swat")
+    gaps = b.get("gaps") or {"train": [], "val": [], "test": []}
     Xtr_c, _, Xt_c = D.clip_train(b["train_X"], b["val_X"], b["test_X"])
     cfg = M.TrainConfig(seq_len=L, pred_len=H, epochs=epochs,
                         batch_size=batch_size, max_batches=max_batches,
                         lr=lr, seed=seed)
     t0 = time.time()
-    model, train_s, _ = M.train_model(name, Xtr_c, cfg, device)
-    pt, tt = M.predict_windows(model, name, Xt_c, b["test_X"], L, H, device)
+    model, train_s, _ = M.train_model(name, Xtr_c, cfg, device,
+                                      gap_positions=gaps.get("train"))
+    pt, tt = M.predict_windows(model, name, Xt_c, b["test_X"], L, H, device,
+                               gap_positions=gaps.get("test"))
     met = phys_metrics(tt, pt, b["scaler_mean"], b["scaler_scale"],
                        b["train_std"])
     params, _ = M.param_stats(model)

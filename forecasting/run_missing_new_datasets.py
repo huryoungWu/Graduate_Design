@@ -2,7 +2,7 @@
 """补跑 Wuhan / Mianyang 两个新数据集上缺失的模型（可断点续跑）。
 
 默认目标与 ALL_MODELS_ALL_DATASETS_COMPARISON.md 的 26 个主模型一致；
-通过检查 forecasting/<model>/<dataset>/metrics.json 是否存在自动跳过已完成项。
+通过检查 forecasting/direct/<model>/<dataset>/metrics.json 是否存在自动跳过已完成项。
 每完成一个模型立即落盘 metrics.json / predictions.npz，中断后重跑本脚本即可继续。
 
 用法（建议使用 D:\\Python\\python.exe）：
@@ -60,7 +60,8 @@ DEFAULT_DATASETS = ["wuhan", "mianyang"]
 
 
 def _done(model: str, ds: str) -> bool:
-    return (HERE / model / ds / "metrics.json").exists()
+    return ((HERE / "direct" / model / ds / "metrics.json").exists()
+            or (HERE / model / ds / "metrics.json").exists())
 
 
 def _missing(models: list[str], datasets: list[str]) -> dict[str, list[str]]:

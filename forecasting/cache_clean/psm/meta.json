@@ -1,0 +1,178 @@
+{
+  "name": "psm",
+  "cleaning_version": "clean_v2",
+  "features": [
+    "feature_0",
+    "feature_1",
+    "feature_2",
+    "feature_3",
+    "feature_4",
+    "feature_5",
+    "feature_6",
+    "feature_7",
+    "feature_8",
+    "feature_9",
+    "feature_10",
+    "feature_11",
+    "feature_12",
+    "feature_13",
+    "feature_14",
+    "feature_15",
+    "feature_16",
+    "feature_17",
+    "feature_18",
+    "feature_19",
+    "feature_20",
+    "feature_21",
+    "feature_22",
+    "feature_23",
+    "feature_24"
+  ],
+  "n_features": 25,
+  "raw_n_features": 25,
+  "train_rows": 132481,
+  "val_rows": 10464,
+  "test_rows": 77377,
+  "val_positives": 1190,
+  "test_positives": 23191,
+  "scaler_mean": [
+    0.8358096342324619,
+    0.8402051407473664,
+    0.6342156433122674,
+    0.5750806653043221,
+    0.543437731826422,
+    0.5118949761946786,
+    0.549135141848814,
+    0.5377094602928981,
+    0.5511496460654013,
+    0.5451773619028236,
+    0.5368863825694945,
+    0.5943497469142021,
+    0.16295354130376036,
+    0.14797642462520919,
+    0.2143483779716824,
+    0.39570276313449737,
+    0.5526093194036863,
+    0.6260226459164205,
+    0.4567130886964813,
+    0.6590045982373938,
+    0.009992256613385849,
+    0.012821176452321972,
+    0.2644364468225678,
+    0.10629384615665441,
+    0.17120476053309028
+  ],
+  "scaler_scale": [
+    0.06732540634355388,
+    0.03947176973473514,
+    0.10291941272868942,
+    0.049674400320302244,
+    0.08943003158579794,
+    0.07777301138457102,
+    0.06405990425029243,
+    0.09010340414924226,
+    0.07898654358084911,
+    0.08103291168230584,
+    0.077402790017722,
+    0.0919919958667795,
+    0.011247130323390786,
+    0.009725788561129241,
+    0.013724455187428515,
+    0.040339394497058825,
+    0.07873258139408165,
+    0.05033197553024164,
+    0.10001022262337415,
+    0.033859472353060555,
+    0.01038302793023774,
+    0.015152811389219952,
+    0.09567831184496785,
+    0.12507750246906643,
+    0.07089718677858528
+  ],
+  "train_std": [
+    0.06732540634355388,
+    0.03947176973473514,
+    0.10291941272868942,
+    0.049674400320302244,
+    0.08943003158579794,
+    0.07777301138457102,
+    0.06405990425029243,
+    0.09010340414924226,
+    0.07898654358084911,
+    0.08103291168230584,
+    0.077402790017722,
+    0.0919919958667795,
+    0.011247130323390786,
+    0.009725788561129241,
+    0.013724455187428515,
+    0.040339394497058825,
+    0.07873258139408165,
+    0.05033197553024164,
+    0.10001022262337415,
+    0.033859472353060555,
+    0.01038302793023774,
+    0.015152811389219952,
+    0.09567831184496785,
+    0.12507750246906643,
+    0.07089718677858528
+  ],
+  "sampling_seconds": 60,
+  "split_idx": null,
+  "val_end": 10464,
+  "raw_paths": [
+    "C:\\Users\\ASUS\\Documents\\GraduateDesign_Processed_Dataset\\01_PSM\\RANSynCoders-main\\data\\train.csv",
+    "C:\\Users\\ASUS\\Documents\\GraduateDesign_Processed_Dataset\\01_PSM\\RANSynCoders-main\\data\\test.csv",
+    "C:\\Users\\ASUS\\Documents\\GraduateDesign_Processed_Dataset\\01_PSM\\RANSynCoders-main\\data\\test_label.csv"
+  ],
+  "note": "PSM train normal / test labeled; NaN rows filled (not dropped); positives-segment split",
+  "constant_rule": "train_std <= 1e-12",
+  "near_constant_rule": "0 < train_std <= 1e-06 * |train_mean|",
+  "outlier_rule": "train-only: continuous channels median +- 1000 * max(q99.9-q0.1, 0.1*|median|, 1e-6); sparse/discrete channels train [min,max] +- 10*range; column-wise forward fill (train median for leading bad)",
+  "missing_rule": "column-wise ffill, train-median for leading NaN",
+  "missing_cells": {
+    "train": 4195,
+    "val": 0,
+    "test": 0
+  },
+  "outlier_cells": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "outlier_cols": [],
+  "sparse_channels": [],
+  "dropped_constant_cols": [],
+  "dropped_near_constant_cols": [],
+  "dropped_columns": [],
+  "gaps": {
+    "train": [],
+    "val": [],
+    "test": []
+  },
+  "gap_info": {
+    "train": {
+      "n_gaps": 0,
+      "max_gap_seconds": 0.0
+    },
+    "val": {
+      "n_gaps": 0,
+      "max_gap_seconds": 0.0
+    },
+    "test": {
+      "n_gaps": 0,
+      "max_gap_seconds": 0.0
+    }
+  },
+  "gap_rule": "delta_t > 1.5 * sampling_seconds",
+  "time_info": {
+    "train": {
+      "finite_timestamps": 132481
+    },
+    "val": {
+      "finite_timestamps": 10464
+    },
+    "test": {
+      "finite_timestamps": 77377
+    }
+  }
+}

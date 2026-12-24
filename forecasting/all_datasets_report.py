@@ -149,8 +149,10 @@ def rank_map(values: dict[str, float]) -> dict[str, float]:
 def load():
     with (HERE / "SUMMARY.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
-    # 本报告只统计 H=1；多步预测结果单独在 HORIZON_SWEEP_REPORT.md 中汇总
-    rows = [r for r in rows if int(float(r.get("horizon", 1))) == 1]
+    # 本报告只统计 H=1 的 direct 结果；rolling 与多步结果见其它报告
+    rows = [r for r in rows
+            if int(float(r.get("horizon", 1))) == 1
+            and r.get("mode", "direct") == "direct"]
     data = {(r["model"], r["dataset"]): r for r in rows}
     missing = [(m, ds) for m in FULL for ds in DATASETS
                if (m, ds) not in data]
@@ -160,7 +162,9 @@ def load():
     partial_rows = [r for r in rows if r["model"] in partial]
     meta = {}
     for ds in DATASETS:
-        p = HERE / "itransformer_s_revin_res" / ds / "metrics.json"
+        p = HERE / "direct" / "itransformer_s_revin_res" / ds / "metrics.json"
+        if not p.exists():
+            p = HERE / "itransformer_s_revin_res" / ds / "metrics.json"
         meta[ds] = json.loads(p.read_text(encoding="utf-8"))["dataset_meta"]
     normal = json.loads((HERE / "normal_mae_cache.json").read_text(
         encoding="utf-8"))
@@ -659,7 +663,7 @@ def main():
     add("| 平均CV | 五项指标跨数据集 std/mean 的平均，仅辅助 | 是 |")
     add("")
     add("> 复现：`python -I forecasting/all_datasets_report.py`。"
-        "原始逐模型结果在 `forecasting/<model>/<dataset>/metrics.json`，"
+        "原始逐模型结果在 `forecasting/direct/<model>/<dataset>/metrics.json`，"
         "汇总在 `forecasting/SUMMARY.csv`；鲁棒性/漂移的专项分析见 "
         "`forecasting/STABILITY_ANALYSIS.md`。")
     add("")

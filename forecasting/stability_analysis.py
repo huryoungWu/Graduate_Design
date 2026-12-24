@@ -69,12 +69,20 @@ SHORT = {
 }
 
 
+def _result_file(model, dataset, filename):
+    for base in (HERE / "direct", HERE):
+        p = base / model / dataset / filename
+        if p.exists():
+            return p
+    return None
+
+
 def load(models, datasets):
     data = {}
     for m in models:
         for ds in datasets:
-            p = HERE / m / ds / "metrics.json"
-            if p.exists():
+            p = _result_file(m, ds, "metrics.json")
+            if p is not None:
                 data[(m, ds)] = json.loads(p.read_text(encoding="utf-8"))
     return data
 
@@ -105,15 +113,15 @@ def load_or_compute_normal(models, datasets, path):
             if key in out and out[key].get("val") is not None \
                     and out[key].get("test") is not None:
                 continue
-            mp = HERE / m / ds / "metrics.json"
-            if ds in UNLABELED and mp.exists():
+            mp = _result_file(m, ds, "metrics.json")
+            if ds in UNLABELED and mp is not None and mp.exists():
                 r = json.loads(mp.read_text(encoding="utf-8"))
                 out[key] = {"val": r["metrics"]["val"]["mae_pooled"],
                             "test": r["metrics"]["test"]["mae_pooled"]}
                 changed = True
                 continue
-            p = HERE / m / ds / "predictions.npz"
-            if not p.exists():
+            p = _result_file(m, ds, "predictions.npz")
+            if p is None or not p.exists():
                 continue
             z = np.load(p)
             rec = {}

@@ -147,12 +147,23 @@ def pct(v, nd=2, sign=False):
     return f"{v * 100:+.{nd}f}%" if sign else f"{v * 100:.{nd}f}%"
 
 
+def result_path(model, dataset, filename="metrics.json"):
+    """直接预测结果优先从 direct/<model>/<dataset>/ 读取，兼容旧路径。"""
+    for base in (HERE / "direct", HERE):
+        p = base / model / dataset / filename
+        if p.exists():
+            return p
+    return HERE / "direct" / model / dataset / filename
+
+
 def load():
     with (HERE / "SUMMARY.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     data = {}
     for r in rows:
         if int(float(r["horizon"])) != 1:
+            continue
+        if r.get("mode", "direct") != "direct":
             continue
         if r["model"] in MAIN and r["dataset"] in DATASETS:
             data[(r["model"], r["dataset"])] = r
@@ -163,7 +174,7 @@ def load():
             f"缺少 H=1 主模型结果 {len(missing)} 个，例如：{missing[:6]}")
     meta = {}
     for ds in DATASETS:
-        p = HERE / "itransformer_s_revin_res" / ds / "metrics.json"
+        p = result_path("itransformer_s_revin_res", ds)
         meta[ds] = json.loads(p.read_text(encoding="utf-8"))["dataset_meta"]
     return data, meta
 
@@ -186,7 +197,7 @@ def normal_drift(data):
                 ratios[m][ds] = rec["test"] / rec["val"]
             elif ds in UNLABELED:
                 r = json.loads(
-                    (HERE / m / ds / "metrics.json").read_text(encoding="utf-8"))
+                    result_path(m, ds).read_text(encoding="utf-8"))
                 v = r["metrics"]["val"]["mae_pooled"]
                 t = r["metrics"]["test"]["mae_pooled"]
                 ratios[m][ds] = t / v

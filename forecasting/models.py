@@ -1597,18 +1597,39 @@ class TrainConfig:
     grad_clip: float = 1.0
 
 
+def _valid_window_starts(n_total, span, gap_positions=None):
+    """不跨越时间空档的窗口起始下标（与 data.valid_window_starts 同语义）。"""
+    n = max(0, int(n_total) - int(span) + 1)
+    if n <= 0:
+        return np.zeros(0, dtype=np.int64)
+    starts = np.arange(n, dtype=np.int64)
+    if not gap_positions:
+        return starts
+    valid = np.ones(n, dtype=bool)
+    for g in gap_positions:
+        g = int(g)
+        lo = max(0, g - int(span) + 1)
+        hi = min(n - 1, g - 1)
+        if lo <= hi:
+            valid[lo:hi + 1] = False
+    return starts[valid]
+
+
 class WindowDS(Dataset):
-    def __init__(self, X, seq_len, pred_len):
+    def __init__(self, X, seq_len, pred_len, gap_positions=None):
         self.X = torch.from_numpy(np.asarray(X, dtype=np.float32))
         self.L = int(seq_len)
         self.H = int(pred_len)
-        self.n = max(0, len(self.X) - self.L - self.H + 1)
+        self.starts = _valid_window_starts(
+            len(self.X), self.L + self.H, gap_positions)
+        self.n = int(len(self.starts))
 
     def __len__(self):
         return self.n
 
     def __getitem__(self, i):
-        return self.X[i:i + self.L], self.X[i + self.L:i + self.L + self.H]
+        s = int(self.starts[i])
+        return self.X[s:s + self.L], self.X[s + self.L:s + self.L + self.H]
 
 
 def _seed_all(seed):
@@ -1619,11 +1640,11 @@ def _seed_all(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-def train_model(name, Xtr, cfg: TrainConfig, device):
+def train_model(name, Xtr, cfg: TrainConfig, device, gap_positions=None):
     _seed_all(cfg.seed)
     model = build_model(name, Xtr.shape[1], cfg.seq_len, cfg.pred_len,
                         train_X=Xtr).to(device)
-    ds = WindowDS(Xtr, cfg.seq_len, cfg.pred_len)
+    ds = WindowDS(Xtr, cfg.seq_len, cfg.pred_len, gap_positions=gap_positions)
     loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True,
                         num_workers=0, drop_last=False)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
@@ -1656,49 +1677,40 @@ def train_model(name, Xtr, cfg: TrainConfig, device):
 
 @torch.inference_mode()
 def predict_windows(model, name, X_input, X_target, seq_len, pred_len,
-                    device, batch=4096, max_windows: int | None = None):
+                    device, batch=4096, max_windows: int | None = None,
+                    gap_positions=None):
     """返回 [N,H,C] 预测与 [N,H,C] 干净目标（物理/标准化空间由调用方决定）。
 
-    max_windows 不为空且自然窗口数超过它时，在整段序列上等间距抽取
+    gap_positions 为输入/目标序列内的时间空档行号，跨空档窗口自动跳过。
+    max_windows 不为空且有效窗口数超过它时，在有效窗口上等间距抽取
     max_windows 个窗口评估（多步预测 H>1 时避免 [N,H,C] 大数组 OOM）。
     """
     span = int(seq_len) + int(pred_len)
-    n = max(0, len(X_input) - span + 1)
+    starts = _valid_window_starts(len(X_input), span, gap_positions)
+    n = int(len(starts))
     if n <= 0:
         return (np.zeros((0, pred_len, X_input.shape[1]), np.float32),
                 np.zeros((0, pred_len, X_target.shape[1]), np.float32))
     v_in = np.lib.stride_tricks.sliding_window_view(X_input, span, axis=0)
     v_tg = np.lib.stride_tricks.sliding_window_view(X_target, span, axis=0)
     if max_windows is not None and n > int(max_windows):
-        idx = np.unique(np.linspace(0, n - 1, int(max_windows)).astype(np.int64))
+        pick = np.unique(np.linspace(0, n - 1, int(max_windows)).astype(np.int64))
+        idx = starts[pick]
         batch = min(int(batch), 1024)
     else:
-        idx = None
+        idx = starts
     preds, trues = [], []
-    if idx is None:
-        spans = [(s, min(s + batch, n)) for s in range(0, n, batch)]
-        for a, b in spans:
-            xw = v_in[a:b, :, :seq_len].transpose(0, 2, 1)
-            yw = v_tg[a:b, :, seq_len:].transpose(0, 2, 1)
-            x = torch.from_numpy(np.ascontiguousarray(xw)).float().to(device)
-            if name == "seq2seq_lstm":
-                out = model(x, target_len=pred_len)
-            else:
-                out = model(x)
-            preds.append(out.cpu().numpy())
-            trues.append(yw)
-    else:
-        for s in range(0, len(idx), batch):
-            pos = idx[s:s + batch]
-            xw = v_in[pos, :, :seq_len].transpose(0, 2, 1)
-            yw = v_tg[pos, :, seq_len:].transpose(0, 2, 1)
-            x = torch.from_numpy(np.ascontiguousarray(xw)).float().to(device)
-            if name == "seq2seq_lstm":
-                out = model(x, target_len=pred_len)
-            else:
-                out = model(x)
-            preds.append(out.cpu().numpy())
-            trues.append(yw)
+    for s in range(0, len(idx), batch):
+        pos = idx[s:s + batch]
+        xw = v_in[pos, :, :seq_len].transpose(0, 2, 1)
+        yw = v_tg[pos, :, seq_len:].transpose(0, 2, 1)
+        x = torch.from_numpy(np.ascontiguousarray(xw)).float().to(device)
+        if name == "seq2seq_lstm":
+            out = model(x, target_len=pred_len)
+        else:
+            out = model(x)
+        preds.append(out.cpu().numpy())
+        trues.append(yw)
     return (np.concatenate(preds, axis=0).astype(np.float32),
             np.concatenate(trues, axis=0).astype(np.float32))
 
