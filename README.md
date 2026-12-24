@@ -47,8 +47,23 @@ python -I forecasting/run.py --datasets all --models all
 python -I forecasting/run.py --summary
 ```
 
-结果：`forecasting/<model>/<dataset>/{metrics.json,predictions.npz}`；
+结果：`forecasting/direct/<model>/<dataset>/{metrics.json,predictions.npz}`；
+滚动递推结果：`forecasting/rolling/<model>/<dataset>/H<H>/metrics.json`；
 汇总：`forecasting/SUMMARY.csv`、`forecasting/SUMMARY.md`。
+
+多步预测（可选 H 列表、直接窗口/滚动递推模式、数据集列表、模型列表）：
+
+```bash
+python -I forecasting/run_horizon_sweep.py \
+  --horizons "[1,10,20]" \
+  --datasets "[batadal,sml_machine-1-1]" \
+  --models "[itransformer,transformer,s_revin_res,tcn]"
+```
+
+`--mode` 默认为 `both`，即同时运行 `direct`（直接窗口）与 `rolling`（滚动递推）；
+也可用 `--mode direct` 或 `--mode rolling` 只跑单种模式。
+
+运行结果保存到：[forecasting/HORIZON_RUN_RESULTS.md](forecasting/HORIZON_RUN_RESULTS.md)。
 
 ## 异常检测
 
