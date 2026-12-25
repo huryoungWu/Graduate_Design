@@ -456,6 +456,40 @@ def build_report(entries, models, res):
         "- 若只看纯精度指标（MAE、MAPE、P95-APE、ER5%），模型之间的差异比综合评分小很多"
         "（多数在 ±12% 内），说明改进主要收益在效率、稳定性与尾部误差控制，而不是单纯绝对误差下降；")
 
+    # ---- 五、各数据集逐模型指标（表 A / 表 B）----
+    lines += [
+        "", "---", "", "## 五、各数据集逐模型指标（表 A / 表 B）", "",
+        "> 与《H60_全模型指标总结》口径一致：每个数据集给出一张表 A（基础指标原始值）"
+        "和一张表 B（泛化性 / 鲁棒性 / 参数量 / 延迟）；按 direct、rolling 分块，各自按泛化性升序排列。",
+        "",
+    ]
+    for i, ds in enumerate(DATASETS, 1):
+        per_mode = {mode: E.analyze(entries, [(mode, ds)], models)
+                    for mode in ("direct", "rolling")}
+        order = {mode: sorted(models, key=lambda m: (
+            per_mode[mode]["generalization"][m], m))
+            for mode in ("direct", "rolling")}
+        lines += [f"### 5.{i} `{ds}`", "", "**表 A：基础指标（原始值）**", "",
+                  "| 模式 | 模型 | MAE | RMSE | MAPE | P95-APE | ER5% |",
+                  "|---|---|---:|---:|---:|---:|---:|"]
+        for mode in ("direct", "rolling"):
+            rm = per_mode[mode]["raw_mean"]
+            for m in order[mode]:
+                lines.append(
+                    f"| {mode} | {m} | {f4(rm['MAE'][m])} | {f4(rm['RMSE'][m])} | "
+                    f"{f4(rm['MAPE'][m])} | {f4(rm['P95-APE'][m])} | {f4(rm['ER5%'][m])} |")
+        lines += ["", "**表 B：泛化性 / 鲁棒性 / 参数量 / 延迟**", "",
+                  "| 模式 | 模型 | 泛化性 | 鲁棒性 | 参数量 | 延迟(ms) |",
+                  "|---|---|---:|---:|---:|---:|"]
+        for mode in ("direct", "rolling"):
+            r = per_mode[mode]
+            for m in order[mode]:
+                lines.append(
+                    f"| {mode} | {m} | {f3(r['generalization'][m])} | "
+                    f"{f3(r['robustness'][m])} | {fi(r['params_mean'][m])} | "
+                    f"{f3(r['latency_mean'][m])} |")
+        lines.append("")
+
     return "\n".join(lines) + "\n"
 
 
