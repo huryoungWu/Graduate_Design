@@ -24,10 +24,7 @@
 4. **跨领域稳定性（Cross-domain Stability）**：五指标无量纲比值均值 +
    五指标跨数据集无量纲比值标准差均值（越小越好）。既惩罚“平均水平差”，也惩罚
    “跨数据集波动大”，避免“稳定地最差（std=0）”被误判为最稳定。
-5. **参数量（Params）**：``metrics["training"]["params"]``（可训练张量元素数，
-   随输入通道数略有变化）在全部数据集上的均值，再换算为相对最优比值
-   r = params / min(params)（越小越轻量）。
-6. **实时性（Latency）**：``metrics["latency"]["median_ms"]``（batch=1、GPU 上
+5. **实时性（Latency）**：``metrics["latency"]["median_ms"]``（batch=1、GPU 上
    预热 20 次后重复 200 次的中位单步推断延迟）在全部数据集上的均值，再换算为
    r = latency / min(latency)（越小越实时）。
 
@@ -44,11 +41,10 @@
   d_j = 1 - e_j，w_j = d_j / sum_j d_j；
 - 综合评分 score_i = sum_j w_j * r_ij（加权比值和，**越小越好**，按升序排名）；
   其中与权重相乘的 r_ij 就是相对最优比值 x/min（如 1.016*MAE 权重 +
-  1.020*RMSE 权重 + …，参数量的 r 为 params/min(params)、实时性同理），
+  1.020*RMSE 权重 + …，实时性的 r 为 latency/min(latency)），
   不是排名、也不是极差标准化后的值；y_ij 仅用于计算熵值与权重。
-- 主排名使用 10 个指标（5 个基础指标 + 泛化性 + 鲁棒性 + 跨领域稳定性 +
-  参数量 + 实时性）；另给出仅用 3 个新增宏观指标（泛化/鲁棒/稳定）的辅助
-  评分与排名。
+- 主排名使用 9 个指标（5 个基础指标 + 泛化性 + 鲁棒性 + 跨领域稳定性 +
+  实时性）；另给出仅用 3 个新增宏观指标（泛化/鲁棒/稳定）的辅助评分与排名。
 
 输出（默认写到 ``<root>/entropy_ranking/``）：
     entropy_ranking.csv   （唯一指标文件：三组各模型综合评分/排名与全部指标值）
@@ -78,7 +74,7 @@ BASE_METRICS = [
 ]
 ROBUST_CONDS = ["noise_0.01", "noise_0.05", "missing_0.05", "missing_0.10"]
 IND_ALL = ["MAE", "RMSE", "MAPE", "P95-APE", "ER5%",
-           "泛化性", "鲁棒性", "跨领域稳定性", "参数量", "实时性"]
+           "泛化性", "鲁棒性", "跨领域稳定性", "实时性"]
 IND_MACRO = ["泛化性", "鲁棒性", "跨领域稳定性"]
 ALL_COST = ["cost"] * len(IND_ALL)
 
@@ -192,7 +188,6 @@ def analyze(entries, domains, models_preferred):
     raw = {k: {m: [] for m in models} for k, _ in BASE_METRICS}
     robust_norm_lists = {m: [] for m in models}
     robust_rel_lists = {m: [] for m in models}
-    params_lists = {m: [] for m in models}
     latency_lists = {m: [] for m in models}
     robust_sources = []
     for mo, ds in domains:
@@ -205,13 +200,9 @@ def analyze(entries, domains, models_preferred):
                 norm_lists[key][m].append(cm[m])
                 raw[key][m].append(vals[m])
 
-        # 参数量 / 实时性（效率指标），跨数据集取均值
+        # 实时性（效率指标），跨数据集取均值
         for m in models:
-            rec = entries[(mo, m, ds)]
-            tr = rec.get("training") or {}
-            la = rec.get("latency") or {}
-            if is_finite(tr.get("params")):
-                params_lists[m].append(float(tr["params"]))
+            la = entries[(mo, m, ds)].get("latency") or {}
             if is_finite(la.get("median_ms")):
                 latency_lists[m].append(float(la["median_ms"]))
 
@@ -277,18 +268,12 @@ def analyze(entries, domains, models_preferred):
     robustness = {m: mean(robust_norm_lists[m]) for m in models}
     robustness_rel = {m: mean(robust_rel_lists[m]) for m in models}
 
-    # 效率指标：参数量 / 实时性（跨数据集均值，再做 x/min 相对最优比值）
-    have_params = all(params_lists[m] for m in models)
+    # 效率指标：实时性（跨数据集均值，再做 x/min 相对最优比值）
     have_latency = all(latency_lists[m] for m in models)
-    params_mean = ({m: mean(params_lists[m]) for m in models}
-                   if have_params else {})
     latency_mean = ({m: mean(latency_lists[m]) for m in models}
                     if have_latency else {})
-    params_ratio = ratio_cost_map(params_mean) if have_params else {}
     latency_ratio = ratio_cost_map(latency_mean) if have_latency else {}
     ind_all_names = list(IND_ALL[:8])
-    if have_params:
-        ind_all_names.append("参数量")
     if have_latency:
         ind_all_names.append("实时性")
 
@@ -298,8 +283,6 @@ def analyze(entries, domains, models_preferred):
     for m in models:
         row = [avg_norm[label][m] for _, label in BASE_METRICS] + [
             generalization[m], robustness[m], stability[m]]
-        if have_params:
-            row.append(params_ratio[m])
         if have_latency:
             row.append(latency_ratio[m])
         vals_all[m] = row
@@ -321,9 +304,7 @@ def analyze(entries, domains, models_preferred):
         "stability": stability,
         "stability_norm_std": norm_std,
         "ind_all": ind_all_names,
-        "params_mean": params_mean,
         "latency_mean": latency_mean,
-        "params_ratio": params_ratio,
         "latency_ratio": latency_ratio,
         "values_all": vals_all,
         "values_macro": vals_macro,
