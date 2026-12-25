@@ -41,21 +41,30 @@ def resolve_device(name):
 # ----------------------------------------------------------------------
 # 指标
 # ----------------------------------------------------------------------
-def _prep_phys_metrics(true_z, mean, scale, train_std):
+def _prep_phys_metrics(true_z, mean, scale, train_std, exclude_idx=None):
     """缓存与预测无关的物理量纲目标统计，供同一目标多次（干净+扰动）复用。
 
     逐通道构造 float64 目标矩阵，避免在长测试段（如 Wuhan 72.8 万窗口）上
     同时产生多个 [C, N*H] 临时数组导致 MemoryError。
+
+    exclude_idx：需要从指标中整体剔除的通道索引（积分量/累计表计通道，见
+    data.INTEGRAL_CHANNELS）。这些通道与无效通道一样不计入 MAE/RMSE/MAPE/
+    P95-APE/ER5，并单独计入 excluded_integral_channels。
     """
     n, h, c = true_z.shape
+    exclude_set = {int(j) for j in (exclude_idx or ())}
     true_cn = np.empty((c, n * h), dtype=np.float64)
     for j in range(c):
         true_cn[j] = (true_z[:, :, j].astype(np.float64).ravel()
                       * float(scale[j]) + float(mean[j]))
     channels = []
-    valid_ch = excluded_ch = 0
+    valid_ch = excluded_ch = excluded_integral_ch = 0
     rets = []
     for j in range(c):
+        if j in exclude_set:
+            excluded_ch += 1
+            excluded_integral_ch += 1
+            continue
         yj = true_cn[j]
         sc = float(np.percentile(np.abs(yj), 99))
         if not np.isfinite(sc) or sc <= 1e-8:
@@ -73,6 +82,8 @@ def _prep_phys_metrics(true_z, mean, scale, train_std):
                    0.01 * np.maximum(np.abs(mean), 1e-8))
     return {"true_cn": true_cn, "channels": channels,
             "valid_ch": valid_ch, "excluded_ch": excluded_ch,
+            "excluded_integral_ch": excluded_integral_ch,
+            "exclude_idx": tuple(sorted(exclude_set)),
             "retained_tags": rets, "eps": eps,
             "n_points": n * h, "n_channels": c}
 
@@ -86,6 +97,8 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
         prep = _prep_phys_metrics(true_z, mean, scale, train_std)
     true_cn = prep["true_cn"]
     n_channels = prep["n_channels"]
+    exclude_set = {int(j) for j in prep.get("exclude_idx", ())}
+    n_eval_channels = n_channels - len(exclude_set)
     pred_cn = np.empty_like(true_cn)
     for j in range(n_channels):
         pred_cn[j] = (pred_z[:, :, j].astype(np.float64).ravel()
@@ -101,6 +114,8 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
     total_pts = 0
     mapes, p95s, er5s, pooled_ape = [], [], [], []
     for j in range(n_channels):
+        if j in exclude_set:
+            continue
         yj = true_cn[j]
         pj = pred_cn[j]
         d = pj - yj
@@ -145,6 +160,8 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
     floor_er5 = 0
     floor_count = 0
     for j in range(n_channels):
+        if j in exclude_set:
+            continue
         yj = true_cn[j]
         pj = pred_cn[j]
         den = np.abs(yj)
@@ -172,6 +189,8 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
         "er5_pct": float(np.mean(er5s)) if er5s else float("nan"),
         "retained_ratio": float(np.mean(rets)) if rets else float("nan"),
         "valid_channels": int(valid_ch), "excluded_channels": int(excluded_ch),
+        "excluded_integral_channels": int(prep["excluded_integral_ch"]),
+        "n_evaluated_channels": int(n_eval_channels),
         "mape_pooled": mape_pooled,
         "p95_ape_pooled": p95_ape_pooled,
         "er5_pct_pooled": er5_pct_pooled,
@@ -179,15 +198,15 @@ def phys_metrics(true_z, pred_z, mean, scale, train_std, prep=None):
         "p95_ape_floor": float(p95_ape_floor),
         "er5_pct_floor": float(er5_pct_floor),
         "mae": (float(mae_valid_sum / valid_ch) if valid_ch
-                else float(mae_all_sum / n_channels) if n_channels
+                else float(mae_all_sum / n_eval_channels) if n_eval_channels
                 else float("nan")),
         "rmse": (float(rmse_valid_sum / valid_ch) if valid_ch
-                 else float(rmse_all_sum / n_channels) if n_channels
+                 else float(rmse_all_sum / n_eval_channels) if n_eval_channels
                  else float("nan")),
-        "mae_all_channels": float(mae_all_sum / n_channels) if n_channels
-        else float("nan"),
-        "rmse_all_channels": float(rmse_all_sum / n_channels) if n_channels
-        else float("nan"),
+        "mae_all_channels": float(mae_all_sum / n_eval_channels)
+        if n_eval_channels else float("nan"),
+        "rmse_all_channels": float(rmse_all_sum / n_eval_channels)
+        if n_eval_channels else float("nan"),
         "mae_pooled": float(abs_sum / max(total_pts, 1)),
         "rmse_pooled": float(np.sqrt(sq_sum / max(total_pts, 1))),
         "n_points": int(prep["n_points"]),
@@ -208,7 +227,18 @@ def _labels_at_target(y, seq_len, pred_len):
     return w[seq_len:]
 
 
+def _integral_exclude_idx(b):
+    """从数据集 bundle 的 meta 中解析需要剔除的积分量通道索引。"""
+    meta = b.get("meta") or {}
+    return D.integral_channel_indices(meta.get("name", ""),
+                                      meta.get("features") or [])
+
+
 def _pred_summary(true_z, pred_z, b, prep=None):
+    if prep is None:
+        prep = _prep_phys_metrics(true_z, b["scaler_mean"], b["scaler_scale"],
+                                  b["train_std"],
+                                  exclude_idx=_integral_exclude_idx(b))
     return phys_metrics(true_z, pred_z, b["scaler_mean"], b["scaler_scale"],
                         b["train_std"], prep=prep)
 
@@ -278,12 +308,13 @@ def run_one(model_name, dataset, horizon, args, device):
         )
         del lead, tlead
 
+    exclude_idx = _integral_exclude_idx(b)
     prep_v = _prep_phys_metrics(tv, b["scaler_mean"], b["scaler_scale"],
-                                b["train_std"])
+                                b["train_std"], exclude_idx=exclude_idx)
     met_v = _pred_summary(tv, pv, b, prep=prep_v)
     del prep_v, pv, tv
     prep_t = _prep_phys_metrics(tt, b["scaler_mean"], b["scaler_scale"],
-                                b["train_std"])
+                                b["train_std"], exclude_idx=exclude_idx)
     met_t = _pred_summary(tt, pt, b, prep=prep_t)
     del pt
 

@@ -71,6 +71,53 @@ SAMPLING_SECONDS = {
     "leakdb_hanoi500": 1800, "leakdb_hanoi1000": 1800, "leakdb_net1": 1800,
     "swat": 1, "wadi": 1, "wuhan": 1, "mianyang": 2,
 }
+
+# ----------------------------------------------------------------------
+# 积分量（累计表计）通道排除规则（仅作用于指标计算，不改变模型输入）
+# ----------------------------------------------------------------------
+# 累计流量/累计电度等表计是时间积分量，带有巨大的绝对基线（如武汉
+# LJflowtotal 均值约 7e7），1% 的相对误差即对应数万绝对误差。若与瞬时量
+# 一起按物理量纲做"逐通道宏平均"，数据集 MAE/RMSE 会被单通道量纲主导
+# （wuhan 单独占 12 数据集平均 MAE 的 98.7%），失去跨数据集可比性。
+# 评估时将这些通道与无效通道一样排除（run.py::_prep_phys_metrics），
+# 模型输入仍保留（累计量的差分对瞬时流量有信息量）。
+# 仅收录经单调性/量级逐通道核验的积分量；下方"易误判但非积分量"保留：
+#   - wuhan: flowtotal / 170:*_瞬时流量 / 70:3_瞬时流量 / 70:7_瞬时流量
+#            （瞬时流量，有正有负波动）；70:7_总有功 / 70:7_总无功（瞬时功率）
+#   - wadi: TOTAL_CONS_REQUIRED_FLOW（需求量设定，量级 ~0.5）
+#   - mianyang: 总管瞬时流量1/2/3（瞬时流量）
+INTEGRAL_CHANNELS = {
+    "wuhan": (
+        "LJflowtotal",
+        "170:1_累计流量", "170:2_累计流量", "70:3_累计流量",
+        "172:1KWH", "172:4KWH", "172:6KWH", "172:7KWH", "172:70KWH",
+        "172:1_泵电度", "172:2_泵电度", "172:3_泵电度",
+        "172:4_泵电度", "172:5_泵电度", "172:6_泵电度",
+        "70:7_用电量",
+    ),
+}
+
+
+def integral_channel_names(dataset: str) -> tuple[str, ...]:
+    """返回 dataset 需要从指标中剔除的积分量通道名。"""
+    return tuple(INTEGRAL_CHANNELS.get(dataset, ()))
+
+
+def integral_channel_indices(dataset: str, features) -> list[int]:
+    """返回 dataset 积分量通道在 features 中的列索引。
+
+    规则中的通道名必须全部存在于 features，缺失时抛 KeyError，避免缓存或
+    特征表变化后静默漏剔除。
+    """
+    names = INTEGRAL_CHANNELS.get(dataset)
+    if not names:
+        return []
+    feats = list(features)
+    name_set = set(names)
+    missing = [n for n in names if n not in feats]
+    if missing:
+        raise KeyError(f"{dataset}: 积分量通道在 features 中不存在: {missing}")
+    return [i for i, f in enumerate(feats) if f in name_set]
 # (C, n_train, n_val, n_test, val_pos, test_pos) 用于构建后自检（clean_v2）。
 EXPECTED = {
     "psm": (25, 132481, 10464, 77377, 1190, 23191),

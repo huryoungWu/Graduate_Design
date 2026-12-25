@@ -337,12 +337,13 @@ def run_rolling_group(model_name, dataset, horizons, args, device, out_root):
             model, model_name, Xt_c, b["test_X"], L, H, device,
             max_windows=max_w, gap_positions=gaps.get("test"))
         n_eval_v, n_eval_t = int(len(pv)), int(len(pt))
+        exclude_idx = R._integral_exclude_idx(b)
         prep_v = R._prep_phys_metrics(tv, b["scaler_mean"], b["scaler_scale"],
-                                      b["train_std"])
+                                      b["train_std"], exclude_idx=exclude_idx)
         met_v = _metric_block(tv, pv, b, prep_v)
         del prep_v, pv, tv
         prep_t = R._prep_phys_metrics(tt, b["scaler_mean"], b["scaler_scale"],
-                                      b["train_std"])
+                                      b["train_std"], exclude_idx=exclude_idx)
         met_t = _metric_block(tt, pt, b, prep_t)
         # 鲁棒性：只扰动测试输入，目标保持干净（与 run.py 口径一致）
         rob = {}
