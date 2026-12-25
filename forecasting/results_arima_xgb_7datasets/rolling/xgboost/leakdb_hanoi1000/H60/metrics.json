@@ -1,0 +1,66 @@
+{
+  "schema": "arima_xgb/1",
+  "status": "ok",
+  "mode": "rolling",
+  "model": "xgboost",
+  "dataset": "leakdb_hanoi1000",
+  "horizon": 60,
+  "metrics": {
+    "test": {
+      "mae": 32.775997976247425,
+      "rmse": 53.1494070162644,
+      "mape": 14.046409432765467,
+      "p95_ape": 36.27462511584786,
+      "er5_pct": 52.93233257650612,
+      "mape_m5": 13.541412833986627,
+      "p95_ape_m5": 34.09341714641974,
+      "er5_pct_m5": 52.92996987317926,
+      "mape_m10": 12.926896135934474,
+      "p95_ape_m10": 32.70888852898193,
+      "er5_pct_m10": 52.85578566529687,
+      "mape_amp": 13.30878596759104,
+      "p95_ape_amp": 34.270260973211585,
+      "er5_pct_amp": 52.4669917148837,
+      "retain_points_1": 0.9999233637925649,
+      "retain_points_5": 0.9974530257471623,
+      "retain_points_10": 0.9841677080079142,
+      "retain_points_amp": 0.9999324297664142,
+      "n_channels_valid": 97,
+      "n_channels_amp": 96,
+      "n_channels_total": 97,
+      "nonfinite": false
+    },
+    "robustness": {
+      "noise_0.01": {
+        "mae": 32.99873697180184
+      },
+      "noise_0.05": {
+        "mae": 33.14023465758343
+      },
+      "missing_0.05": {
+        "mae": 34.87579426287097
+      },
+      "missing_0.10": {
+        "mae": 37.40926762830745
+      }
+    }
+  },
+  "training": {
+    "params": 281330
+  },
+  "latency": {
+    "median_ms": 18.005382682895288
+  },
+  "config": {
+    "seq_len": 60,
+    "horizon": 60,
+    "eval_max_windows": 5000,
+    "seed": 42,
+    "amp_frac": 0.1,
+    "arima_order": "1,1,1",
+    "arima_max_train": 50000,
+    "xgb_max_train_windows": 2000,
+    "xgb_direct_trees": 30,
+    "xgb_roll_trees": 100
+  }
+}

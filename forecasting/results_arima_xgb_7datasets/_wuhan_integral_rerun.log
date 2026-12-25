@@ -1,0 +1,3 @@
+[arima-xgb] datasets=['wuhan'] models=['arima', 'xgboost'] modes=['direct', 'rolling'] tasks=3 out_root=C:\Users\ASUS\Documents\GraduateDesign_Processed_Dataset\forecasting\results_arima_xgb_7datasets
+
+[run] (1/3) model=arima dataset=wuhan modes=['direct', 'rolling'] ...

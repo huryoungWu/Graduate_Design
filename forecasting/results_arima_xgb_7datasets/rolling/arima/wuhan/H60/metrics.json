@@ -1,0 +1,66 @@
+{
+  "schema": "arima_xgb/1",
+  "status": "ok",
+  "mode": "rolling",
+  "model": "arima",
+  "dataset": "wuhan",
+  "horizon": 60,
+  "metrics": {
+    "test": {
+      "mae": 10.355329819559271,
+      "rmse": 87.51343253999163,
+      "mape": 0.8292579803492649,
+      "p95_ape": 1.2640120408186184,
+      "er5_pct": 0.762838316143668,
+      "mape_m5": 0.5273537164119989,
+      "p95_ape_m5": 1.1902805496022584,
+      "er5_pct_m5": 0.5608839481725972,
+      "mape_m10": 0.48081385724087294,
+      "p95_ape_m10": 1.1877332154655968,
+      "er5_pct_m10": 0.5491544778843014,
+      "mape_amp": 0.6791644720246933,
+      "p95_ape_amp": 1.506374373814618,
+      "er5_pct_amp": 0.9056346045687969,
+      "retain_points_1": 0.7238741947565543,
+      "retain_points_5": 0.7187283520599251,
+      "retain_points_10": 0.7186767790262172,
+      "retain_points_amp": 0.9149475886524823,
+      "n_channels_valid": 89,
+      "n_channels_amp": 47,
+      "n_channels_total": 115,
+      "nonfinite": false
+    },
+    "robustness": {
+      "noise_0.01": {
+        "mae": 25.222398289145914
+      },
+      "noise_0.05": {
+        "mae": 96.07699846568657
+      },
+      "missing_0.05": {
+        "mae": 195.3872629774635
+      },
+      "missing_0.10": {
+        "mae": 373.17703878626327
+      }
+    }
+  },
+  "training": {
+    "params": 345
+  },
+  "latency": {
+    "median_ms": 14.536799979396164
+  },
+  "config": {
+    "seq_len": 60,
+    "horizon": 60,
+    "eval_max_windows": 5000,
+    "seed": 42,
+    "amp_frac": 0.1,
+    "arima_order": "1,1,1",
+    "arima_max_train": 50000,
+    "xgb_max_train_windows": 2000,
+    "xgb_direct_trees": 30,
+    "xgb_roll_trees": 100
+  }
+}
