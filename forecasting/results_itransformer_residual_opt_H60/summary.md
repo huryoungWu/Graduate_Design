@@ -1,0 +1,46 @@
+# iTransformer 变体离线运行结果汇总
+
+| 模式 | 模型 | 数据集 | MAE | RMSE | MAPE | P95-APE | ER5% | 延迟(ms) |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | itransformer_residual | leakdb_hanoi1000 | 33.72 | 49.72 | 11.79 | 31.85 | 46.83 | 0.767 |
+| direct | itransformer_residual | leakdb_net1 | 4.419 | 9.897 | 10.85 | 24.63 | 44.37 | 0.828 |
+| direct | itransformer_residual | mianyang | 3.43 | 13.85 | 1.735 | 3.893 | 3.257 | 0.776 |
+| direct | itransformer_residual | psm | 0.01658 | 0.02585 | 7.836 | 25.49 | 32.94 | 0.860 |
+| direct | itransformer_residual | swat | 2.382 | 4.274 | 2.979 | 7.717 | 7.326 | 0.835 |
+| direct | itransformer_residual | wadi | 8.211 | 12.55 | 9.828 | 33.33 | 15.52 | 0.760 |
+| direct | itransformer_residual | wuhan | 8.05 | 40.98 | 0.7353 | 1.315 | 0.7978 | 0.800 |
+| direct | itransformer_trend20 | leakdb_hanoi1000 | 46.86 | 69 | 15.61 | 42.9 | 56.59 | 0.963 |
+| direct | itransformer_trend20 | leakdb_net1 | 5.183 | 12.34 | 11.58 | 28.23 | 46.57 | 0.953 |
+| direct | itransformer_trend20 | mianyang | 3.499 | 14.16 | 1.771 | 4.014 | 3.402 | 0.944 |
+| direct | itransformer_trend20 | psm | 0.01545 | 0.0241 | 8.162 | 25.88 | 30.76 | 0.953 |
+| direct | itransformer_trend20 | swat | 2.324 | 4.111 | 3.013 | 6.276 | 7.577 | 0.943 |
+| direct | itransformer_trend20 | wadi | 8.348 | 12.8 | 11.3 | 35.36 | 19.06 | 0.948 |
+| direct | itransformer_trend20 | wuhan | 8.655 | 42.25 | 0.8407 | 1.497 | 0.8475 | 1.023 |
+| direct | itransformer_trend60 | leakdb_hanoi1000 | 32.71 | 48.55 | 11.58 | 30.73 | 47.27 | 0.939 |
+| direct | itransformer_trend60 | leakdb_net1 | 4.312 | 9.741 | 10.96 | 24.7 | 43.72 | 1.148 |
+| direct | itransformer_trend60 | mianyang | 3.461 | 13.92 | 1.74 | 3.921 | 3.331 | 0.982 |
+| direct | itransformer_trend60 | psm | 0.01616 | 0.02514 | 8.195 | 26.48 | 32.47 | 1.683 |
+| direct | itransformer_trend60 | swat | 2.302 | 3.94 | 3.05 | 6.442 | 7.639 | 0.980 |
+| direct | itransformer_trend60 | wadi | 8.297 | 12.53 | 10.89 | 36.63 | 18.04 | 1.003 |
+| direct | itransformer_trend60 | wuhan | 8.805 | 41.63 | 0.8009 | 1.374 | 0.8029 | 0.981 |
+| direct | itransformer_horizon | leakdb_hanoi1000 | 33.67 | 49.67 | 11.79 | 31.83 | 46.83 | 0.853 |
+| direct | itransformer_horizon | leakdb_net1 | 4.414 | 9.89 | 10.84 | 24.61 | 44.35 | 0.809 |
+| direct | itransformer_horizon | mianyang | 3.427 | 13.85 | 1.733 | 3.88 | 3.249 | 0.891 |
+| direct | itransformer_horizon | psm | 0.01659 | 0.02587 | 7.835 | 25.49 | 32.96 | 0.884 |
+| direct | itransformer_horizon | swat | 2.378 | 4.063 | 3.13 | 8.87 | 7.51 | 0.846 |
+| direct | itransformer_horizon | wadi | 8.121 | 12.38 | 10.08 | 33.4 | 15.93 | 0.846 |
+| direct | itransformer_horizon | wuhan | 8.261 | 41.03 | 0.7363 | 1.323 | 0.7965 | 0.871 |
+| direct | itransformer_trend_horizon | leakdb_hanoi1000 | 32.73 | 48.56 | 11.58 | 30.74 | 47.29 | 1.003 |
+| direct | itransformer_trend_horizon | leakdb_net1 | 4.309 | 9.741 | 10.95 | 24.68 | 43.69 | 1.089 |
+| direct | itransformer_trend_horizon | mianyang | 3.46 | 13.92 | 1.739 | 3.915 | 3.325 | 1.153 |
+| direct | itransformer_trend_horizon | psm | 0.01615 | 0.02513 | 8.205 | 26.52 | 32.45 | 1.022 |
+| direct | itransformer_trend_horizon | swat | 2.303 | 3.985 | 3.012 | 6.921 | 7.783 | 1.468 |
+| direct | itransformer_trend_horizon | wadi | 8.287 | 12.54 | 10.83 | 36.16 | 18.25 | 1.037 |
+| direct | itransformer_trend_horizon | wuhan | 8.762 | 41.62 | 0.7983 | 1.36 | 0.7969 | 1.060 |
+| direct | itransformer_adaptive | leakdb_hanoi1000 | 32.56 | 48.72 | 11.51 | 31.12 | 46.07 | 1.248 |
+| direct | itransformer_adaptive | leakdb_net1 | 4.298 | 9.51 | 10.75 | 24.43 | 44.07 | 1.266 |
+| direct | itransformer_adaptive | mianyang | 3.393 | 13.87 | 1.727 | 3.853 | 3.258 | 1.286 |
+| direct | itransformer_adaptive | psm | 0.01663 | 0.02602 | 7.944 | 25.94 | 32.97 | 1.391 |
+| direct | itransformer_adaptive | swat | 2.244 | 4.058 | 2.799 | 6.062 | 7.15 | 1.250 |
+| direct | itransformer_adaptive | wadi | 8.141 | 12.35 | 10.15 | 33.92 | 16.06 | 1.301 |
+| direct | itransformer_adaptive | wuhan | 8.391 | 41.39 | 0.7559 | 1.365 | 0.7971 | 1.233 |
