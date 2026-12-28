@@ -1,28 +1,10 @@
 # -*- coding: utf-8 -*-
-"""离线运行：以 itransformer_residual 为第二基准的进一步优化变体。
+"""离线运行：itransformer_revin 绝对基准模型（独立脚本，不改原有代码）。
 
-依据《基于 iTransformer Residual 的进一步优化实施方案.md》实现：
-  R0  itransformer_residual            当前最后值残差基准（第二基准）
-  R1  itransformer_trend10/20/30/60    趋势基准残差预测（趋势拟合窗口 10/20/30/60）
-  R3  itransformer_horizon             预测步长共享缩放残差
-      itransformer_horizon_channel     每个预测步长、每个变量独立缩放
-      itransformer_trend_horizon       推荐候选：趋势基准 + 预测步长缩放
-      itransformer_trend20_horizon     趋势 20 + 预测步长缩放
-  R2  itransformer_adaptive            最后值/趋势基准可学习门控融合
-      itransformer_adaptive_horizon    自适应基准 + 预测步长缩放
-  R4  itransformer_dual_head           趋势头 + 波动头双分支残差
-      itransformer_dual_head_smooth    双分支残差 + 趋势平滑约束
-  R5  itransformer_revin               输入 RevIN 直接预测
-      itransformer_residual_scale      输入窗口归一化 + 残差尺度反归一化
-  R6  itransformer_huber               Huber Loss
-      itransformer_mse_mae / _02       0.7 MSE + 0.3 MAE / 0.8 MSE + 0.2 MAE
-      itransformer_horizon_weight      短期步长加权 MSE
-  R7  itransformer_aug_noise           训练随机噪声增强
-      itransformer_aug_scale           训练随机缩放增强
-      itransformer_aug_mask            训练时间遮挡增强
-      itransformer_aug_mix             缩放 + 噪声增强
+模型结构：经典 iTransformer 倒置主干 + 输入窗口级 RevIN（逐样本、逐通道实例归一化）。
+不再包含其他改进变体；只保留 itransformer_revin 基准模型。
 
-默认输出到 forecasting/results_itransformer_residual_opt_H60/{direct|rolling}/<model>/<dataset>/H60/metrics.json
+默认输出到 forecasting/results_itransformer_residual_opt_H60/{direct|rolling}/itransformer_revin/<dataset>/H60/metrics.json
 支持断点续跑；已有 metrics.json 会自动跳过，加 --force 强制重跑。
 """
 from __future__ import annotations
@@ -57,100 +39,16 @@ DEFAULT_DATASETS = ["leakdb_hanoi1000", "leakdb_net1", "mianyang", "psm",
 ALL_DATASETS = ["batadal", "leakdb_hanoi1000", "leakdb_hanoi500",
                 "leakdb_net1", "mianyang", "psm", "sml_machine-1-1",
                 "sml_machine-1-2", "sml_machine-2-1", "swat", "wadi", "wuhan"]
-ALL_MODELS = [
-    "itransformer_residual",
-    "itransformer_trend10",
-    "itransformer_trend20",
-    "itransformer_trend30",
-    "itransformer_trend60",
-    "itransformer_horizon",
-    "itransformer_horizon_channel",
-    "itransformer_trend_horizon",
-    "itransformer_trend20_horizon",
-    "itransformer_adaptive",
-    "itransformer_adaptive_horizon",
-    "itransformer_dual_head",
-    "itransformer_dual_head_smooth",
-    "itransformer_revin",
-    "itransformer_residual_scale",
-    "itransformer_huber",
-    "itransformer_mse_mae",
-    "itransformer_mse_mae_02",
-    "itransformer_horizon_weight",
-    "itransformer_aug_noise",
-    "itransformer_aug_scale",
-    "itransformer_aug_mask",
-    "itransformer_aug_mix",
-]
+ALL_MODELS = ["itransformer_revin"]
 ALIASES = {
-    "baseline": "itransformer_residual",
-    "r0": "itransformer_residual",
-    "residual": "itransformer_residual",
-    "trend10": "itransformer_trend10",
-    "trend20": "itransformer_trend20",
-    "trend30": "itransformer_trend30",
-    "trend60": "itransformer_trend60",
-    "horizon": "itransformer_horizon",
-    "horizon_channel": "itransformer_horizon_channel",
-    "trend_horizon": "itransformer_trend_horizon",
-    "trend20_horizon": "itransformer_trend20_horizon",
-    "adaptive": "itransformer_adaptive",
-    "adaptive_horizon": "itransformer_adaptive_horizon",
-    "dual_head": "itransformer_dual_head",
-    "dual_head_smooth": "itransformer_dual_head_smooth",
+    "baseline": "itransformer_revin",
     "revin": "itransformer_revin",
-    "residual_scale": "itransformer_residual_scale",
-    "huber": "itransformer_huber",
-    "mse_mae": "itransformer_mse_mae",
-    "mse_mae_02": "itransformer_mse_mae_02",
-    "horizon_weight": "itransformer_horizon_weight",
-    "aug_noise": "itransformer_aug_noise",
-    "aug_scale": "itransformer_aug_scale",
-    "aug_mask": "itransformer_aug_mask",
-    "aug_mix": "itransformer_aug_mix",
 }
-# 与当前经典 iTransformer Residual 配置保持一致
+# 与当前经典 iTransformer 配置保持一致
 BASE_CFG = dict(d_model=128, nhead=8, num_layers=3, dim_ff=256, dropout=0.1)
 
 VARIANTS = {
-    "itransformer_residual": {"baseline_type": "last"},
-    "itransformer_trend10": {"baseline_type": "trend", "trend_window": 10},
-    "itransformer_trend20": {"baseline_type": "trend", "trend_window": 20},
-    "itransformer_trend30": {"baseline_type": "trend", "trend_window": 30},
-    "itransformer_trend60": {"baseline_type": "trend", "trend_window": 60},
-    "itransformer_horizon": {"baseline_type": "last", "horizon_scale": True,
-                             "horizon_scale_mode": "shared"},
-    "itransformer_horizon_channel": {"baseline_type": "last",
-                                     "horizon_scale": True,
-                                     "horizon_scale_mode": "channel"},
-    "itransformer_trend_horizon": {"baseline_type": "trend", "trend_window": 60,
-                                   "horizon_scale": True},
-    "itransformer_trend20_horizon": {"baseline_type": "trend", "trend_window": 20,
-                                     "horizon_scale": True},
-    "itransformer_adaptive": {"baseline_type": "adaptive", "trend_window": 60},
-    "itransformer_adaptive_horizon": {"baseline_type": "adaptive",
-                                       "trend_window": 60,
-                                       "horizon_scale": True},
-    "itransformer_dual_head": {"baseline_type": "last", "dual_head": True},
-    "itransformer_dual_head_smooth": {"baseline_type": "last", "dual_head": True,
-                                      "smooth_lambda": 0.01},
-    "itransformer_revin": {"baseline_type": "last", "revin_direct": True,
-                           "residual": False},
-    "itransformer_residual_scale": {"baseline_type": "last",
-                                     "residual_norm": True},
-    "itransformer_huber": {"baseline_type": "last", "loss_mode": "huber"},
-    "itransformer_mse_mae": {"baseline_type": "last", "loss_mode": "mse_mae",
-                             "mae_weight": 0.3},
-    "itransformer_mse_mae_02": {"baseline_type": "last",
-                                "loss_mode": "mse_mae", "mae_weight": 0.2},
-    "itransformer_horizon_weight": {"baseline_type": "last",
-                                    "loss_mode": "horizon_weight",
-                                    "horizon_weight_strength": 0.5},
-    "itransformer_aug_noise": {"baseline_type": "last", "aug_noise": 0.01},
-    "itransformer_aug_scale": {"baseline_type": "last", "aug_scale": 0.05},
-    "itransformer_aug_mask": {"baseline_type": "last", "aug_mask": 0.10},
-    "itransformer_aug_mix": {"baseline_type": "last", "aug_noise": 0.01,
-                             "aug_scale": 0.05},
+    "itransformer_revin": {"revin": True},
 }
 
 
@@ -269,43 +167,16 @@ def build_static_adj(train_X, n_channels, topk=5, prior_path=None):
 # ----------------------------------------------------------------------
 # 优化后的 iTransformer 变体模型
 # ----------------------------------------------------------------------
-class OptimizedITransformer(nn.Module):
-    """以 itransformer_residual 为基线的进一步优化模型。"""
+class RevINITransformer(nn.Module):
+    """itransformer_revin：经典 iTransformer + 窗口级 RevIN 直接预测。"""
 
     def __init__(self, n_channels, seq_len, pred_len=1,
-                 d_model=128, nhead=8, num_layers=3, dim_ff=256, dropout=0.1,
-                 residual=True,
-                 baseline_type="last", trend_window=60,
-                 horizon_scale=False, horizon_scale_mode="shared",
-                 dual_head=False, smooth_lambda=0.0, head_hidden=64,
-                 revin_direct=False, residual_norm=False,
-                 loss_mode="mse", mae_weight=0.3, huber_delta=1.0,
-                 horizon_weight_strength=0.5,
-                 aug_noise=0.0, aug_scale=0.0, aug_mask=0.0):
+                 d_model=128, nhead=8, num_layers=3, dim_ff=256, dropout=0.1):
         super().__init__()
         self.n_channels = int(n_channels)
         self.seq_len = int(seq_len)
         self.pred_len = int(pred_len)
         self.d_model = int(d_model)
-        self.residual = bool(residual)
-        self.baseline_type = str(baseline_type or "last")
-        self.trend_window = int(trend_window)
-        self.horizon_scale = bool(horizon_scale)
-        self.horizon_scale_mode = str(horizon_scale_mode or "shared")
-        self.dual_head = bool(dual_head)
-        self.smooth_lambda = float(smooth_lambda)
-        self.revin_direct = bool(revin_direct)
-        self.residual_norm = bool(residual_norm)
-        self.loss_mode = str(loss_mode or "mse")
-        self.mae_weight = float(mae_weight)
-        self.huber_delta = float(huber_delta)
-        self.horizon_weight_strength = float(horizon_weight_strength)
-        self.aug_noise = float(aug_noise)
-        self.aug_scale = float(aug_scale)
-        self.aug_mask = float(aug_mask)
-        self._last_trend_residual = None
-
-        # 原始 iTransformer 倒置主干（与基线完全一致）
         self.input_proj = nn.Linear(seq_len, d_model)
         self.var_emb = nn.Parameter(torch.randn(1, n_channels, d_model) * 0.02)
         layer = nn.TransformerEncoderLayer(
@@ -313,152 +184,24 @@ class OptimizedITransformer(nn.Module):
             dropout=dropout, batch_first=True, activation="gelu")
         self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
         self.norm = nn.LayerNorm(d_model)
-
-        # 预测头 / 双分支残差头
-        if self.dual_head:
-            self.trend_head = nn.Linear(d_model, pred_len)
-            self.variation_head = nn.Sequential(
-                nn.Linear(d_model, head_hidden), nn.GELU(),
-                nn.Dropout(dropout), nn.Linear(head_hidden, pred_len))
-        else:
-            self.head = nn.Linear(d_model, pred_len)
-
-        # R2 自适应基准门控
-        if self.baseline_type == "adaptive":
-            self.baseline_gate = nn.Sequential(
-                nn.Linear(3 * n_channels, 64), nn.GELU(),
-                nn.Linear(64, n_channels), nn.Sigmoid())
-        # R3 预测步长缩放
-        if self.horizon_scale:
-            shape = (1, pred_len, n_channels) \
-                if self.horizon_scale_mode == "channel" else (1, pred_len, 1)
-            self.horizon_scale_param = nn.Parameter(torch.zeros(*shape))
-
-    def _window_stats(self, x):
-        mean = x.mean(dim=1, keepdim=True)
-        std = x.std(dim=1, keepdim=True, unbiased=False).clamp_min(1e-5)
-        return mean, std
-
-    def _slope(self, x):
-        B, L, C = x.shape
-        w = max(2, min(int(self.trend_window), int(L)))
-        xs = x[:, -w:, :]
-        t = torch.arange(w, device=x.device, dtype=x.dtype)
-        t = t - t.mean()
-        xm = xs.mean(dim=1, keepdim=True)
-        num = ((xs - xm) * t.view(1, w, 1)).sum(dim=1, keepdim=True)
-        den = t.square().sum().clamp_min(1e-8)
-        return num / den  # [B, 1, C]
-
-    def _trend_baseline(self, x):
-        slope = self._slope(x)
-        future_t = torch.arange(1, self.pred_len + 1,
-                                device=x.device, dtype=x.dtype).view(1, -1, 1)
-        return x[:, -1:, :] + slope * future_t  # [B, H, C]
-
-    def _baseline(self, x):
-        last = x[:, -1:, :]
-        if self.baseline_type == "last":
-            return last
-        trend = self._trend_baseline(x)
-        if self.baseline_type == "trend":
-            return trend
-        if self.baseline_type == "adaptive":
-            mean, std = self._window_stats(x)
-            slope = self._slope(x)
-            feats = torch.cat([mean.squeeze(1), std.squeeze(1),
-                               slope.squeeze(1)], dim=-1)
-            alpha = self.baseline_gate(feats).unsqueeze(1)  # [B,1,C]
-            return alpha * trend + (1.0 - alpha) * last
-        raise ValueError(f"未知 baseline_type: {self.baseline_type}")
-
-    def _residual_head(self, z):
-        if self.dual_head:
-            tr = self.trend_head(z).transpose(1, 2)
-            vr = self.variation_head(z).transpose(1, 2)
-            self._last_trend_residual = tr
-            return tr + vr
-        return self.head(z).transpose(1, 2)
+        self.head = nn.Linear(d_model, pred_len)
 
     def forward(self, x):
         # x: [B, L, C]
-        mean = std = None
-        if self.revin_direct or self.residual_norm:
-            mean, std = self._window_stats(x)
-            x_in = (x - mean) / std
-        else:
-            x_in = x
-        xt = x_in.transpose(1, 2)
-        h = self.input_proj(xt) + self.var_emb[:, :self.n_channels, :]
+        mean = x.mean(dim=1, keepdim=True)
+        std = x.std(dim=1, keepdim=True, unbiased=False).clamp_min(1e-5)
+        x_in = (x - mean) / std
+        h = self.input_proj(x_in.transpose(1, 2)) + self.var_emb[:, :x.size(2), :]
         h = self.encoder(h)
-        z = self.norm(h)
-        residual = self._residual_head(z)  # [B, H, C]
-
-        if self.revin_direct:
-            out = mean + std * residual
-            return out
-
-        if self.residual_norm:
-            residual = residual * std
-
-        if self.horizon_scale:
-            scale = 1.0 + 0.5 * torch.tanh(self.horizon_scale_param)
-            residual = scale * residual
-
-        baseline = self._baseline(x)
-        out = baseline + residual if self.residual else residual
-        return out
-
-    def training_loss(self, x, y):
-        pred = self(x)
-        if self.loss_mode == "huber":
-            loss = F.huber_loss(pred, y, delta=self.huber_delta)
-        elif self.loss_mode == "mse_mae":
-            loss = ((1.0 - self.mae_weight) * F.mse_loss(pred, y)
-                    + self.mae_weight * F.l1_loss(pred, y))
-        elif self.loss_mode == "horizon_weight":
-            H = pred.shape[1]
-            t = torch.arange(H, device=pred.device, dtype=pred.dtype)
-            w = 1.0 + self.horizon_weight_strength * (
-                1.0 - t / max(H - 1, 1))
-            w = w / w.mean()
-            loss = ((pred - y).square() * w.view(1, H, 1)).mean()
-        else:
-            loss = F.mse_loss(pred, y)
-        if (self.smooth_lambda > 0 and
-                self._last_trend_residual is not None and
-                self._last_trend_residual.shape[1] > 1):
-            tr = self._last_trend_residual
-            smooth = (tr[:, 1:, :] - tr[:, :-1, :]).square().mean()
-            loss = loss + self.smooth_lambda * smooth
-        return loss
+        out = self.head(self.norm(h)).transpose(1, 2)  # [B, H, C]
+        return mean + std * out
 
 
 def build_variant_model(model_name, dataset, n_channels, seq_len, pred_len,
                         train_X, args):
-    cfg = dict(VARIANTS[model_name])
-    kwargs = dict(BASE_CFG)
-    kwargs.update(dict(
-        n_channels=n_channels, seq_len=seq_len, pred_len=pred_len,
-        residual=cfg.get("residual", True),
-        baseline_type=cfg.get("baseline_type", "last"),
-        trend_window=cfg.get("trend_window", 60),
-        horizon_scale=cfg.get("horizon_scale", False),
-        horizon_scale_mode=cfg.get("horizon_scale_mode", "shared"),
-        dual_head=cfg.get("dual_head", False),
-        smooth_lambda=cfg.get("smooth_lambda", 0.0),
-        head_hidden=cfg.get("head_hidden", 64),
-        revin_direct=cfg.get("revin_direct", False),
-        residual_norm=cfg.get("residual_norm", False),
-        loss_mode=cfg.get("loss_mode", "mse"),
-        mae_weight=cfg.get("mae_weight", 0.3),
-        huber_delta=cfg.get("huber_delta", 1.0),
-        horizon_weight_strength=cfg.get("horizon_weight_strength", 0.5),
-        aug_noise=cfg.get("aug_noise", 0.0),
-        aug_scale=cfg.get("aug_scale", 0.0),
-        aug_mask=cfg.get("aug_mask", 0.0),
-    ))
-    return OptimizedITransformer(**kwargs)
+    if model_name != "itransformer_revin":
+        raise ValueError(f"只保留绝对基准 itransformer_revin，收到: {model_name}")
+    return RevINITransformer(n_channels, seq_len, pred_len, **BASE_CFG)
 
 
 # ----------------------------------------------------------------------
@@ -482,25 +225,8 @@ def train_one(model, Xtr, L, pred_len, gaps, args, device):
                 break
             x = x.to(device, non_blocking=True)
             y = y.to(device, non_blocking=True)
-            # R7 训练数据增强（只作用于训练 batch，不作用于验证/测试）
-            if getattr(model, "aug_scale", 0.0) > 0:
-                a = torch.empty(x.size(0), 1, 1, device=x.device).uniform_(
-                    1.0 - model.aug_scale, 1.0 + model.aug_scale)
-                x = x * a
-                y = y * a
-            if getattr(model, "aug_noise", 0.0) > 0:
-                x = x + torch.randn_like(x) * model.aug_noise
-            if getattr(model, "aug_mask", 0.0) > 0:
-                maxw = max(1, int(x.size(1) * model.aug_mask))
-                for bi in range(x.size(0)):
-                    if torch.rand(1).item() < 0.5:
-                        w = random.randint(1, maxw)
-                        st = random.randint(0, x.size(1) - w)
-                        x[bi, st:st + w, :] = x[bi, st:st + w, :].mean(
-                            dim=0, keepdim=True)
             opt.zero_grad(set_to_none=True)
-            loss_fn = getattr(model, "training_loss", None)
-            loss = loss_fn(x, y) if callable(loss_fn) else criterion(model(x), y)
+            loss = criterion(model(x), y)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
@@ -720,11 +446,11 @@ def write_summary(out_root, models, datasets, modes, H):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="离线运行以 itransformer_residual 为第二基准的进一步优化变体（不修改原有代码）")
+        description="离线运行绝对基准模型 itransformer_revin（不修改原有代码）")
     ap.add_argument("--datasets", nargs="+", default=None,
                     help="默认 7 数据集；可写 '[psm,wadi]' 或 all")
     ap.add_argument("--models", nargs="+", default=None,
-                    help="模型列表，默认全部变体；如 '[itransformer_residual,itransformer_trend20]' 或 all")
+                    help="仅支持 itransformer_revin")
     ap.add_argument("--mode", nargs="+", default=["direct"],
                     help="direct / rolling / both（默认 direct）")
     ap.add_argument("--horizon", type=int, default=60)
