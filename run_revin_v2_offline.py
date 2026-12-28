@@ -1,4 +1,4 @@
-"""RevIN baseline and seven ablations. Shared offline driver for both routes."""
+"""RevIN Dual 保留变体：revin_dual、revin_dual_hybrid_loss、revin_dual_drift_recovery。"""
 import argparse
 import csv
 import json
@@ -9,6 +9,7 @@ import traceback
 from pathlib import Path
 
 
+import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -16,112 +17,41 @@ from torch.utils.data import DataLoader
 from run_itransformer_revin_opt_offline import (
     D, M, R, FORE, BASE_CFG, RevINOptimizedITransformer, build_static_adj,
     eval_metrics, out_path, parse_list_args, parse_modes, effective_max_windows,
+    validation_mae,
 )
 
 
 class Variant(RevINOptimizedITransformer):
     def __init__(self, channels, length, horizon, train, method, output_mode):
-        # The longest scale consumes 4L rows. Keep the original projection for L.
-        L = length // 4 if method == "multiscale" else length
-        super().__init__(channels, L, horizon, output_mode=output_mode, **BASE_CFG)
+        super().__init__(channels, length, horizon, output_mode=output_mode, **BASE_CFG)
         self.method = method
-        d = self.d_model
-        if method == "mstcn":
-            self.filters = nn.ModuleList(
-                nn.Conv1d(channels, channels, k, padding=k//2, groups=channels)
-                for k in (3, 7, 15))
-            self.mix = nn.Parameter(torch.zeros(3))
-            self.gain = nn.Parameter(torch.tensor(0.1))
-            self.drop = nn.Dropout(0.1)
-        elif method == "multiscale":
-            self.medium = nn.Linear(2*L, d)
-            self.long_proj = nn.Linear(4*L, d)
-            self.mix = nn.Parameter(torch.zeros(3))
-        elif method == "freq":
-            self.spectrum = nn.Linear(2*(L//2+1), d)
-            self.gain = nn.Parameter(torch.tensor(0.1))
-        elif method == "graph":
-            self.register_buffer("adj", build_static_adj(train, channels, topk=5))
-            self.q = nn.Linear(d, 32)
-            self.k = nn.Linear(d, 32)
-            self.v = nn.Linear(d, d)
-            self.gain = nn.Parameter(torch.tensor(0.1))
-        elif method == "local_global":
-            self.local = nn.Sequential(
-                nn.Conv1d(channels, channels, 5, padding=2, groups=channels),
-                nn.GELU(), nn.Linear(L, d), nn.LayerNorm(d))
-            if output_mode == "direct":
-                self.local_output = nn.Linear(d, horizon)
-                self.local_mix = nn.Linear(2*d, 1)
-        elif method == "hgate":
-            self.dual_gate = nn.Sequential(nn.Linear(d+3, 64), nn.GELU(),
-                                           nn.Linear(64, horizon), nn.Sigmoid())
 
     def forward(self, x):
-        m = self.method
-        if m in ("delta", "hybrid_loss"):
-            return super().forward(x)
-        L = self.seq_len
-        xn, mean, std = self._rev_in(x[:, -L:])
-        xt = xn.transpose(1, 2)
-        if m == "mstcn":
-            weights = self.mix.softmax(0)
-            out = sum(w * F.gelu(conv(xt)) for w, conv in zip(weights, self.filters))
-            xt = xt + self.gain * self.drop(out)
-        h = self.input_proj(xt)
-        if m == "multiscale":
-            # Each context has its own scale, output uses recent L statistics.
-            mid = self._rev_in(x[:, -2*L:])[0].transpose(1, 2)
-            long = self._rev_in(x)[0].transpose(1, 2)
-            a, b, c = self.mix.softmax(0)
-            h = a*h + b*self.medium(mid) + c*self.long_proj(long)
-        elif m == "freq":
-            spectrum = torch.fft.rfft(xt.contiguous(), norm="ortho")
-            h = h + self.gain*self.spectrum(torch.view_as_real(spectrum).flatten(-2))
-        h = h + self.var_emb
-        if m == "graph":
-            scores = self.q(h) @ self.k(h).transpose(1, 2) / math.sqrt(32)
-            adj = 0.5*(self.adj + scores.softmax(-1))
-            h = h + self.gain*(adj @ self.v(h))
-        z = self.norm(self.encoder(h))
-        local = self.local(xt) if m == "local_global" else z
-        last = x[:, -1:, :]
-        if self.output_mode == "direct":
-            direct = mean + std*self.head(z).transpose(1, 2)
-            if m != "local_global":
-                return direct
-            # Single-head baseline adds a local correction without a last-value anchor.
-            weight = self.local_mix(torch.cat((z, local), -1)).sigmoid()
-            return direct + std*(weight*self.local_output(local)).transpose(1, 2)
-        direct = mean + std*self.direct_head(z).transpose(1, 2)
-        residual = last + std*self.residual_head(local).transpose(1, 2)
-        stats = (last[:, 0], mean[:, 0], std[:, 0])
-        if m == "hgate":
-            gate = self.dual_gate(torch.cat((z, torch.stack(stats, -1)), -1)).transpose(1, 2)
-        else:
-            gate = self.dual_gate(torch.cat(stats, -1)).unsqueeze(1)
-        return gate*direct + (1-gate)*residual
+        return super().forward(x)
 
     def training_loss(self, x, y):
         pred = self(x)
         mse = F.mse_loss(pred, y)
-        if self.method not in ("delta", "hybrid_loss"):
+        if self.method != "hybrid_loss":
             return mse
-        error = F.pad(pred-y, (0, 0, 1, 0))
+        error = F.pad(pred - y, (0, 0, 1, 0))
         diff = error.diff(dim=1).abs().mean()
-        if self.method == "delta":
-            return mse + 0.1*diff
-        return 0.6*mse + 0.3*F.l1_loss(pred, y) + 0.1*diff
+        return 0.6 * mse + 0.3 * F.l1_loss(pred, y) + 0.1 * diff
+
+
+DRIFT = "revin_dual_drift_recovery"
 
 
 def build_variant_model(model_name, dataset, n_channels, seq_len, pred_len, train_X, args):
-    config = VARIANTS[model_name]
+    config = VARIANTS[model_name].copy()
+    config.pop("recovery", None)  # Applied only after selecting the Hybrid checkpoint.
     if "method" not in config:
         return RevINOptimizedITransformer(n_channels, seq_len, pred_len, **BASE_CFG, **config)
     return Variant(n_channels, seq_len, pred_len, train_X, **config)
 
 
-def train_one(model, Xtr, L, pred_len, gaps, args, device):
+def train_one(model, Xtr, L, pred_len, gaps, args, device,
+              Xval=None, gaps_val=None):
     ds = M.WindowDS(Xtr, L, pred_len, gap_positions=gaps.get("train"))
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=True,
                         num_workers=0, drop_last=False)
@@ -131,6 +61,15 @@ def train_one(model, Xtr, L, pred_len, gaps, args, device):
     criterion = nn.MSELoss()
     t0 = time.time()
     last = float("nan")
+    patience = int(getattr(args, "early_stop_patience", 0) or 0)
+    min_delta = float(getattr(args, "early_stop_min_delta", 0.0) or 0.0)
+    val_windows = int(getattr(args, "early_stop_val_windows", 5000) or 5000)
+    best_val = float("inf")
+    best_state = None
+    best_epoch = 0
+    bad_epochs = 0
+    stopped_epoch = 0
+    early_stopped = False
     for epoch in range(args.epochs):
         model.train()
         total, seen = 0.0, 0
@@ -149,9 +88,39 @@ def train_one(model, Xtr, L, pred_len, gaps, args, device):
             seen += x.size(0)
         sched.step()
         last = total / max(seen, 1)
-        print(f"  [{args._model_name}] epoch {epoch + 1}/{args.epochs} "
-              f"loss={last:.6f}", flush=True)
-    return time.time() - t0, last
+        msg = f"  [{args._model_name}] epoch {epoch + 1}/{args.epochs} loss={last:.6f}"
+        if Xval is not None and patience > 0:
+            val_mae = validation_mae(model, Xval, L, pred_len, gaps_val,
+                                     device, max_windows=val_windows)
+            msg += f" val_MAE={val_mae:.6g}"
+            if val_mae < best_val - min_delta:
+                best_val = val_mae
+                best_epoch = epoch + 1
+                bad_epochs = 0
+                best_state = {k: v.detach().cpu().clone()
+                              for k, v in model.state_dict().items()}
+            else:
+                bad_epochs += 1
+            if bad_epochs >= patience:
+                early_stopped = True
+                stopped_epoch = epoch + 1
+                msg += f" [early stop: no improve {patience} epochs]"
+                print(msg, flush=True)
+                break
+        print(msg, flush=True)
+    if best_state is not None:
+        model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
+        model.eval()
+    else:
+        stopped_epoch = epoch + 1 if 'epoch' in locals() else 0
+    info = {
+        "enabled": bool(patience > 0 and Xval is not None),
+        "patience": patience, "min_delta": min_delta,
+        "best_val_mae": float(best_val) if best_val < float("inf") else None,
+        "best_epoch": int(best_epoch), "stopped_epoch": int(stopped_epoch),
+        "early_stopped": bool(early_stopped),
+    }
+    return time.time() - t0, last, info
 
 
 class RecentContext(nn.Module):
@@ -172,7 +141,12 @@ def run_task(mode, model_name, dataset, args, device):
     gaps = b.get("gaps") or {"train": [], "val": [], "test": []}
     if len(b["train_X"]) <= L + (H if mode == "direct" else 1):
         raise RuntimeError(f"{dataset}: too few train rows for L={L}, mode={mode}")
-    if not args.no_input_clip:
+    if model_name == DRIFT:
+        from drift_recovery import DriftRecovery
+        lo, hi = np.quantile(b["train_X"], [0.001, 0.999], axis=0)
+        Xtr_c = np.clip(b["train_X"], lo, hi)
+        Xv_c = np.clip(b["val_X"], lo, hi)
+    elif not args.no_input_clip:
         Xtr_c, Xv_c, Xt_c = D.clip_train(b["train_X"], b["val_X"], b["test_X"])
     else:
         Xtr_c, Xv_c, Xt_c = b["train_X"], b["val_X"], b["test_X"]
@@ -181,7 +155,13 @@ def run_task(mode, model_name, dataset, args, device):
     t0 = time.time()
     model = build_variant_model(model_name, dataset, Xtr_c.shape[1], L,
                                 pred_len, Xtr_c, args).to(device)
-    train_s, last_loss = train_one(model, Xtr_c, L, pred_len, gaps, args, device)
+    train_s, last_loss, early_info = train_one(model, Xtr_c, L, pred_len, gaps, args, device,
+                                                        Xval=Xv_c, gaps_val=gaps.get("val"))
+    if model_name == DRIFT:
+        # Keep training and early stopping identical to Hybrid. Final inference
+        # must see the original history so it can recover sustained excess.
+        model = DriftRecovery(model, lo, hi, **VARIANTS[DRIFT]["recovery"]).to(device).eval()
+        Xv_c, Xt_c = b["val_X"], b["test_X"]
     params, size_bytes = M.param_stats(model)
     lat_med, lat_p95 = M.latency_ms(model, model_name, Xtr_c.shape[1], L,
                                     pred_len, device)
@@ -214,6 +194,7 @@ def run_task(mode, model_name, dataset, args, device):
         "training": {
             "train_time_s": float(train_s), "last_train_loss": float(last_loss),
             "params": int(params), "size_bytes": int(size_bytes),
+            "early_stopping": early_info,
         },
         "latency": {"batch_size": 1, "median_ms": float(lat_med),
                     "p95_ms": float(lat_p95), "device": str(device),
@@ -273,16 +254,16 @@ def main(dual=False):
     global VARIANTS
     prefix = "revin_dual" if dual else "revin"
     base = prefix if dual else "itransformer_revin"
-    methods = ["mstcn", "multiscale", "delta", "local_global", "graph", "hybrid_loss", "freq"]
-    if dual:
-        methods.append("hgate")
+    methods = ["hybrid_loss"] if dual else []
     VARIANTS = {base: dict(output_mode="dual" if dual else "direct")}
     for method in methods:
         VARIANTS[prefix + "_" + method] = dict(VARIANTS[base], method=method)
+    if dual:
+        VARIANTS[DRIFT] = dict(VARIANTS["revin_dual_hybrid_loss"])
     ALL_MODELS = list(VARIANTS)
     DEFAULT_DATASETS = ["mianyang", "psm", "swat", "wadi", "wuhan"]
     ap = argparse.ArgumentParser(
-        description="离线运行 itransformer_revin 的进一步优化变体（不修改原有代码）")
+        description="离线运行保留的 RevIN Dual 模型（revin_dual / revin_dual_hybrid_loss / revin_dual_drift_recovery）")
     ap.add_argument("--datasets", nargs="+", default=None,
                     help="默认 5 数据集；可写 '[psm,wadi]' 或 all")
     ap.add_argument("--models", nargs="+", default=None,
@@ -292,6 +273,12 @@ def main(dual=False):
     ap.add_argument("--horizon", type=int, default=60)
     ap.add_argument("--seq-len", type=int, default=60)
     ap.add_argument("--epochs", type=int, default=5)
+    ap.add_argument("--early-stop-patience", type=int, default=15,
+                    help="验证集连续多少 epoch 无提升后早停；0 表示关闭")
+    ap.add_argument("--early-stop-min-delta", type=float, default=1e-4,
+                    help="验证集 MAE 最小绝对改善量")
+    ap.add_argument("--early-stop-val-windows", type=int, default=5000,
+                    help="每轮早停验证最多使用的验证窗口数")
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--max-batches", type=int, default=800)
     ap.add_argument("--lr", type=float, default=1e-4)
@@ -304,13 +291,28 @@ def main(dual=False):
     ap.add_argument("--out-root", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--list-only", action="store_true")
+    if dual:
+        ap.add_argument("--drift-window", type=int, default=15)
+        ap.add_argument("--drift-strength", type=float, default=1.0)
     args = ap.parse_args()
 
     args.models = parse_list_args(args.models, ALL_MODELS, ALL_MODELS, "models")
+    if DRIFT in args.models:
+        if args.no_input_clip:
+            if args.models == [DRIFT] or args.models != ALL_MODELS:
+                ap.error("Drift recovery requires input clipping")
+            args.models.remove(DRIFT)
+            print("[skip] Drift recovery requires input clipping")
+        elif not (1 <= args.drift_window <= args.seq_len and args.drift_window % 2
+                  and 0 <= args.drift_strength <= 1):
+            ap.error("Use an odd drift window in [1, seq_len] and strength in [0, 1]")
+        else:
+            VARIANTS[DRIFT]["recovery"] = dict(window=args.drift_window, strength=args.drift_strength)
     args.datasets = parse_list_args(args.datasets, DEFAULT_DATASETS, DEFAULT_DATASETS, "datasets")
     modes = parse_modes(args.mode)
+    suffix = "_drift" if args.models == [DRIFT] else ""
     args.out_root = Path(args.out_root or FORE / (
-        f"results_{prefix}_v2_L{args.seq_len}_H{args.horizon}_E{args.epochs}_seed{args.seed}"))
+        f"results_{prefix}_v2_L{args.seq_len}_H{args.horizon}_E{args.epochs}_seed{args.seed}{suffix}"))
     if min(args.epochs, args.batch_size, args.max_batches, args.horizon, args.seq_len) < 1:
         ap.error("training parameters must be positive")
 

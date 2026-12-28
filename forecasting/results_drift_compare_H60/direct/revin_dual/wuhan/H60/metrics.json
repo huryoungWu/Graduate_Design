@@ -1,0 +1,140 @@
+{
+  "schema_version": "forecasting/1",
+  "package": "forecasting",
+  "model": "revin_dual",
+  "dataset": "wuhan",
+  "horizon": 60,
+  "mode": "direct",
+  "status": "ok",
+  "dataset_meta": {
+    "n_features": 115,
+    "n_train": 2125702,
+    "n_val": 182203,
+    "n_test": 728813,
+    "sampling_seconds": 1,
+    "split_idx": 2125702,
+    "val_end": 2307905
+  },
+  "config": {
+    "eval_context": 240,
+    "seq_len": 60,
+    "pred_len": 60,
+    "mode": "direct",
+    "epochs": 5,
+    "batch_size": 256,
+    "max_batches": 800,
+    "lr": 0.0001,
+    "seed": 42,
+    "grad_clip": 1.0,
+    "input_clip": true,
+    "eval_max_windows": 5000,
+    "device": "cuda",
+    "variant_config": {
+      "output_mode": "dual"
+    }
+  },
+  "eval_windows": {
+    "val": 5000,
+    "test": 5000
+  },
+  "training": {
+    "train_time_s": 276.7240641117096,
+    "last_train_loss": 0.007469016508839559,
+    "params": 465323,
+    "size_bytes": 1861292,
+    "early_stopping": {
+      "enabled": true,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "best_val_mae": 0.023818633021442305,
+      "best_epoch": 3,
+      "stopped_epoch": 0,
+      "early_stopped": false
+    }
+  },
+  "latency": {
+    "batch_size": 1,
+    "median_ms": 1.1082501150667667,
+    "p95_ms": 3.0736149754375104,
+    "device": "cuda",
+    "warmup": 20,
+    "repeats": 200,
+    "note": "H-step direct forward latency"
+  },
+  "metrics": {
+    "val": {
+      "mape": 1042.2272909145897,
+      "p95_ape": 2622.138333627815,
+      "er5_pct": 9.922646753753721,
+      "retained_ratio": 0.8856701219512195,
+      "valid_channels": 82,
+      "excluded_channels": 33,
+      "excluded_integral_channels": 16,
+      "n_evaluated_channels": 99,
+      "mape_pooled": 1176.55622570962,
+      "p95_ape_pooled": 2738.553955078125,
+      "er5_pct_pooled": 11.022249699770303,
+      "mape_floor": 2.835513266479615,
+      "p95_ape_floor": 1.3757826089859009,
+      "er5_pct_floor": 1.8063501683501686,
+      "mae": 8.427215959946047,
+      "rmse": 39.71752520656139,
+      "mae_all_channels": 6.996103047435401,
+      "rmse_all_channels": 33.22605663770713,
+      "mae_pooled": 6.996103047435401,
+      "rmse_pooled": 222.20154057351382,
+      "n_points": 300000,
+      "n_channels": 115,
+      "n_valid_channels": 82
+    },
+    "test": {
+      "mape": 0.6158651586212599,
+      "p95_ape": 1.136524087340898,
+      "er5_pct": 0.6670490177667174,
+      "retained_ratio": 0.7237935580524344,
+      "valid_channels": 89,
+      "excluded_channels": 26,
+      "excluded_integral_channels": 16,
+      "n_evaluated_channels": 99,
+      "mape_pooled": 0.4918321276405486,
+      "p95_ape_pooled": 1.335880994796753,
+      "er5_pct_pooled": 0.6209014841072484,
+      "mape_floor": 4.213103458441451,
+      "p95_ape_floor": 1.4686006307601929,
+      "er5_pct_floor": 1.6926666666666665,
+      "mae": 6.739283013622436,
+      "rmse": 40.90448651073889,
+      "mae_all_channels": 6.069395535428181,
+      "rmse_all_channels": 36.95463333206564,
+      "mae_pooled": 6.069395535428182,
+      "rmse_pooled": 242.48741916246212,
+      "n_points": 300000,
+      "n_channels": 115,
+      "n_valid_channels": 89
+    },
+    "robustness": {
+      "noise_0.01": {
+        "mae": 9.609695940759627,
+        "delta_mae": 2.870412927137191,
+        "rel_mae": 0.4259225976020131
+      },
+      "noise_0.05": {
+        "mae": 22.354436690840025,
+        "delta_mae": 15.615153677217588,
+        "rel_mae": 2.317034860482032
+      },
+      "missing_0.05": {
+        "mae": 51.714254219286,
+        "delta_mae": 44.974971205663564,
+        "rel_mae": 6.673554310562934
+      },
+      "missing_0.10": {
+        "mae": 88.22950367438449,
+        "delta_mae": 81.49022066076205,
+        "rel_mae": 12.09182349161505
+      }
+    }
+  },
+  "files": {},
+  "elapsed_s": 301.81386065483093
+}

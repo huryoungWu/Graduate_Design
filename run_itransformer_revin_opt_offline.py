@@ -1,30 +1,12 @@
 # -*- coding: utf-8 -*-
-"""离线运行：基于 itransformer_revin 绝对基准的进一步优化变体。
+"""离线运行：保留的 RevIN 模型（itransformer_revin、revin_dual）。
 
-依据《基于 iTransformer RevIN 的进一步优化实施方案.md》实现：
-  基线  itransformer_revin       经典 iTransformer + 窗口级 mean/std RevIN
-  E01   revin_affine              可学习 Gamma/Beta 仿射 RevIN
-  E02   revin_weighted            指数加权窗口均值/方差 RevIN
-  E03   revin_robust              Median + IQR 鲁棒 RevIN
-  E05   revin_scale_recovery      动态未来尺度恢复
-  E06   revin_last                RevIN + 最后值残差基准
-  E07   revin_trend_residual      RevIN + 线性趋势残差基准
-  E08   revin_adaptive            RevIN + Last/Trend 自适应门控残差基准
-  E09   revin_dual                RevIN + Direct/Last 双头自适应融合
-  E10   revin_horizon             RevIN + 预测步长缩放
-  E11   revin_mlp_head            RevIN + MLP 预测头
-  E13   revin_stats               历史统计特征增强
-  E14   revin_diff                一阶差分输入分支
-  E16   revin_conv                时间卷积前端
-  E18   revin_layer2              Encoder 3→2 层
-  E20   revin_d64                 d_model 128→64, nhead 4
-  E21   revin_ffn128              FFN 256→128
-  E22   revin_huber               Huber Loss
-  E23   revin_mse_mae             0.7 MSE + 0.3 MAE
-  E24   revin_horizon_loss        短期步长加权 MSE
+仅保留：
+  - itransformer_revin：经典 iTransformer + 窗口级 RevIN 直接预测；
+  - revin_dual：共享 Encoder + Direct/Last-Residual 双预测头 + 自适应门控。
 
-默认输出：forecasting/results_itransformer_revin_opt_H60/{direct|rolling}/<model>/<dataset>/H60/metrics.json
-支持断点续跑；已有 metrics.json 自动跳过，加 --force 强制重跑。
+默认输出到 forecasting/results_itransformer_revin_opt_H60/...
+支持断点续跑；已有 metrics.json 会自动跳过，加 --force 强制重跑。
 """
 from __future__ import annotations
 
@@ -58,74 +40,17 @@ DEFAULT_DATASETS = ["leakdb_hanoi1000", "leakdb_net1", "mianyang", "psm",
 ALL_DATASETS = ["batadal", "leakdb_hanoi1000", "leakdb_hanoi500",
                 "leakdb_net1", "mianyang", "psm", "sml_machine-1-1",
                 "sml_machine-1-2", "sml_machine-2-1", "swat", "wadi", "wuhan"]
-ALL_MODELS = [
-    "itransformer_revin",
-    "revin_affine",
-    "revin_weighted",
-    "revin_robust",
-    "revin_scale_recovery",
-    "revin_last",
-    "revin_trend_residual",
-    "revin_adaptive",
-    "revin_dual",
-    "revin_horizon",
-    "revin_mlp_head",
-    "revin_stats",
-    "revin_diff",
-    "revin_conv",
-    "revin_layer2",
-    "revin_d64",
-    "revin_ffn128",
-    "revin_huber",
-    "revin_mse_mae",
-    "revin_horizon_loss",
-]
+ALL_MODELS = ["itransformer_revin", "revin_dual"]
 ALIASES = {
     "baseline": "itransformer_revin",
     "revin": "itransformer_revin",
-    "affine": "revin_affine",
-    "weighted": "revin_weighted",
-    "robust": "revin_robust",
-    "scale_recovery": "revin_scale_recovery",
-    "last": "revin_last",
-    "trend_residual": "revin_trend_residual",
-    "adaptive": "revin_adaptive",
     "dual": "revin_dual",
-    "horizon": "revin_horizon",
-    "mlp_head": "revin_mlp_head",
-    "stats": "revin_stats",
-    "diff": "revin_diff",
-    "conv": "revin_conv",
-    "layer2": "revin_layer2",
-    "d64": "revin_d64",
-    "ffn128": "revin_ffn128",
-    "huber": "revin_huber",
-    "mse_mae": "revin_mse_mae",
-    "horizon_loss": "revin_horizon_loss",
 }
 BASE_CFG = dict(d_model=128, nhead=8, num_layers=3, dim_ff=256, dropout=0.1)
 
 VARIANTS = {
     "itransformer_revin": {},
-    "revin_affine": {"affine": True},
-    "revin_weighted": {"revin_mode": "weighted", "weighted_lambda": 0.05},
-    "revin_robust": {"revin_mode": "robust"},
-    "revin_scale_recovery": {"scale_recovery": True},
-    "revin_last": {"output_mode": "last"},
-    "revin_trend_residual": {"output_mode": "trend", "trend_window": 60},
-    "revin_adaptive": {"output_mode": "adaptive", "trend_window": 60},
     "revin_dual": {"output_mode": "dual"},
-    "revin_horizon": {"horizon_scale": True},
-    "revin_mlp_head": {"head_type": "mlp", "head_hidden": 128},
-    "revin_stats": {"use_stats": True},
-    "revin_diff": {"use_diff": True},
-    "revin_conv": {"conv_frontend": True},
-    "revin_layer2": {"num_layers": 2},
-    "revin_d64": {"d_model": 64, "nhead": 4},
-    "revin_ffn128": {"dim_ff": 128},
-    "revin_huber": {"loss_mode": "huber"},
-    "revin_mse_mae": {"loss_mode": "mse_mae", "mae_weight": 0.3},
-    "revin_horizon_loss": {"loss_mode": "horizon_weight"},
 }
 
 
@@ -471,7 +396,38 @@ def build_variant_model(model_name, dataset, n_channels, seq_len, pred_len,
 # ----------------------------------------------------------------------
 # 训练 / 评估（协议与现有 run_horizon_sweep.py 一致）
 # ----------------------------------------------------------------------
-def train_one(model, Xtr, L, pred_len, gaps, args, device):
+@torch.inference_mode()
+def validation_mae(model, Xval, L, pred_len, gaps_val, device,
+                   max_windows=5000, batch_size=1024):
+    """在验证集窗口上计算归一化空间 MAE，用于早停（不使用测试集）。"""
+    span = int(L) + int(pred_len)
+    starts = M._valid_window_starts(len(Xval), span, gaps_val)
+    n = int(len(starts))
+    if n <= 0:
+        return float("inf")
+    v = np.lib.stride_tricks.sliding_window_view(Xval, span, axis=0)
+    if max_windows is not None and n > int(max_windows):
+        pick = np.unique(np.linspace(0, n - 1, int(max_windows)).astype(np.int64))
+        idx = starts[pick]
+    else:
+        idx = starts
+    model.eval()
+    total = 0.0
+    count = 0
+    for s in range(0, len(idx), int(batch_size)):
+        pos = idx[s:s + int(batch_size)]
+        xw = v[pos, :, :int(L)].transpose(0, 2, 1)
+        yw = v[pos, :, int(L):].transpose(0, 2, 1)
+        x = torch.from_numpy(np.ascontiguousarray(xw)).float().to(device)
+        out = model(x)
+        diff = out.cpu().numpy().astype(np.float64) - yw.astype(np.float64)
+        total += float(np.abs(diff).sum())
+        count += int(diff.size)
+    return total / max(count, 1)
+
+
+def train_one(model, Xtr, L, pred_len, gaps, args, device,
+              Xval=None, gaps_val=None):
     ds = M.WindowDS(Xtr, L, pred_len, gap_positions=gaps.get("train"))
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=True,
                         num_workers=0, drop_last=False)
@@ -481,6 +437,15 @@ def train_one(model, Xtr, L, pred_len, gaps, args, device):
     criterion = nn.MSELoss()
     t0 = time.time()
     last = float("nan")
+    patience = int(getattr(args, "early_stop_patience", 0) or 0)
+    min_delta = float(getattr(args, "early_stop_min_delta", 0.0) or 0.0)
+    val_windows = int(getattr(args, "early_stop_val_windows", 5000) or 5000)
+    best_val = float("inf")
+    best_state = None
+    best_epoch = 0
+    bad_epochs = 0
+    stopped_epoch = 0
+    early_stopped = False
     for epoch in range(args.epochs):
         model.train()
         total, seen = 0.0, 0
@@ -499,9 +464,39 @@ def train_one(model, Xtr, L, pred_len, gaps, args, device):
             seen += x.size(0)
         sched.step()
         last = total / max(seen, 1)
-        print(f"  [{args._model_name}] epoch {epoch + 1}/{args.epochs} "
-              f"MSE={last:.6f}", flush=True)
-    return time.time() - t0, last
+        msg = f"  [{args._model_name}] epoch {epoch + 1}/{args.epochs} MSE={last:.6f}"
+        if Xval is not None and patience > 0:
+            val_mae = validation_mae(model, Xval, L, pred_len, gaps_val,
+                                     device, max_windows=val_windows)
+            msg += f" val_MAE={val_mae:.6g}"
+            if val_mae < best_val - min_delta:
+                best_val = val_mae
+                best_epoch = epoch + 1
+                bad_epochs = 0
+                best_state = {k: v.detach().cpu().clone()
+                              for k, v in model.state_dict().items()}
+            else:
+                bad_epochs += 1
+            if bad_epochs >= patience:
+                early_stopped = True
+                stopped_epoch = epoch + 1
+                msg += f" [early stop: no improve {patience} epochs]"
+                print(msg, flush=True)
+                break
+        print(msg, flush=True)
+    if best_state is not None:
+        model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
+        model.eval()
+    else:
+        stopped_epoch = epoch + 1 if 'epoch' in locals() else 0
+    info = {
+        "enabled": bool(patience > 0 and Xval is not None),
+        "patience": patience, "min_delta": min_delta,
+        "best_val_mae": float(best_val) if best_val < float("inf") else None,
+        "best_epoch": int(best_epoch), "stopped_epoch": int(stopped_epoch),
+        "early_stopped": bool(early_stopped),
+    }
+    return time.time() - t0, last, info
 
 
 @torch.inference_mode()
@@ -622,7 +617,8 @@ def run_task(mode, model_name, dataset, args, device):
     t0 = time.time()
     model = build_variant_model(model_name, dataset, Xtr_c.shape[1], L,
                                 pred_len, Xtr_c, args).to(device)
-    train_s, last_loss = train_one(model, Xtr_c, L, pred_len, gaps, args, device)
+    train_s, last_loss, early_info = train_one(model, Xtr_c, L, pred_len, gaps, args, device,
+                                                        Xval=Xv_c, gaps_val=gaps.get("val"))
     params, size_bytes = M.param_stats(model)
     lat_med, lat_p95 = M.latency_ms(model, model_name, Xtr_c.shape[1], L,
                                     pred_len, device)
@@ -654,6 +650,7 @@ def run_task(mode, model_name, dataset, args, device):
         "training": {
             "train_time_s": float(train_s), "last_train_mse": float(last_loss),
             "params": int(params), "size_bytes": int(size_bytes),
+            "early_stopping": early_info,
         },
         "latency": {"batch_size": 1, "median_ms": float(lat_med),
                     "p95_ms": float(lat_p95), "device": str(device),
@@ -715,12 +712,18 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=None,
                     help="默认 7 数据集；可写 '[psm,wadi]' 或 all")
     ap.add_argument("--models", nargs="+", default=None,
-                    help="模型列表，如 '[itransformer_revin,revin_affine,revin_trend_residual,revin_layer2]' 或 all")
+                    help="模型列表，仅支持 itransformer_revin / revin_dual 或 all")
     ap.add_argument("--mode", nargs="+", default=["direct"],
                     help="direct / rolling / both（默认 direct）")
     ap.add_argument("--horizon", type=int, default=60)
     ap.add_argument("--seq-len", type=int, default=60)
     ap.add_argument("--epochs", type=int, default=10)
+    ap.add_argument("--early-stop-patience", type=int, default=15,
+                    help="验证集连续多少 epoch 无提升后早停；0 表示关闭")
+    ap.add_argument("--early-stop-min-delta", type=float, default=1e-4,
+                    help="验证集 MAE 最小绝对改善量")
+    ap.add_argument("--early-stop-val-windows", type=int, default=5000,
+                    help="每轮早停验证最多使用的验证窗口数")
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--max-batches", type=int, default=800)
     ap.add_argument("--lr", type=float, default=1e-4)
