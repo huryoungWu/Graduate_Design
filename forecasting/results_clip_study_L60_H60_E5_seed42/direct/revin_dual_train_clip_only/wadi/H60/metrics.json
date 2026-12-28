@@ -1,0 +1,146 @@
+{
+  "schema_version": "forecasting/1",
+  "package": "forecasting",
+  "model": "revin_dual_train_clip_only",
+  "dataset": "wadi",
+  "horizon": 60,
+  "mode": "direct",
+  "status": "ok",
+  "dataset_meta": {
+    "n_features": 93,
+    "n_train": 784571,
+    "n_val": 34560,
+    "n_test": 138241,
+    "sampling_seconds": 1,
+    "split_idx": 784571,
+    "val_end": 819131
+  },
+  "config": {
+    "eval_context": 240,
+    "seq_len": 60,
+    "pred_len": 60,
+    "mode": "direct",
+    "epochs": 5,
+    "batch_size": 256,
+    "max_batches": 800,
+    "lr": 0.0001,
+    "seed": 42,
+    "grad_clip": 1.0,
+    "input_clip": false,
+    "eval_max_windows": 5000,
+    "device": "cuda",
+    "variant_config": {
+      "output_mode": "dual",
+      "method": "hybrid_loss"
+    },
+    "train_clip": true,
+    "shared_checkpoint": true,
+    "perturb_before_clip": true
+  },
+  "eval_windows": {
+    "val": 5000,
+    "test": 5000
+  },
+  "training": {
+    "train_time_s": 0.0,
+    "last_train_loss": 0.14672420436516403,
+    "params": 456853,
+    "size_bytes": 1827412,
+    "early_stopping": {
+      "enabled": true,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "best_val_mae": 0.06423151546778494,
+      "best_epoch": 4,
+      "stopped_epoch": 0,
+      "early_stopped": false
+    }
+  },
+  "latency": {
+    "batch_size": 1,
+    "median_ms": 1.6106499824672937,
+    "p95_ms": 2.501415030565111,
+    "device": "cuda",
+    "warmup": 20,
+    "repeats": 200,
+    "note": "H-step direct forward latency"
+  },
+  "metrics": {
+    "val": {
+      "mape": 6.174332934305804,
+      "p95_ape": 23.741764749184973,
+      "er5_pct": 8.261418011385473,
+      "retained_ratio": 0.9479047619047618,
+      "valid_channels": 77,
+      "excluded_channels": 16,
+      "excluded_integral_channels": 0,
+      "n_evaluated_channels": 93,
+      "mape_pooled": 5.87540791651922,
+      "p95_ape_pooled": 11.84338092803955,
+      "er5_pct_pooled": 7.908880830813916,
+      "mape_floor": 69.59236815147501,
+      "p95_ape_floor": 9.553028106689453,
+      "er5_pct_floor": 6.92379211469534,
+      "mae": 5.116125510887095,
+      "rmse": 9.101122193568642,
+      "mae_all_channels": 4.2421336859846,
+      "rmse_all_channels": 7.578489910532789,
+      "mae_pooled": 4.242133685984601,
+      "rmse_pooled": 58.44094414062864,
+      "n_points": 300000,
+      "n_channels": 93,
+      "n_valid_channels": 77
+    },
+    "test": {
+      "mape": 8.168234703503932,
+      "p95_ape": 27.30130922238121,
+      "er5_pct": 8.964081802392847,
+      "retained_ratio": 0.922192380952381,
+      "valid_channels": 77,
+      "excluded_channels": 16,
+      "excluded_integral_channels": 0,
+      "n_evaluated_channels": 93,
+      "mape_pooled": 7.546777191572167,
+      "p95_ape_pooled": 14.788097381591797,
+      "er5_pct_pooled": 7.919247019290188,
+      "mape_floor": 92.9933043647707,
+      "p95_ape_floor": 11.558427810668945,
+      "er5_pct_floor": 6.9306917562724015,
+      "mae": 7.865871999193562,
+      "rmse": 12.383333503342909,
+      "mae_all_channels": 6.521734781229885,
+      "rmse_all_channels": 10.307071569862897,
+      "mae_pooled": 6.521734781229885,
+      "rmse_pooled": 76.1530754494264,
+      "n_points": 300000,
+      "n_channels": 93,
+      "n_valid_channels": 77
+    },
+    "robustness": {
+      "noise_0.01": {
+        "mae": 8.117380285392915,
+        "delta_mae": 0.2515082861993534,
+        "rel_mae": 0.03197462229554955
+      },
+      "noise_0.05": {
+        "mae": 8.995775267321152,
+        "delta_mae": 1.12990326812759,
+        "rel_mae": 0.14364628209605138
+      },
+      "missing_0.05": {
+        "mae": 9.256493690465902,
+        "delta_mae": 1.3906216912723401,
+        "rel_mae": 0.17679180279248274
+      },
+      "missing_0.10": {
+        "mae": 10.389828870216464,
+        "delta_mae": 2.523956871022902,
+        "rel_mae": 0.3208743889147532
+      }
+    }
+  },
+  "files": {
+    "checkpoint": "C:\\Users\\ASUS\\Documents\\GraduateDesign_Processed_Dataset\\forecasting\\results_clip_study_L60_H60_E5_seed42\\direct\\weights\\wadi\\clipped.pt"
+  },
+  "elapsed_s": 18.940385580062866
+}

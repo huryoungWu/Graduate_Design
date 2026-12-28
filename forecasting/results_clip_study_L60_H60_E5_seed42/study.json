@@ -1,0 +1,26 @@
+{
+  "models": [
+    "revin_dual_hybrid_loss",
+    "revin_dual_train_clip_only",
+    "revin_dual_drift_recovery",
+    "revin_dual_no_clip"
+  ],
+  "horizon": 60,
+  "seq_len": 60,
+  "epochs": 5,
+  "early_stop_patience": 15,
+  "early_stop_min_delta": 0.0001,
+  "early_stop_val_windows": 5000,
+  "batch_size": 256,
+  "max_batches": 800,
+  "lr": 0.0001,
+  "seed": 42,
+  "device": "auto",
+  "eval_max_windows": null,
+  "no_input_clip": false,
+  "no_robustness": false,
+  "list_only": false,
+  "drift_window": 15,
+  "drift_strength": 1.0,
+  "clip_study": true
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": "forecasting/1",
+  "package": "forecasting",
+  "model": "revin_dual_no_clip",
+  "dataset": "mianyang",
+  "horizon": 60,
+  "mode": "direct",
+  "status": "ok",
+  "dataset_meta": {
+    "n_features": 58,
+    "n_train": 1698267,
+    "n_val": 145566,
+    "n_test": 582264,
+    "sampling_seconds": 2,
+    "split_idx": 1698267,
+    "val_end": 1843833
+  },
+  "config": {
+    "eval_context": 240,
+    "seq_len": 60,
+    "pred_len": 60,
+    "mode": "direct",
+    "epochs": 5,
+    "batch_size": 256,
+    "max_batches": 800,
+    "lr": 0.0001,
+    "seed": 42,
+    "grad_clip": 1.0,
+    "input_clip": false,
+    "eval_max_windows": 5000,
+    "device": "cuda",
+    "variant_config": {
+      "output_mode": "dual",
+      "method": "hybrid_loss"
+    },
+    "train_clip": false,
+    "shared_checkpoint": false,
+    "perturb_before_clip": true
+  },
+  "eval_windows": {
+    "val": 5000,
+    "test": 5000
+  },
+  "training": {
+    "train_time_s": 120.2577896118164,
+    "last_train_loss": 0.013333584708161652,
+    "params": 443378,
+    "size_bytes": 1773512,
+    "early_stopping": {
+      "enabled": true,
+      "patience": 15,
+      "min_delta": 0.0001,
+      "best_val_mae": 0.0198783707338504,
+      "best_epoch": 4,
+      "stopped_epoch": 0,
+      "early_stopped": false
+    }
+  },
+  "latency": {
+    "batch_size": 1,
+    "median_ms": 1.5155499568209052,
+    "p95_ms": 2.648000023327768,
+    "device": "cuda",
+    "warmup": 20,
+    "repeats": 200,
+    "note": "H-step direct forward latency"
+  },
+  "metrics": {
+    "val": {
+      "mape": 1.6693137856870208,
+      "p95_ape": 4.018962280115955,
+      "er5_pct": 3.807139869312995,
+      "retained_ratio": 0.7071278735632184,
+      "valid_channels": 58,
+      "excluded_channels": 0,
+      "excluded_integral_channels": 0,
+      "n_evaluated_channels": 58,
+      "mape_pooled": 1.1018661731730819,
+      "p95_ape_pooled": 2.845794677734375,
+      "er5_pct_pooled": 2.5309116325755188,
+      "mape_floor": 22.165148247097243,
+      "p95_ape_floor": 2.616197347640991,
+      "er5_pct_floor": 2.834873563218391,
+      "mae": 2.160554559342193,
+      "rmse": 10.40682033330637,
+      "mae_all_channels": 2.160554559342193,
+      "rmse_all_channels": 10.40682033330637,
+      "mae_pooled": 2.1605545593421933,
+      "rmse_pooled": 27.31882102506945,
+      "n_points": 300000,
+      "n_channels": 58,
+      "n_valid_channels": 58
+    },
+    "test": {
+      "mape": 1.7522913876218782,
+      "p95_ape": 3.8671320646891973,
+      "er5_pct": 3.2180890765973893,
+      "retained_ratio": 0.7164591666666669,
+      "valid_channels": 52,
+      "excluded_channels": 6,
+      "excluded_integral_channels": 0,
+      "n_evaluated_channels": 58,
+      "mape_pooled": 1.072034192983928,
+      "p95_ape_pooled": 2.3901429176330566,
+      "er5_pct_pooled": 2.1762562201596296,
+      "mape_floor": 23.32158655240758,
+      "p95_ape_floor": 2.2604122161865234,
+      "er5_pct_floor": 2.6701321839080463,
+      "mae": 2.264437189588809,
+      "rmse": 11.1163606837457,
+      "mae_all_channels": 2.103235111472573,
+      "rmse_all_channels": 10.75614993789742,
+      "mae_pooled": 2.1032351114725736,
+      "rmse_pooled": 28.350162832073902,
+      "n_points": 300000,
+      "n_channels": 58,
+      "n_valid_channels": 52
+    },
+    "robustness": {
+      "noise_0.01": {
+        "mae": 2.6304889808229692,
+        "delta_mae": 0.3660517912341601,
+        "rel_mae": 0.16165243748740502
+      },
+      "noise_0.05": {
+        "mae": 4.276388806453936,
+        "delta_mae": 2.0119516168651272,
+        "rel_mae": 0.8884996351921204
+      },
+      "missing_0.05": {
+        "mae": 9.366337603443068,
+        "delta_mae": 7.101900413854258,
+        "rel_mae": 3.1362761778099335
+      },
+      "missing_0.10": {
+        "mae": 14.670263686837577,
+        "delta_mae": 12.405826497248768,
+        "rel_mae": 5.47854740872786
+      }
+    }
+  },
+  "files": {
+    "checkpoint": "C:\\Users\\ASUS\\Documents\\GraduateDesign_Processed_Dataset\\forecasting\\results_clip_study_L60_H60_E5_seed42\\direct\\weights\\mianyang\\raw.pt"
+  },
+  "elapsed_s": 133.37655305862427
+}

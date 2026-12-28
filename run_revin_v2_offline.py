@@ -40,6 +40,10 @@ class Variant(RevINOptimizedITransformer):
 
 
 DRIFT = "revin_dual_drift_recovery"
+HYBRID = "revin_dual_hybrid_loss"
+TRAIN_ONLY = "revin_dual_train_clip_only"
+NO_CLIP = "revin_dual_no_clip"
+STUDY = [HYBRID, TRAIN_ONLY, DRIFT, NO_CLIP]
 
 
 def build_variant_model(model_name, dataset, n_channels, seq_len, pred_len, train_X, args):
@@ -134,6 +138,16 @@ class RecentContext(nn.Module):
         return self.model(x[:, -self.length:])
 
 
+class ChannelClip(nn.Module):
+    def __init__(self, lo, hi):
+        super().__init__()
+        self.register_buffer("lo", torch.as_tensor(lo, dtype=torch.float32))
+        self.register_buffer("hi", torch.as_tensor(hi, dtype=torch.float32))
+
+    def forward(self, x):
+        return x.clamp(self.lo, self.hi)
+
+
 def run_task(mode, model_name, dataset, args, device):
     H = int(args.horizon)
     L = args.seq_len * (4 if model_name.endswith("_multiscale") else 1)
@@ -141,12 +155,20 @@ def run_task(mode, model_name, dataset, args, device):
     gaps = b.get("gaps") or {"train": [], "val": [], "test": []}
     if len(b["train_X"]) <= L + (H if mode == "direct" else 1):
         raise RuntimeError(f"{dataset}: too few train rows for L={L}, mode={mode}")
-    if model_name == DRIFT:
+    study = args.clip_study
+    clipped = study and model_name != NO_CLIP
+    # B reuses A's checkpoint without clipping. D only needs inference bounds.
+    if study and model_name == TRAIN_ONLY:
+        Xtr_c = b["train_X"]
+    elif clipped or model_name == DRIFT:
         from drift_recovery import DriftRecovery
         lo, hi = np.quantile(b["train_X"], [0.001, 0.999], axis=0)
-        Xtr_c = np.clip(b["train_X"], lo, hi)
-        Xv_c = np.clip(b["val_X"], lo, hi)
-    elif not args.no_input_clip:
+        if study and model_name == DRIFT:
+            Xtr_c = b["train_X"]
+        else:
+            Xtr_c = np.clip(b["train_X"], lo, hi)
+            Xv_c = np.clip(b["val_X"], lo, hi)
+    elif not study and not args.no_input_clip:
         Xtr_c, Xv_c, Xt_c = D.clip_train(b["train_X"], b["val_X"], b["test_X"])
     else:
         Xtr_c, Xv_c, Xt_c = b["train_X"], b["val_X"], b["test_X"]
@@ -155,13 +177,28 @@ def run_task(mode, model_name, dataset, args, device):
     t0 = time.time()
     model = build_variant_model(model_name, dataset, Xtr_c.shape[1], L,
                                 pred_len, Xtr_c, args).to(device)
-    train_s, last_loss, early_info = train_one(model, Xtr_c, L, pred_len, gaps, args, device,
-                                                        Xval=Xv_c, gaps_val=gaps.get("val"))
-    if model_name == DRIFT:
-        # Keep training and early stopping identical to Hybrid. Final inference
-        # must see the original history so it can recover sustained excess.
-        model = DriftRecovery(model, lo, hi, **VARIANTS[DRIFT]["recovery"]).to(device).eval()
+    shared = study and model_name in (TRAIN_ONLY, DRIFT)
+    checkpoint = args.out_root / mode / "weights" / dataset / ("clipped.pt" if clipped else "raw.pt")
+    if shared:
+        saved = torch.load(checkpoint, map_location=device, weights_only=True)
+        model.load_state_dict(saved["state"])
+        train_s, last_loss, early_info = 0., saved["loss"], saved["early"]
+        print(f"[reuse] {checkpoint}", flush=True)
+    else:
+        train_s, last_loss, early_info = train_one(
+            model, Xtr_c, L, pred_len, gaps, args, device,
+            Xval=Xv_c, gaps_val=gaps.get("val"))
+        if study:
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            torch.save(dict(state=model.state_dict(), loss=last_loss, early=early_info), checkpoint)
+    if study or model_name == DRIFT:
+        # Perturb the same raw history for all arms before applying each policy.
         Xv_c, Xt_c = b["val_X"], b["test_X"]
+    if model_name == DRIFT:
+        model = DriftRecovery(model, lo, hi, **VARIANTS[DRIFT]["recovery"]).to(device)
+    elif study and model_name == HYBRID:
+        model = nn.Sequential(ChannelClip(lo, hi), model).to(device)
+    model.eval()
     params, size_bytes = M.param_stats(model)
     lat_med, lat_p95 = M.latency_ms(model, model_name, Xtr_c.shape[1], L,
                                     pred_len, device)
@@ -204,6 +241,10 @@ def run_task(mode, model_name, dataset, args, device):
         "metrics": {"val": met_v, "test": met_t, "robustness": rob},
         "files": {}, "elapsed_s": float(time.time() - t0),
     }
+    if study:
+        result["config"].update(train_clip=clipped, input_clip=model_name in (HYBRID, DRIFT),
+                                shared_checkpoint=shared, perturb_before_clip=True)
+        result["files"]["checkpoint"] = str(checkpoint)
     p = out_path(args.out_root, mode, model_name, dataset, H)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -294,7 +335,15 @@ def main(dual=False):
     if dual:
         ap.add_argument("--drift-window", type=int, default=15)
         ap.add_argument("--drift-strength", type=float, default=1.0)
+    ap.add_argument("--clip-study", action="store_true", help="Run A/B/D with shared weights and C separately")
     args = ap.parse_args()
+    if args.clip_study:
+        if not dual or args.models or args.no_input_clip:
+            ap.error("--clip-study requires the Dual entry point and manages all four policies")
+        for name in (TRAIN_ONLY, NO_CLIP):
+            VARIANTS[name] = dict(VARIANTS[HYBRID])
+        ALL_MODELS = STUDY.copy()
+        args.out_root = args.out_root or FORE / f"results_clip_study_L{args.seq_len}_H{args.horizon}_E{args.epochs}_seed{args.seed}"
 
     args.models = parse_list_args(args.models, ALL_MODELS, ALL_MODELS, "models")
     if DRIFT in args.models:
@@ -328,6 +377,15 @@ def main(dual=False):
                 print(f"  {mode:7s} {m:30s} datasets={len(args.datasets)}")
         return 0
 
+    if args.clip_study:
+        args.out_root.mkdir(parents=True, exist_ok=True)
+        manifest = args.out_root / "study.json"
+        settings = {k:v for k,v in vars(args).items() if k not in ("out_root","force","datasets","mode")}
+        if manifest.exists() and json.loads(manifest.read_text()) != settings:
+            ap.error("Study settings differ. Use another --out-root")
+        if not manifest.exists() and any(args.out_root.iterdir()):
+            ap.error("Choose a fresh study directory")
+        manifest.write_text(json.dumps(settings, indent=2))
     device = R.resolve_device(args.device)
     print(f"[device] {device}", flush=True)
     print(f"[run-config] modes={modes} horizon={H} datasets={args.datasets} "
@@ -340,7 +398,7 @@ def main(dual=False):
             old = json.loads(p.read_text(encoding="utf-8"))
             expected = dict(eval_context=4*args.seq_len, epochs=args.epochs, seed=args.seed, lr=args.lr,
                             batch_size=args.batch_size, max_batches=args.max_batches,
-                            input_clip=not args.no_input_clip, variant_config=VARIANTS[model_name],
+                            input_clip=(model_name in (HYBRID, DRIFT) if args.clip_study else not args.no_input_clip), variant_config=VARIANTS[model_name],
                             seq_len=args.seq_len * (4 if model_name.endswith("_multiscale") else 1),
                             eval_max_windows=effective_max_windows(args.eval_max_windows, H))
             if any(old["config"].get(k) != v for k, v in expected.items()) or (
@@ -355,6 +413,8 @@ def main(dual=False):
         args._model_name = model_name
         try:
             run_task(mode, model_name, ds, args, device)
+            if args.clip_study:
+                write_summary(args.out_root, args.models, args.datasets, modes, H)
             print(f"[done] {mode} {model_name} {ds} 用时 {time.time() - t0:.1f}s "
                   f"（累计 {time.time() - t_all:.1f}s）", flush=True)
         except KeyboardInterrupt:
